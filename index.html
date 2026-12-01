@@ -32,6 +32,27 @@ a{color:var(--accent)}
 .ribbon{background:#262a33;color:#e9ebef;font-size:12.5px}
 .ribbon .wrap{padding-top:5px;padding-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ribbon b{color:#ffd78a;font-weight:700}
+/* ---- 일정 띠 ---- */
+.ribbon .wrap{display:flex;align-items:center;gap:6px}
+.ribbon .rt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ribbon .dd{flex:0 0 auto;border:0;background:#ffd78a;color:#191d26;border-radius:6px;padding:0 7px;margin-left:6px;font-size:12px;font-weight:800;line-height:19px;cursor:pointer}
+/* ---- 배정 흐름 ---- */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:10px 0 4px}
+.flow .st{flex:1 1 120px;background:#fbf7f4;border:1px solid #f1dccd;border-radius:12px;padding:9px 10px;font-size:13px;line-height:1.4;position:relative}
+.flow .st b{display:block;font-size:14px;color:var(--ink)}
+.flow .st i{font-style:normal;position:absolute;top:-8px;left:8px;background:#c2410c;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:0 7px;line-height:17px}
+.flow .ar{align-self:center;color:#c2410c;font-weight:900}
+@media (max-width:520px){.flow{flex-direction:column;gap:2px}.flow .st{flex:0 0 auto;padding:8px 10px 7px 40px}.flow .st i{top:9px;left:9px}.flow .ar{transform:rotate(90deg);align-self:center;line-height:1}}
+/* ---- 서류 자가진단 ---- */
+.dchk{background:#f7f8fa;border-radius:12px;padding:12px;margin-bottom:12px}
+.dchk .row{margin:6px 0}
+.dchk label.ck{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;margin-right:10px;cursor:pointer}
+.dchk select{max-width:100%}
+.sysst{counter-reset:sy;list-style:none;padding:0;margin:6px 0 0}
+.sysst li{counter-increment:sy;position:relative;padding:0 0 10px 34px;font-size:13.5px}
+.sysst li::before{content:counter(sy);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.sysst li b{display:block}
+
 
 /* 헤더 + 탭 (함께 고정) */
 .topbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
@@ -415,6 +436,8 @@ body.fsmode .toast{z-index:95}
 details.acc{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
 details.acc summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center}
 details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .ref{white-space:normal;text-align:right;max-width:48%;line-height:1.35;padding:1px 6px}
+.ref{max-width:100%;white-space:normal}
 details.acc summary::after{content:"＋";color:var(--faint);font-weight:600}
 details.acc[open] summary::after{content:"－"}
 details.acc .body{padding:0 14px 14px;font-size:14px}
@@ -695,7 +718,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
 </head>
 <body data-tab="map">
 
-<div class="ribbon"><div class="wrap"><b>비공식 사이트</b> · 최종 기준은 공문과 교육지원청 안내</div></div>
+<div class="ribbon"><div class="wrap"><span class="rt"><b>비공식 사이트</b> · <span id="ribTxt">최종 기준은 공문과 교육지원청 안내</span></span><button class="dd hide" id="ribGo"></button></div></div>
 
 <div class="topbar">
   <div class="wrap">
@@ -806,7 +829,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
     <div id="zconf"></div>
     <div class="homebar hide"><select id="homeZone"></select></div>
     <details class="mini"><summary>ⓘ 개인정보·동점자 안내</summary>
-      <p>육아·다자녀 동점자 우선은 거주지 인사구역 학교를 희망할 때만 적용돼요. 집 위치로 가까운 학교들의 구역을 추정해 안내에 참고로만 써요.<span class="ref">기준 제19조 6항</span></p>
+      <p>육아·다자녀 동점자 우선은 거주지 인사구역 학교를 희망할 때만 적용돼요. 집 위치로 가까운 학교들의 구역을 추정해 안내에 참고로만 써요.<span class="ref">기준 제19조 6항 · 11~12쪽</span></p>
       <p><span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>서버 없음</span> 현재 위치·지도 찍기·학교 기준은 아무것도 밖으로 보내지 않아요. 주소 검색만 검색어가 카카오맵으로 전달돼요.</p>
     </details>
   </div>
@@ -829,7 +852,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
 
   <div class="hero">
     <div class="big">서열 점수 = 현임교 근무 <em>월 1점</em> · 최대 <em>48점</em></div>
-    <p>점수가 같으면 아래 동점자 순위를 1번부터 차례로 비교합니다.<span class="ref">기준 제19조 3·6항</span></p>
+    <p>점수가 같으면 아래 동점자 순위를 1번부터 차례로 비교합니다.<span class="ref">기준 제19조 3·6항 · 11~12쪽</span></p><p style="font-size:12.5px">번호는 인사관리기준 제19조 ⑥항(8호 삭제)을 따랐어요. 동·서부 설명회 자료는 삭제된 8호를 빼고 ⑦ 교육경력 ⑧ 순회교사 ⑨ 생년월일로 번호를 매겨요. 순서는 같아요.</p>
   </div>
 
   <div class="card" id="tieCard">
@@ -840,25 +863,94 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
   <div class="card result" id="tieResult"></div>
 
   <div class="grp-t">서열 점수 자세히</div>
-  <details class="acc"><summary>근무 경력에 넣는 기간·빼는 기간<span class="ref">기준 제19조 5항 · 지침 6.다</span></summary><div class="body">
+  <details class="acc"><summary>근무 경력에 넣는 기간·빼는 기간<span class="ref">기준 제19조 5항 · 지침 16.사 · 11·38쪽</span></summary><div class="body">
     <div class="split">
       <div class="yes"><h4>넣어요</h4><ul><li>현임교 실제 근무 기간</li><li>우리 교육청 소속 기관 파견(3호 파견, 예: AI교육원)</li></ul></div>
       <div class="no"><h4>빼요</h4><ul><li>모든 휴직 기간</li><li>시·도 교류 파견(교환)</li><li>대학원 연수 파견(영어심화연수 포함)</li><li>타 지역·국가 파견</li><li>학습연구년 특별연수</li></ul></div>
     </div>
+    <div class="mini-t">개월 수 세는 법</div>
+    <ul class="clean small">
+      <li>현임교 근속기간은 실제로 근무한 개월 수로, <b>월 1.0점</b>씩 최대 48점이에요.</li>
+      <li><b>15일 이상은 1개월</b>로 세고, 15일 미만은 버려요. <span class="faint">(설명회 25쪽)</span></li>
+    </ul>
+    <div class="mini-t">교육경력(동점자 7번) 확인</div>
+    <ul class="clean small">
+      <li>NEIS 인사기록 ‘경력’ 탭의 (괄호) 안 경력을 확인해요. 2027. 2. 28. 기준, 15일 이상은 1개월로 계산해요.</li>
+      <li><b>넣는 경력</b>: 군 경력, 기간제교사 경력 · <b>빼는 경력</b>: 시간강사, 학원강사, 교육 외 경력</li>
+      <li>교육경력은 교육공무원승진규정 제9조 [별표1]의 경력과 제11조(기간 계산)에 따라요. <span class="faint">(지침 16.다 7) · 36쪽, 설명회 26쪽)</span></li>
+    </ul>
   </div></details>
-  <details class="acc"><summary>4년이 안 돼도 48점을 받는 경우<span class="ref">기준 제19조 7·14항 · 제31조 8항</span></summary><div class="body">
+  <details class="acc"><summary>4년이 안 돼도 48점을 받는 경우<span class="ref">기준 제19조 7·14항 · 제31조 8항 · 지침 16.가 · 12~13·21·35쪽</span></summary><div class="body">
     <ul class="clean">
       <li>교권보호위원회에서 인정한 교권침해를 받은 교원 (차기 정기전보에 한함)</li>
       <li>부부·친인척 관계 등으로 인한 전보 내신자</li>
       <li>폐교·휴교·학급 감축으로 정원 조정이 불가피한 학교의 교사 (2027. 3. 1.자 전보부터)</li>
       <li>보결전담 순회(겸임)교사 1년 근무 (2026학년도 선발에 한함, 동점자 6번 ‘6학년 담임’과 동순위)</li>
-      <li>늘봄지원연구사(임기제) 임기 종료 후 복귀 (동점자 6번 ‘보직교사 2년’과 동순위)</li>
+      <li>늘봄지원연구사(임기제) 임기 종료 후 복귀 (동·서부 기준상 2025~2026학년도 선발에 한함, 동점자 6번 ‘보직교사 2년’과 동순위)</li>
     </ul>
-    <p class="small muted" style="margin:8px 0 0">교사 전보 내신은 학교별 교사 정원의 50%를 넘을 수 없어요(만료자가 50%를 넘으면 예외). 정원 감축 학교의 복직(귀)자는 근무 1년 미만이면 복직자 배치 기준, 1년 이상 4년 미만이면 일반 희망 전보 기준을 적용합니다.<span class="ref">기준 제32조 3항 · 지침 6.카</span></p>
+    <p class="small muted" style="margin:8px 0 0">교사 전보 내신은 학교별 교사 정원의 50%를 넘을 수 없어요(만료자가 50%를 넘으면 예외). 정원 감축 학교의 복직(귀)자는 근무 1년 미만이면 복직자 배치 기준, 1년 이상 4년 미만이면 일반 희망 전보 기준을 적용합니다.<span class="ref">기준 제32조 3항 · 지침 16.마 · 21·37쪽</span></p>
   </div></details>
 
   <div class="grp-t">함께 알아 둘 전보 규정</div>
-  <details class="acc"><summary>이런 경우는? (휴직·파견·교환·출산 예정 만료자, 통합 후 신규·전입)<span class="ref">2026 작성 요령 · 기준 제3조</span></summary><div class="body">
+  <details class="acc"><summary>나는 전보 대상자일까? (만료자·일반 희망자)<span class="ref">지침 2·13 · 31·33쪽 · 설명회 22쪽</span></summary><div class="body">
+    <ul class="clean">
+      <li><b>만료자</b>: 2027. 2. 28. 기준 현임교에서 <b>4년 이상</b> 근무한 교원 — 모두 전보돼요(유예 사유가 있으면 유예 가능).</li>
+      <li><b>일반 희망자</b>: 2027. 2. 28. 기준 현임교에서 <b>1년 이상</b> 근무하고 전보를 희망하는 교원</li>
+      <li>정기전보 대상자 = 만료자 + 일반 희망자 (현임교 1년 이상 4년까지)</li>
+      <li>보결전담 순회(겸임)교사(2026 선발): 중심학교 1년 근무로 만료</li>
+      <li>늘봄지원연구사: 2027. 2. 28. 기준 2년 임기 만료자</li>
+      <li>특수·비교과 교사: 전보인사 기초자료에 <b>희망 내신을 공개한 사람만</b> 전보 내신해요. 공개는 2차 교원현황 기초자료 점검 제출일까지예요.</li>
+      <li>동일교 근무 만료자에는 정기 전보일로부터 15일까지의 발령자를 포함해요. 내신의 효력은 해당 전보 시기(전보일 기준 15일 후까지 포함)에 한해요.</li>
+    </ul>
+    <p class="small muted" style="margin:8px 0 0">근거: 지침 2.라·사·아(31쪽), 지침 13(33쪽), 기준 제17조 ④항(11쪽), 지침 16.나 4)(35쪽), 설명회 22쪽</p>
+  </div></details>
+  <details class="acc"><summary>전보 서류를 내야 하나요? (만료자 중 휴직·파견·퇴직 예정 등)<span class="ref">설명회 22~24쪽</span></summary><div class="body">
+    <div class="dchk" id="dchk">
+      <div class="mini-t" style="margin-top:0">30초 자가진단 <span class="safe" style="margin-left:4px">서버 없음 · 전송 안 함</span></div>
+      <div class="row"><select id="dcKind" aria-label="현임교 근무 구분">
+        <option value="">현임교 근무는?</option>
+        <option value="exp">만료자 (2027. 2. 28. 기준 4년 이상)</option>
+        <option value="hope">1년 이상 4년 미만 · 전보 희망</option>
+        <option value="stay">1년 이상 4년 미만 · 전보 희망 안 함</option>
+        <option value="new">1년 미만</option>
+        <option value="bo">2026 보결전담 순회(겸임)교사 (중심학교 1년)</option>
+        <option value="nb">늘봄지원연구사 2년 임기 만료</option>
+      </select></div>
+      <div class="row"><label class="ck"><input type="checkbox" id="dcSp">특수·비교과 교사</label><label class="ck"><input type="checkbox" id="dcRu">농촌지역학교 근무</label><label class="ck"><input type="checkbox" id="dcCh">초빙교사</label></div>
+      <div class="row"><select id="dcPlan" aria-label="예정 사항">
+        <option value="">3. 1. 전후 예정 사항 (없으면 그대로)</option>
+        <option value="leave">6개월 이상 휴직(연장) 예정 · 출산휴가에 이은 휴직 포함</option>
+        <option value="p4">4호 파견(대학원·특별연수) 예정</option>
+        <option value="p3">3호 파견(교육청·AI교육원·창의융합교육원 등) 예정</option>
+        <option value="ex">타 시·도 교환·전출 예정</option>
+        <option value="defer">전보 유예 신청</option>
+        <option value="inv">초빙 예정 · 학교장 전입요청 예정</option>
+        <option value="nat">국립초(교대부설) 전출 예정</option>
+        <option value="ret">명예퇴직 · 의원면직 예정</option>
+        <option value="back">현임교 복직이 어려움</option>
+      </select></div>
+      <div id="dcOut"></div>
+    </div>
+    <div class="split">
+      <div class="yes"><h4>서류를 내요</h4><ul>
+        <li>현임교 만료자 전체(아래 ‘안 내요’ 제외)</li>
+        <li>만료자 + 타 시·도 교환·전출 예정자 (확정 후 전입교에서 정원 관리)</li>
+        <li>만료자 + 6개월 이상 휴직자 중 <b>농촌·초빙·특수·비교과</b> 교사</li>
+        <li>만료자 + 전보 유예자</li>
+        <li>만료자 + 3호 파견(교육청, AI교육원, 창의융합교육원 등) 예정자</li>
+        <li>만료자 + 초빙 예정자, 학교장 전입 예정자</li>
+        <li>만료자 + 국립초(교대부설) 전출 예정자</li>
+        <li>만료자 + 명예퇴직 예정자, 의원면직 예정자</li>
+        <li>중심학교 소속 보결전담 순회(겸임)교사, 임기 만료 늘봄지원연구사</li>
+        <li>현임교 복직이 어려운 사람</li></ul></div>
+      <div class="no"><h4>서류를 안 내요</h4><ul>
+        <li>만료자 + 6개월 이상 휴직자(출산휴가에 이어지는 휴직 포함)</li>
+        <li>만료자 + 4호 파견자(대학원, 특별연수 파견)</li>
+        <li>→ 현임교 별도정원으로 관리하고, 복직(복귀) 후 전보해요.</li></ul></div>
+    </div>
+    <div class="note" style="margin-bottom:0">특수·비교과 교사, 농촌지역학교 근무 교사, 초빙교사는 휴직·파견 예정이어도 전보 조치돼요(특수·비교과는 전입교에서 기간제 교사 채용).</div>
+  </div></details>
+  <details class="acc"><summary>이런 경우는? (휴직·파견·교환·출산 예정 만료자, 통합 후 신규·전입)<span class="ref">설명회 23~24쪽 · 기준 제3조 · 7쪽</span></summary><div class="body">
     <div class="case"><b>6개월 이상 휴직(연장) 예정인 만료자</b>별도정원으로 처리돼 만료자에서 빠지고 전보 내신 대상이 아니에요. 전보 서류를 내지 않고 학교에 남습니다(유예원도 내지 않음). 출산휴가에 이어 휴직하는 경우도 같아요. <span class="muted">단, 별도정원 처리가 없는 특수·보건·사서·영양·상담 교사는 전보되고, 전입한 학교에서 기간제 교사를 채용해요.</span></div>
     <div class="case"><b>4호 파견(특별연수·대학원) 예정인 만료자</b>별도정원으로 처리하고 전보 내신 대상에서 빠져요. 공문으로 파견이 확정 안내된 경우에만 해당합니다.</div>
     <div class="case"><b>출산휴가만 쓰는 만료자</b>전보일 기준 출산휴가 중이거나 출산예정일이 3개월 이내면 유예는 본인 선택이에요. 원하면 유예원을 냅니다.</div>
@@ -867,7 +959,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
     <div class="note" style="margin-bottom:0"><b>농촌학교 근무 교사와 초빙교사</b>는 위의 휴직·파견·출산 예정인 경우라도 전보 조치돼요.</div>
     <p class="small muted" style="margin:10px 0 0">현임교 근무에 포함되는 3호 파견 기관 예: 교육청, 교육지원청, 교육연구정보원, 창의융합교육원, 송정다가치문화도서관 등. 대학원·학습연구년·교원특별연수·영어심화연수 파견, 타 시·도 교환은 제외돼요.</p>
   </div></details>
-  <details class="acc"><summary>우대 전보 (만료자 희망교 우선)<span class="ref">기준 제19조 8항</span></summary><div class="body">
+  <details class="acc"><summary>우대 전보 (만료자 희망교 우선)<span class="ref">기준 제19조 8항 · 지침 16.바 · 12·37~38쪽</span></summary><div class="body">
     <p style="margin-top:0">현임교 <b>만료자</b>로서 아래에 해당하면 희망 학교에 학교별 각 1인 이내, 연령대 배치 기준 안에서 우선 전보합니다. 경합하면 아래 순서대로예요.</p>
     <ol class="clean">
       <li>국가유공자·독립유공자·5·18민주유공자 예우법 제4조·제5조 해당 교사 (2012. 3. 1.자 인사부터 1회)</li>
@@ -875,11 +967,17 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
       <li>국민권익위원회가 요구한 교사</li>
       <li>중증장애인 교사 (초등교사는 12. 1.자 기준 일반학급 20학급 이상 학교 희망자에 한함)</li>
     </ol>
+    <div class="mini-t">제출 서류 <span class="faint small">(설명회 27쪽)</span></div>
+    <ul class="clean small">
+      <li>전보 우대자 명부 <b>서식3</b>: 공문에 엑셀 파일 첨부, 날인 후 인편 제출</li>
+      <li>증빙자료(교감 원본대조필) — 유공자(국가·독립·5·18): 본인 이름으로 신청한 유공자 증명서 · 파견: 인사기록카드(주요경력) 또는 근무경력 증빙자료 · 국민권익위: 관련 공문 출력본 · 중증장애인: 본인 이름으로 신청한 중증장애인 확인서</li>
+      <li>동점자 순위(직무연수·3세 미만·3자녀·한국어학급·6학년 담임·보직교사 등)는 <b>우대 조항이 아니에요</b>. <span class="faint">(설명회 43쪽)</span></li>
+    </ul>
   </div></details>
-  <details class="acc"><summary>학교장 전입 요청<span class="ref">기준 제19조 9항</span></summary><div class="body">
+  <details class="acc"><summary>학교장 전입 요청<span class="ref">기준 제19조 9항 · 13쪽</span></summary><div class="body">
     정기전보 대상자 중 학교장이 필요하다고 인정하는 분야의 자격증 소지자 또는 연수·연구 실적이 객관적으로 입증된 교사를 전입자의 10% 이내에서 요청할 수 있어요. 초빙교사를 포함해 교사 정원의 10%를 넘을 수 없습니다(영어센터 운영학교는 센터 근무 교사의 1/3 이내). 교육장은 적격 여부를 심사하는 위원회를 운영합니다.
   </div></details>
-  <details class="acc"><summary>초빙교사<span class="ref">기준 제27조</span></summary><div class="body">
+  <details class="acc"><summary>초빙교사<span class="ref">기준 제27조 · 지침 26 · 18·43쪽</span></summary><div class="body">
     <ul class="clean">
       <li>교장이 요청하려면 학교운영위원회 심의를 거쳐야 해요.</li>
       <li>만료자를 대상으로 하며, 초빙교사의 해당 학교 근무 기간은 4년입니다.</li>
@@ -887,10 +985,10 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
       <li>세부 사항은 「2027학년도 초등 초빙교사 임용 업무 처리 지침」을 따릅니다.</li>
     </ul>
   </div></details>
-  <details class="acc"><summary>같은 학교에 근무할 수 없는 관계<span class="ref">기준 제26조 8호</span></summary><div class="body">
+  <details class="acc"><summary>같은 학교에 근무할 수 없는 관계<span class="ref">기준 제26조 8호 · 18쪽</span></summary><div class="body">
     부부, 본인 및 배우자의 직계 존·비속, 본인의 형제자매는 같은 학교에 배치하지 않아요. 근무 중에 이런 관계가 생기면 전보될 수 있고, 이때는 48점이 적용됩니다.
   </div></details>
-  <details class="acc"><summary>비정기 전보 대상<span class="ref">기준 제26조</span></summary><div class="body">
+  <details class="acc"><summary>비정기 전보 대상<span class="ref">기준 제26조 · 지침 25 · 17~18·43쪽</span></summary><div class="body">
     <p style="margin-top:0">근속 기간이 짧아도 인사위원회 심의를 거쳐 전보할 수 있는 경우예요.</p>
     <ul class="clean">
       <li>직위해제 후 복직된 사람, 징계처분을 받은 사람, 감사 결과 인사조치 지시를 받은 사람</li>
@@ -903,20 +1001,20 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
       <li>학급 감축·복직 등으로 과원이 생겨 현임교에 배치할 수 없는 사람</li>
     </ul>
   </div></details>
-  <details class="acc"><summary>복직자 근무지 배치<span class="ref">지침 5.바</span></summary><div class="body">
+  <details class="acc"><summary>복직자 근무지 배치<span class="ref">동·서부 지침 5.바</span></summary><div class="body">
     <ol class="clean">
       <li>현임교에 결원이 있으면 현임교 배치가 원칙이에요.</li>
       <li>복직자가 결원보다 많으면 현임교 근무 경력이 짧은 사람 → 교육경력이 많은 사람 → 생년월일이 빠른 사람 순으로 현임교에 우선 배치할 수 있어요.</li>
       <li>현임교 배치가 어려우면 근무 희망지나 인사구역 내 학교 등을 참작해 결원 학교에 배치합니다.</li>
     </ol>
   </div></details>
-  <details class="acc"><summary>타 시·도·국립·사립에서 전입하는 교원<span class="ref">기준 제19조 13항</span></summary><div class="body">
+  <details class="acc"><summary>타 시·도·국립·사립에서 전입하는 교원<span class="ref">기준 제19조 13항 · 13쪽</span></summary><div class="body">
     관내 교원 전보를 마친 뒤 결원이 있는 학교에 배치하되, 전입 교원의 일정 비율을 넘지 않아요(정원 조정이 불가피하면 예외). 타 시·도 파견(교환) 전입 교원은 파견(교환) 전출 교원이 있던 학교에 배치하는 것이 원칙입니다.
   </div></details>
 
   <div class="grp-t">내신 서류</div>
-  <details class="acc" id="docAcc"><summary>내신 서류 체크리스트<span class="ref">2026 작성 요령</span></summary><div class="body">
-    <p class="small muted" style="margin-top:0">직위와 해당 사항을 고르면 낼 서식이 정리돼요. 서식 번호는 2026학년도 전보서류 작성 요령 기준이라 2027 요령에서 바뀔 수 있어요.</p>
+  <details class="acc" id="docAcc"><summary>내신 서류 체크리스트<span class="ref">설명회 42~47쪽</span></summary><div class="body">
+    <p class="small muted" style="margin-top:0">직위와 해당 사항을 고르면 낼 서식이 정리돼요. 서식 번호는 2027학년도 전보서류 작성 요령 기준이에요.</p>
     <div class="mini-t">직위</div>
     <div class="row" id="docRole"></div>
     <div class="mini-t">해당 사항</div>
@@ -926,7 +1024,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
     <div class="mini-t" style="margin-top:20px">교감(학교 담당자)용 제출 안내</div>
     <table class="sub">
       <tr><th style="width:38%">서류</th><th>제출 방법</th></tr>
-      <tr><td>교사 인사 내신 자료표 (서식2-1~2-4)</td><td>‘초등교원전보시스템’에서 작성·제출하고, 출력해 본인·교감 날인 후 인편 제출</td></tr>
+      <tr><td>교사 인사 내신 자료표 (서식2-1~2-4)</td><td>‘유·초등교원 전보시스템’에서 작성·제출하고, <b>학교 마감 후</b> 양면 출력해 본인·교감 날인 후 인편 제출</td></tr>
       <tr><td>명부 (서식1, 3, 4, 6, 11)</td><td>엑셀 파일로 작성해 공문 제출(한글 파일 작성 금지, PDF 불필요), 출력물은 날인해 인편 제출</td></tr>
       <tr><td>서식5, 7, 8, 9, 10과 증빙자료</td><td>해당 서식만 작성·출력해 증빙자료와 함께 인편 제출</td></tr>
     </table>
@@ -939,12 +1037,52 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
       <li>미리 파악할 것: 만료자 수, 퇴직 예정자, 전보 유예자, 초빙교사 수, 학급 증감(예정), 연령대별(현임교 4년 미만) 교사 수</li>
       <li>교장·교감 전보 서류는 별도 공문으로 안내돼요.</li>
     </ul>
-    <p class="small muted" style="margin:8px 0 0"><b>일정</b>: 2026. 3. 1.자 전보는 2025. 12. 26.~12. 30. 17:00까지 제출했어요. 2027 일정은 공문을 확인하세요.<br>
-    <b>문의</b>: 초등은 동·서부교육지원청 유초등교육지원과, 특수학교는 시교육청 중등특수교육과</p>
+    <p class="small muted" style="margin:8px 0 0"><b>일정</b>: 전보 기초자료 탑재 2026. 12. 21.(월) 14:00(인사클린센터, 예정) → 전보 서류 작성·제출 <b>2026. 12. 28.(월)~12. 30.(수) 17:00까지</b><br>
+    <b>전보시스템</b>: <a href="https://kejunbo.jge.go.kr" target="_blank" rel="noopener">kejunbo.jge.go.kr</a> (크롬으로 접속, 아이디는 NEIS 아이디, 초기 비밀번호는 안내 공문 참고·로그인 후 변경) <span class="faint">(설명회 49쪽)</span></p>
+    <div class="mini-t">서류 제출처·문의 <span class="faint small">(설명회 47쪽)</span></div>
+    <table class="sub">
+      <tr><th style="width:28%">대상</th><th>제출처 · 담당 장학사</th></tr>
+      <tr><td>초등교사</td><td>광주동·서부교육지원청 유초등교육지원과 — 동부 천규진(☎605-5522), 서부 윤청하(☎600-9617)</td></tr>
+      <tr><td>초등 교장·교감</td><td>동부 조성민(☎605-5521), 서부 김원덕(☎600-9616)</td></tr>
+      <tr><td>유치원</td><td>동부 이화심(☎605-5545), 서부 이경민(☎600-9831)</td></tr>
+      <tr><td>특수학교</td><td>전남광주통합특별시교육청 중등특수교육과 — 김윤신(☎380-4324)</td></tr>
+    </table>
+  </div></details>
+  <details class="acc"><summary>작성·처리할 때 유의사항<span class="ref">설명회 40~43쪽 · 기준 제26조 11호 · 18쪽</span></summary><div class="body">
+    <div class="mini-t" style="margin-top:0">서류 작성</div>
+    <ol class="clean">
+      <li>인편 제출한 전보내신서와 시스템의 전보내신서는 같아야 해요. 다르면 인편 내신서를 기준으로 시스템 내신서를 고쳐요. <b>반드시 학교 마감 후 출력</b>해요.</li>
+      <li>직무연수 시간은 조회만 하면 안 되고, 직무연수 앞 상자에 체크한 뒤 <b>등록</b>까지 해야 해요(본인 책임).</li>
+      <li>3세 미만·3자녀 양육은 전보내신서 주소와 주민등록등본 주소가 같아야 해요. 다르면 등본 기준으로 처리해요. 거주지역 인사구역 안 학교를 입력했는지도 확인해요.</li>
+      <li>동점자 순위는 우대 조항이 아니에요.</li>
+      <li>모든 제출 서류의 사본은 학교에 보관해요(원본대조필 처리).</li>
+    </ol>
+    <div class="mini-t">전보 업무 처리</div>
+    <ul class="clean">
+      <li><b>학급 감축 등 부득이한 사유</b>가 생기면 전보 유예를 할 수 없어요. 복직자를 전보 유예자보다 현임교에 먼저 배치해요.</li>
+      <li>학급 감축으로 전보할 사람은 ① 유예자 → ② 복직자 → ③ 학교 자체 인사 내규(인사위원회 협의 등) 순으로 정해요. <span class="faint">(학급 감축 등으로 정·현원 조정이 불가피한 학교의 해당 교사는 비정기 전보 대상: 기준 제26조 11호 · 18쪽)</span></li>
+      <li>휴직자가 타 시·도 파견·전출이 되지 못해 휴직을 이어갈 때: 기존 휴직을 연장하면 제출한 복직원을 철회하고 휴직 연장을 신청해요. 사유를 바꿔 휴직하면 휴직만 신청해요.</li>
+      <li>특수·비교과 교사는 전보인사 기초자료에 희망 내신을 공개한 사람만 전보 내신해요.</li>
+    </ul>
+  </div></details>
+  <details class="acc" id="sysAcc"><summary>교감용: 전보시스템 처리 순서<span class="ref">설명회 49~62쪽</span></summary><div class="body">
+    <p class="small muted" style="margin-top:0">유·초등교원 전보시스템 <a href="https://kejunbo.jge.go.kr" target="_blank" rel="noopener">kejunbo.jge.go.kr</a> · 크롬으로 접속, NEIS 아이디로 로그인(초기 비밀번호는 안내 공문 참고, 로그인 후 변경)</p>
+    <ol class="sysst">
+      <li><b>교원 명부 확인·정정 요청</b>[교원명부] → [교원명부관리]에서 명단과 세부 내용을 확인해요. 정정은 시스템에서 직접 하기보다 인사담당 장학사에게 전화나 내부메일로 요청하는 게 좋아요.</li>
+      <li><b>내신대상자 선정</b>[교원명부] → [내신대상자선정]에서 선정하면, 그다음 전보 대상자가 내신서를 작성해요.</li>
+      <li><b>전보 개요 확인</b>교육지원청 담당자가 만든 전보 개요를 확인해요.</li>
+      <li><b>내신서 조회·학교마감</b>[내신서관리] → [내신서조회및관리]에서 제출 여부를 확인·[인쇄]하고, 내용을 확인한 뒤 [학교마감]을 눌러요. 내신 자료표는 <b>학교 마감 후</b> 양면 출력해 본인·교감 날인해요.</li>
+      <li><b>지원청 제출</b>[지원청 제출]을 눌러요.</li>
+      <li><b>내신명부 엑셀 받기</b>[내신명부 EXCEL]을 누르면 파일 1개(탭 10개)가 내려받아져요. ‘그래도 파일을 여시겠습니까’가 나오면 ‘예’.</li>
+      <li><b>해당 탭만 작성</b>전보 대상자의 내신서와 일치하는지 확인하고, 우대자·유예자는 인사관리기준을 확인해 직접 적어요. 교번·확인자·작성자를 넣고, 칸 안의 내용이 모두 보이도록 편집해요.</li>
+      <li><b>인쇄</b>활성 시트 인쇄, 가로 방향, ‘한 페이지에 모든 열 맞추기’를 권장해요.</li>
+      <li><b>다른 이름으로 저장</b>내려받은 서식 이름에 학교명을 붙여요. 예: <b>서식1-1. 전보대상자(초등) OO초</b> · 파일 형식은 Excel 통합 문서</li>
+      <li><b>공문 제출</b>서식 1·3·4·6·11은 공문에 엑셀 파일 첨부(전자문서는 ‘비공개 5호 및 6호, 직원열람제한 영구’), 출력물은 날인해 인편 제출. 마감은 <b>2026. 12. 30.(수) 17:00</b>.</li>
+    </ol>
   </div></details>
   <details class="acc" id="mergeAcc"><summary>교감용: 여러 명 합쳐 학교 명부 만들기<span class="ref">엑셀</span></summary><div class="body">
     <p style="margin-top:0"><span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>서버 없음 · 파일은 이 기기 안에서만 읽어요</span></p>
-    <p class="small muted">선생님들이 ‘희망 내신 정리’에서 내려받은 엑셀 파일을 모두 고르면, 서식1(직위별)·3·4·6·11에 우대 → 만료 → 희망 순으로 채운 <b>학교 명부 한 파일</b>을 만들어요. 공식 ‘초등교원전보시스템’ 입력 전 학교 안에서 미리 취합·점검하는 용도예요.</p>
+    <p class="small muted">선생님들이 ‘희망 내신 정리’에서 내려받은 엑셀 파일을 모두 고르면, 서식1(직위별)·3·4·6·11에 우대 → 만료 → 희망 순으로 채운 <b>학교 명부 한 파일</b>을 만들어요. 공식 ‘유·초등교원 전보시스템’ 입력 전 학교 안에서 미리 취합·점검하는 용도예요.</p>
     <label class="btn" style="display:inline-block;cursor:pointer">파일 고르기 (여러 개)<input type="file" id="mFiles" accept=".xlsx" multiple style="display:none"></label>
     <ul class="files clean" id="mList" style="list-style:none;padding:0;margin:10px 0"></ul>
     <div class="fgrid">
@@ -954,17 +1092,17 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
       <label>작성자(교감) 성명<input type="text" id="mVice"></label>
     </div>
     <div class="row" style="margin-top:12px"><button class="btn pri" id="mGo" disabled>학교 명부 내려받기</button><span class="small muted" id="mStat"></span></div>
-    <p class="small faint" style="margin:8px 0 0">서식1은 30명, 서식3·4는 15명, 서식11은 10명까지 들어가요. 내려받은 뒤 공식 시스템에서 받은 파일·내신서와 꼭 대조하세요.</p>
+    <p class="small faint" style="margin:8px 0 0">서식1은 30명, 서식3·4는 15명, 서식11은 10명까지 들어가요. 파일 이름은 설명회 안내(예: 서식1-1. 전보대상자(초등) OO초)에 맞춰 만들어지고, ‘사전점검’ 표시가 붙어요. 공문에는 전보시스템에서 내려받은 [내신명부 EXCEL] 파일을 내고, 이 파일은 그 파일·내신서와 대조하는 데 쓰세요.</p>
   </div></details>
 </section>
 
 <!-- ===================== 전보 유예 ===================== -->
 <section class="page" id="p-defer">
   <div class="ph"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div>
-    <div><h2>전보 유예 자가진단</h2><p>만료자라도 사유에 해당하면 학교장 내신으로 전보를 미룰 수 있어요<span class="ref">기준 제25조</span></p></div></div>
+    <div><h2>전보 유예 자가진단</h2><p>만료자라도 사유에 해당하면 학교장 내신으로 전보를 미룰 수 있어요<span class="ref">기준 제25조 · 지침 24 · 16~17·41~43쪽</span></p></div></div>
 
   <div class="rules">
-    <div><b>본인 동의 + 학교장 내신</b>둘 다 있어야 하고, 모든 사유에 <b>유예원(서식5)</b>을 내요.</div>
+    <div><b>본인 동의 + 학교장 내신</b>둘 다 있어야 하고, 모든 사유에 <b>유예원(서식5)</b>, 정년 외 모든 사유에 <b>사유 확인서(서식5-1)</b>를 내요.</div>
     <div><b>농촌 지역 학교는 불가</b>승진가산점이 부여되는 농촌 지역 학교는 유예할 수 없어요.</div>
     <div><b>학급 감축 등이면 불가</b>학급 감축 등 부득이한 사유가 생기면 유예할 수 없어요.</div>
     <div><b>교차 유예 불가</b>사유를 바꿔 가며 이어서 유예할 수 없어요. 대부분 1년, 1회.</div>
@@ -983,7 +1121,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
   </div>
   <div class="card result" id="deferResult"></div>
   <div class="grp-t">참고</div>
-  <details class="acc" id="roleTemp"><summary>기간제교사 임용 (휴직 등 결원 시)<span class="ref">기준 제10조 · 지침 3</span></summary><div class="body">
+  <details class="acc" id="roleTemp"><summary>기간제교사 임용 (휴직 등 결원 시)<span class="ref">기준 제10조 · 지침 7 · 9·32쪽</span></summary><div class="body">
     기간제교사는 학교장이 임용하고 「전남광주통합특별시교육청 계약제교원 운영 지침」을 따라요. 동점자 순위는 ① 장애인 교원 ② 본시 초등 신규교사 임용후보자 명부 등재자 ③ 타 시·도 명부 등재자 ④ 62세 이하 초·특수학교 교원자격증 소지자 순입니다.
   </div></details>
 </section>
@@ -991,7 +1129,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
 <!-- ===================== 연령대 ===================== -->
 <section class="page" id="p-age">
   <div class="ph"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="12" width="4" height="8" rx="1"/></svg></div>
-    <div><h2>연령대별 배치</h2><p>점수가 높아도 원하는 학교에 못 가는 가장 큰 이유<span class="ref">기준 제19조 4항 · 지침 6.가</span></p></div></div>
+    <div><h2>연령대별 배치</h2><p>점수가 높아도 원하는 학교에 못 가는 가장 큰 이유<span class="ref">기준 제19조 4항 · 지침 16.나 · 11·35쪽</span></p></div></div>
 
   <div class="card">
     <h3>연령대 구분 <span class="small muted">(2027. 1. 1.자 기준)</span></h3>
@@ -1003,6 +1141,23 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
     </div>
     <div class="row" style="margin-top:6px"><label for="birth" class="small" style="font-weight:700">생년월일로 내 연령대 찾기</label><input type="date" id="birth" min="1950-01-01" max="2005-12-31"></div><p style="margin:6px 0 0"><span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>서버 없음 · 생년월일은 전송되지 않아요</span></p>
     <p class="fn">비율은 광주 공립 초등교사 전체의 연령대별 비율(업무처리지침 기재)입니다.</p>
+  </div>
+
+  <div class="card" id="flowCard">
+    <h3>학교는 이런 순서로 정해져요 <span class="ref">설명회 20쪽</span></h3>
+    <div class="flow">
+      <div class="st"><i>1</i><b>만료(우대)자</b>1~10희망 학교 배정</div><span class="ar">›</span>
+      <div class="st"><i>2</i><b>만료(일반)자</b>1~10희망 학교 배정</div><span class="ar">›</span>
+      <div class="st"><i>3</i><b>일반 희망자</b>1~10희망 학교 배정</div><span class="ar">›</span>
+      <div class="st"><i>4</i><b>1~10 구역 배정</b>희망 구역 안에서 학급 수 기준으로 정렬해 배정</div><span class="ar">›</span>
+      <div class="st"><i>5</i><b>임의 배정</b>여기까지 정해지지 않은 사람</div>
+    </div>
+    <ul class="clean small" style="margin-top:8px">
+      <li>각 단계 안에서는 학교별·연령대별 서열명부(서열 점수 → 동점자 순위)로 정해요. 그래서 연령대 자리가 찬 학교는 희망 순위가 높아도 배정되지 않을 수 있어요.</li>
+      <li>희망학교 10곳에서 모두 배정되지 않으면 <b>희망 구역 순서</b>로 넘어가요. 희망 구역 10개와 서식1의 ‘희망순서(학급 수 많은 학교/적은 학교)’ 표시를 꼼꼼히 채우는 이유예요.</li>
+      <li>희망 구역까지 정해지지 않으면 교육지원청이 임의 배정해요.</li>
+    </ul>
+    <p class="fn">흐름은 설명회 자료의 ‘전보 배정 업무 흐름 안내’를 옮긴 것이에요. ‘학급 수 기준 정렬’에 서식1의 희망순서 표시가 어떻게 쓰이는지는 자료에 자세한 풀이가 없으니 교육지원청 안내를 확인하세요.</p>
   </div>
 
   <div class="card">
@@ -1055,18 +1210,19 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
   <div class="wrap">
     <p class="ft-line"><b>비공식 참고용 사이트</b> · 교육청·교육지원청 공식 사이트가 아니며, 최종 기준은 공문과 교육지원청 안내를 따라요.</p>
     <div class="ft-row">
-      <details class="ft"><summary>근거 자료 8종</summary>
+      <details class="ft"><summary>근거 자료 9종 · 쪽수 안내</summary>
         <ul class="ft-src">
-          <li><span class="ab">기준</span>2027학년도 초등 교육공무원 인사관리기준(광주) <span class="faint">(2026. 11. 개정)</span></li>
-          <li><span class="ab">지침</span>같은 기준 업무처리지침(광주동·서부교육지원청)</li>
-          <li><span class="ab">참고</span>같은 기준 업무처리지침(시교육청)</li>
+          <li><span class="ab">기준</span>2027학년도 초등 교육공무원 인사관리기준(광주) <span class="faint">(2026. 11. 개정 · 『2027 인사 업무 처리 지침 및 인사 서류 작성 요령』 수록)</span></li>
+          <li><span class="ab">지침</span>2027학년도 초등 교육공무원 인사관리기준 업무처리지침(시교육청)</li>
+          <li><span class="ab">동·서부 지침</span>같은 기준 업무처리지침(광주동·서부교육지원청, 2026. 8. 24.)</li>
           <li><span class="ab">학교</span>2027 인사구역별 학교 일람표</li>
           <li><span class="ab">특구</span>2026 초등 교육공무원 인사실무 [별표 1] 인사특구학교</li>
           <li><span class="ab">농촌</span>농촌학교 현황(2024. 6. 28. 기준)</li>
           <li><span class="ab">학급</span>2026. 9. 1.자 학교별 학급 현황(일반·특수·한국어학급, 휴교 표시)</li>
-          <li><span class="ab">요령</span>2026학년도 초등 교원 전보서류 작성 요령(동·서부교육지원청) — 서식 번호·증빙 방법·한국어학급 운영 학교</li>
+          <li><span class="ab">요령</span>2027학년도 초등 교원 전보서류 작성 요령(동·서부교육지원청) — 서식 번호·증빙 방법·한국어학급 운영 학교</li>
+          <li><span class="ab">설명회</span>2027. 3. 1.자 유·초등 교육공무원 전보 인사 및 다면평가 관련 설명회 자료(동·서부교육지원청, 2026. 12.)</li>
         </ul>
-        <p class="ft-hint">본문의 ‘기준 제19조 6항’은 인사관리기준 조항, ‘지침 6.카’는 동·서부 업무처리지침 항목, ‘서식7’은 2026 작성 요령의 서식 번호예요.</p>
+        <p class="ft-hint">본문의 ‘기준 제19조 6항’은 2027 인사관리기준(광주) 조항, ‘지침 16.마’는 2027 업무처리지침(시교육청) 항목, ‘동·서부 지침 5.바’는 동·서부교육지원청 업무처리지침 항목, ‘서식7’은 2027 작성 요령의 서식 번호예요. ‘11쪽’ 같은 쪽수는 『2027학년도 초등 교육공무원 인사 업무 처리 지침 및 인사 서류 작성 요령』(시교육청) 책자 쪽수, ‘설명회 22쪽’은 2027. 3. 1.자 전보 인사 설명회 자료(동·서부교육지원청) 쪽수예요. 동·서부 설명회 자료의 조항 번호(예: 제8조 ⑪)는 동·서부교육지원청 인사관리기준 번호라 이 사이트 표기와 다를 수 있어요.</p>
       </details>
       <details class="ft"><summary><span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>서버 없는 사이트</span> 개인정보</summary>
         <p>이 사이트는 서버 없이 브라우저 안에서만 작동해요. 입력한 정보(집 위치, 체크 항목, 희망학교, 성명·생년월일 등)는 어디로도 전송되지 않고, 저장되지도 않아 새로고침하면 사라집니다.</p><p>엑셀 파일도 내 기기 안에서 만들어져 바로 내려받아져요(엑셀 생성 도구: ExcelJS, MIT 라이선스). 지도 표시와 주소 검색에는 카카오맵을 사용하며, 이때 주소 검색어만 카카오맵으로 전달돼요.</p>
@@ -1126,7 +1282,9 @@ const TODAY = new Date(); TODAY.setHours(0,0,0,0);
 /* 농촌학교 — 농촌학교 현황(2024. 6. 28. 기준, 초 11교, 광주동초는 충효분교 포함) */
 const RURAL = ['광주동','광주지산','평동','삼도','본량','임곡','무학','송학','동곡','대촌중앙','광주북'];
 /* 한국어학급 운영 학교 — 2026학년도 초등 교원 전보서류 작성 요령 기준 (2027에 바뀔 수 있음) */
-const KOREAN = ['대반','영천','월곡','하남중앙','어등']; // 2026 요령 4교 + 2026. 9. 1.자 학급 현황(어등초 한국어학급 1)
+const KOREAN = ['대반','영천','월곡','하남중앙','어등']; // 2027 작성 요령 43쪽: 동점자 5순위 순차 적용
+/* 동점자 5번 적용 시작일: 대반·영천·월곡·하남중앙 2026. 3. 1.자부터, 어등 2028. 3. 1.자부터 */
+const KR_FROM = {'어등':{date:'2028-03-01', label:'2028. 3. 1.'}};
 /* 학급 수 — 2026. 9. 1.자 학교별 학급 현황 [일반, 특수, 한국어학급] (일반학급 수에 한국어학급 포함 표기) */
 const CLS_DATE='2026. 9. 1.';
 const CLS={"각화":[37,2],"건국":[47,2],"경양":[35,1],"광주계림":[53,2],"광주남":[26,2],"광주동":[6,1],"광주동산":[15,1],"광주동운":[11,1],"광주문화":[17,2],"광주북":[6,1],"광주산수":[11,1],"광주서림":[22,1],"광주서산":[14,1],"광주서석":[9,1],"광주수창":[17,1],"광주양산":[18,1],"광주용봉":[8,1],"광주용산":[14,1],"광주우산":[9,1],"광주운암":[24,1],"광주장원":[12,1],"광주중앙":[5,0],"광주중흥":[22,1],"광주지산":[7,1],"광주풍향":[18,1],"광주학운":[17,1],"광주효동":[52,3],"대자":[37,1],"동림":[25,2],"두암":[12,0],"매곡":[14,1],"무등":[13,1],"문산":[25,1],"문우":[11,1],"문정":[9,1],"문흥":[10,1],"문흥중앙":[16,1],"본촌":[46,1],"삼각":[27,2],"삼정":[6,1],"서일":[17,1],"신용":[47,2],"양지":[23,2],"연제":[46,2],"오정":[8,1],"오치":[8,2],"용두":[33,2],"용주":[15,1],"율곡":[12,1],"일곡":[23,1],"일동":[19,1],"일신":[21,0],"지한":[25,1],"태봉":[44,2],"하백":[35,0],"한울":[27,1],"참미르":[27,1],"계수":[14,1],"고실":[39,1],"광림":[21,1],"광주광천":[26,2],"광주극락":[9,1],"광주농성":[13,1],"광주대성":[21,1],"광주방림":[25,2],"광주백운":[23,1],"광주봉주":[17,2],"광주상무":[27,1],"광주서":[28,2],"광주양동":[9,1],"광주월산":[19,1],"광주제석":[30,1],"광주학강":[22,1],"광주화정":[13,1],"광주효덕":[28,1],"금구":[18,1],"금당":[9,1],"금부":[16,2],"금호":[9,2],"대반":[24,1,4],"대촌중앙":[22,2],"도산":[11,1],"동곡":[6,0],"마재":[12,1],"마지":[28,1],"만호":[47,1],"목련":[8,1],"무학":[6,0],"미산":[22,1],"본량":[6,0],"봉산":[33,1],"봉선":[15,1],"불로":[36,0],"비아":[13,1],"빛고을":[23,1],"빛여울":[44,1],"산월":[6,1],"산정":[53,0],"삼도":[5,1],"새별":[38,1],"서광":[23,2],"선운":[55,2],"선창":[39,2],"성덕":[41,2],"성진":[17,1],"송우":[27,2],"송정":[25,1],"송정동":[19,1],"송정서":[19,1],"송정중앙":[18,2],"송학":[6,1],"수문":[35,1],"수완":[62,1],"신암":[29,2],"신창":[45,1],"어등":[18,2,1],"어룡":[33,2],"염주":[24,1],"영천":[16,1,1],"운남":[21,2],"운리":[17,1],"운천":[29,1],"월계":[18,1],"월곡":[42,2,3],"월봉":[40,1],"유덕":[19,1],"유안":[29,2],"유촌":[22,0],"은빛":[31,1],"임곡":[6,1],"장덕":[36,2],"장산":[29,1],"정암":[23,1],"조봉":[35,0],"주월":[53,1],"진남":[15,1],"진만":[19,1],"진월":[27,1],"진제":[22,0],"첨단":[21,1],"치평":[18,1],"큰별":[37,1],"평동":[9,1],"풍암":[24,1],"풍영":[28,1],"하남":[26,2],"하남중앙":[18,1,4],"화개":[32,1],"화정남":[45,2],"효천":[48,2],"운수":[12,1]};
@@ -1147,7 +1305,7 @@ ZONES.forEach(z=>{
     const ru = RURAL.includes(base) && !switched;
     const tgSoon = sw && !switched ? sw : null;
     const tgFrom = sw && switched ? sw : null;
-    SCHOOLS.push({id:SCHOOLS.length, name, zone:z.id, zn:z.n, office:z.office, color:z.color, inn, sp, tg, ru, kr:KOREAN.includes(base), cls:CLS[base]?{g:CLS[base][0],sp:CLS[base][1],kr:CLS[base][2]||0}:null, closed:CLOSED.includes(base), tgSoon, tgFrom, query, match, lat:null, lng:null,
+    SCHOOLS.push({id:SCHOOLS.length, name, zone:z.id, zn:z.n, office:z.office, color:z.color, inn, sp, tg, ru, kr:KOREAN.includes(base), cls:CLS[base]?{g:CLS[base][0],sp:CLS[base][1],kr:CLS[base][2]||0}:null, closed:CLOSED.includes(base), tgSoon, tgFrom, krSoon:(KR_FROM[base]&&TODAY<new Date(KR_FROM[base].date+'T00:00:00'))?KR_FROM[base]:null, query, match, lat:null, lng:null,
       note: base==='광주동' ? '충효분교 포함' : ''});
   });
 });
@@ -1316,7 +1474,7 @@ function renderFilters(){
   if(st.types.has('inn')) tips.push('<b>혁신학교</b> 일람표의 혁) 표시 학교. 교사 정원 10% 이내에서 민주적 절차로 전보 유예 가능');
   if(st.types.has('tg')) tips.push('<b>인사특구</b> 인정기간 중인 학교(종료된 학교 제외)'+SCHOOLS.filter(x=>x.tgSoon).map(x=>` · ${x.name}는 ${x.tgSoon.label}부터 인사특구`).join(''));
   if(st.types.has('ru')) tips.push('<b>농촌학교</b> 농촌학교 현황(2024. 6. 28.) 기준. 근무 1회 한정, 전보 유예 불가');
-  if(st.types.has('kr')) tips.push('<b>한국어학급 운영 학교</b> 2026 전보서류 작성 요령 기준(바뀔 수 있음). 동점자 5번과 다문화 유예 사유에 관련');
+  if(st.types.has('kr')) tips.push('<b>한국어학급 운영 학교</b> 2027 전보서류 작성 요령 기준. 동점자 5번은 대반·영천·월곡·하남중앙 2026. 3. 1.자부터, 어등 2028. 3. 1.자부터 적용. 다문화 유예 사유와도 관련');
   $('#typeInfo').innerHTML=tips.join('<br>'); $('#typeInfo').classList.toggle('on',tips.length>0);
 }
 $('#cInn').textContent=cntOf('inn'); $('#cTg').textContent=cntOf('tg'); $('#cRu').textContent=cntOf('ru'); $('#cKr').textContent=cntOf('kr');
@@ -1407,7 +1565,7 @@ function typeNote(s){
   if(s.inn) a.push('혁신학교: 학교 구성원 민주적 절차로 교사 정원 10% 이내 전보 유예 가능');
   if(s.tg) a.push('인사특구학교(인정기간 진행 중)');
   if(s.tgFrom) a.push(`${s.tgFrom.label}부터 인사특구학교 (그 이전 경력은 농촌지역학교 경력)`);
-  if(s.kr) a.push('한국어학급 운영 학교(2026 요령 기준): 외국인 학생 50% 이상 학급 담임 2년 이상이면 동점자 5번, 다문화 유예 사유 해당 가능');
+  if(s.kr) a.push(s.krSoon? `한국어학급 운영 학교: 동점자 5번(외국인 학생 50% 이상 학급 담임 2년 이상)은 <b>${s.krSoon.label}자 전보부터</b> 적용돼요(2027 작성 요령). 다문화 유예 사유는 해당 가능` : '한국어학급 운영 학교(2027 작성 요령): 외국인 학생 50% 이상 학급 담임 2년 이상이면 동점자 5번, 다문화 유예 사유 해당 가능');
   if(s.ru) a.push('농촌학교: 근무 1회 한정, 전보 유예 불가'+(s.name.startsWith('광주북')?'':', 우대전보(파견 경력자) 대상 학교에서 제외'));
   if(s.tgSoon) a.push(`${s.tgSoon.until}까지는 농촌학교, ${s.tgSoon.label}부터는 농촌학교가 아니고 인사특구학교 (${s.tgSoon.label} 이전 경력은 농촌지역학교 경력)`);
   return a.length? '<ul class="clean" style="margin:0">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>' : '<span class="muted">해당 없음</span>';
@@ -1419,7 +1577,7 @@ function selectSchool(id, pan){
     <div class="sh-head"><div><div class="sh-name">${esc(s.name)}${s.note?` <span class="small muted" style="font-weight:600">(${s.note})</span>`:''}</div>
       <div class="small muted"><span class="sw" style="background:${z.color}"></span> ${s.zone} · ${s.office}교육지원청</div></div>
       <button class="btn sm" data-x>닫기</button></div>
-    <div class="row" style="gap:4px;margin-top:8px">${s.inn?'<span class="tag inn">혁신학교</span>':''}${s.tg?'<span class="tag tg">인사특구</span>':''}${s.ru?'<span class="tag ru">농촌학교</span>':''}${s.kr?'<span class="tag kr">한국어학급</span>':''}${s.tgSoon?`<span class="tag soon">${s.tgSoon.label}부터 인사특구</span>`:''}${s.sp?'<span class="tag sp">특수학교</span>':''}</div>
+    <div class="row" style="gap:4px;margin-top:8px">${s.inn?'<span class="tag inn">혁신학교</span>':''}${s.tg?'<span class="tag tg">인사특구</span>':''}${s.ru?'<span class="tag ru">농촌학교</span>':''}${s.kr?'<span class="tag kr">한국어학급</span>':''}${s.krSoon?`<span class="tag soon">${s.krSoon.label}부터 동점자 5번</span>`:''}${s.tgSoon?`<span class="tag soon">${s.tgSoon.label}부터 인사특구</span>`:''}${s.sp?'<span class="tag sp">특수학교</span>':''}</div>
     <dl class="kv">
       <dt>학교 유형</dt><dd>${typeNote(s)}</dd>
       ${(tieSt[3]===true||tieSt[4]===true)&&st.homeZone?`<dt>동점자 3·4번</dt><dd>${st.homeZone===s.zone?'<b style="color:var(--ok)">거주지 구역(추정) 학교</b> · 적용 가능':'거주지 구역(추정) 밖 · 적용 안 될 수 있음'}</dd>`:''}
@@ -1773,7 +1931,7 @@ const RES='거주 확인: 2026. 9. 1. 이전 전입해 현재까지 거주 중�
 const COUPLE='부부교사는 1인만 사용. 한 사람이 사용하면 그 교사가 그 학교에서 4년이 지나기 전에는 배우자가 사용할 수 없어요.';
 const LIVE='실거주 확인 서류 1가지: 통장의 실제 거주 확인서(학교장 경유)'+FM('7')+' — 통장 확인이 어려우면 관리소장 등 실제 거주를 확인할 수 있는 사람의 날인도 가능 — 또는 2026. 9. 1.~현재 공과금 납부 영수증 등(관리비 영수증처럼 본인 이름이 없으면 자동이체 통장 사본이나 신용카드 영수증 사본을 추가)';
 const TIE=[
- {n:1,t:'직무연수 이수 실적',d:'현임교 근무 중 받은 직무연수만(4년 기준 120시간). 휴직 기간 중 받은 연수는 제외. NEIS 인사기록 등재분만, 내신 서류 제출일까지 인정. 집합연수는 기간이 겹치지 않는지 확인.',
+ {n:1,t:'직무연수 이수 실적',d:'현임교 근무 중 받은 직무연수만(4년 기준 120시간). 휴직·파견 기간 중 받은 연수는 제외하되, 3호 파견(교육(지원)청·AI교육원 등) 기간 중 연수는 포함. 보결전담 순회(겸임)교사는 현임교 재직 1년, 늘봄지원연구사는 임기 2년 기준. NEIS 인사기록 등재분만, 내신 서류 제출일까지 인정. 집합연수는 기간이 겹치지 않는지 확인.',
   opts:[['120시간 이상',4],['90~119시간',3],['60~89시간',2],['30~59시간',1],['30시간 미만',0]], kind:'hours'},
  {n:2,t:'중증장애인 본인, 또는 중증장애인 배우자·미혼 자녀를 부양',d:'장애인복지법 시행규칙 [별표1]의 장애 정도가 심한 장애인.',
   sub:['초등교사는 12. 1.자 기준 일반학급 20학급 이상 학교를 희망할 때만, 특수·비교과 교사는 거주지역 인사구역 내 학교를 희망할 때만 적용돼요.',COUPLE],
@@ -1785,7 +1943,7 @@ const TIE=[
   sub:['거주지역 인사구역 내 학교를 희망할 때만 적용돼요.',RES,'전입 예정 교원(초빙·전입요청 제외)의 25% 범위 안에서만 적용돼요.',COUPLE],
   ev:['가족관계증명서 또는 주민등록등본(교사와 자녀 이름·생년월일 확인)','(출산 예정자) 임신확인서 또는 출산예정증명서(출산예정일 명기)',LIVE], zone:true},
  {n:5,t:'한국어학급 운영 학교에서 외국인 학생 50% 이상 학급 담임 2년 이상',d:'현임교 근무 중, 2024. 3. 1. 이후 경력부터. 일반학급 담임 24개월 이상(2027. 2. 28.자, 교감 확인). 외국인 = 외국 국적 학생.',
-  sub:['한 달 중 학급 내 외국인 비율이 50% 이상인 날이 하루라도 있으면 1개월로 계산해요. 비율은 소수점 이하를 버립니다.','내부결재로 증빙할 때는 외국인임을 보여 주는 서류(NEIS 명렬표, 학생생활기록부 등)와 월별 외국인 비율 현황(NEIS 월별 출석부 등)을 근거로 해요.','한국어학급 운영 학교(2026 요령 기준): 대반초, 영천초, 월곡초, 하남중앙초 — 학교 지도의 ‘한국어학급’ 필터로 확인'],
+  sub:['한 달 중 학급 내 외국인 비율이 50% 이상인 날이 하루라도 있으면 1개월로 계산해요. 비율은 소수점 이하를 버립니다.','내부결재로 증빙할 때는 외국인임을 보여 주는 서류(NEIS 명렬표, 학생생활기록부 등)와 월별 외국인 비율 현황(NEIS 월별 출석부 등)을 근거로 해요.','동점자 5번은 학교별로 차례로 적용돼요: 대반초·영천초·월곡초·하남중앙초는 2026. 3. 1.자부터, 어등초는 2028. 3. 1.자부터(2027 작성 요령) — 학교 지도의 ‘한국어학급’ 필터로 확인'],
   ev:['한국어학급 운영 학교 일반학급 담임 경력 확인서'+FM('8-1')+FM('8-2')+' — 학교장 확인대장 사본(교감 원본대조필) 또는 내부결재 공문']},
  {n:6,t:'6학년 담임 · 체육 교과전담 · 보직교사 경력',d:'현임교 근무 중 경력. 해당하는 것을 모두 고르세요.', kind:'multi',
   items:[
@@ -1793,7 +1951,7 @@ const TIE=[
    ['체육 교과전담 주 9시간 이상·12개월 이상 (2014. 3. 1.~2019. 2. 28. 경력만)','체육 교과전담교사 경력 확인서'+FM('8-4')+' — 학교장 발령대장 사본(교감 원본대조필) 또는 내부결재 공문'],
    ['보직(부장)교사 24개월 이상 (현임교 근무 중)','보직교사 경력 확인서'+FM('8-5')+' — 학교장 발령대장 사본(교감 원본대조필) 또는 내부결재 공문'],
    ['보결전담 순회(겸임)교사 1년 (2026학년도 선발, 6학년 담임과 동순위)','근무 사실 확인 서류 (교육지원청 안내 확인)'],
-   ['늘봄지원연구사 임기 마치고 복귀 (보직교사 2년과 동순위)','임기제 근무 경력 확인 (교육지원청 안내 확인)']
+   ['늘봄지원연구사 임기 마치고 복귀 (2025~2026학년도 선발, 보직교사 2년과 동순위)','임기제 근무 경력 확인 (교육지원청 안내 확인)']
   ],
   sub:['3. 15.자까지 신규 임용·전보 발령 후 다음 해 2월 말까지 6학년 담임(체육전담)을 했다면 12개월로 인정해요(5. 1.자 개교 학교는 10개월 이상이면 12개월로 간주).','같은 학년도 6학년 담임과 체육전담 경력을 합쳐 12개월 이상이면 인정(2019. 2. 28.까지 경력).','비교과·특수학교 교사는 보직교사 경력만 인정해요.']},
  {n:7,t:'교육경력이 많은 사람',d:'승진규정 제9조 [별표1] 경력, 제11조 기간 계산으로 자동 비교 (NEIS 확인, 서류 없음)',auto:true},
@@ -1850,7 +2008,7 @@ function renderTieResult(){
     (hit.length?`<ul class="clean">${hit.map(h=>`<li>${h}</li>`).join('')}</ul>`:'<p class="muted" style="margin:0">아직 고른 항목이 없어요. 7번(교육경력)과 10번(생년월일)은 모두에게 자동 적용됩니다.</p>')+
     warn+
     (ev.length?`<h3 style="margin-top:14px">준비할 증빙서류</h3><ul class="ev">${ev.map(([k,e])=>`<li><span class="faint small">[${k}]</span> ${e}</li>`).join('')}</ul>`:'')+
-    `<div class="row" style="margin-top:12px"><button class="btn pri" onclick="plan.step=3;openWish()">이 결과를 엑셀에 넣기 ›</button></div><p class="small faint" style="margin:10px 0 0">6학년 담임·체육전담·보직·한국어학급 담임 경력은 교감 확인이 필요해요. 서식 번호는 2026학년도 전보서류 작성 요령 기준이라 2027 요령에서 바뀔 수 있어요. 서류 양식과 제출 기한은 교육지원청 공문을 따르세요.</p>`;
+    `<div class="row" style="margin-top:12px"><button class="btn pri" onclick="plan.step=3;openWish()">이 결과를 엑셀에 넣기 ›</button></div><p class="small faint" style="margin:10px 0 0">6학년 담임·체육전담·보직·한국어학급 담임 경력은 교감 확인이 필요해요. 서식 번호는 2027학년도 전보서류 작성 요령 기준이에요. 서류 양식과 제출 기한은 교육지원청 공문을 따르세요.</p>`;
   updateBar();
 }
 
@@ -1864,7 +2022,7 @@ const DEFER=[
  {t:'발명교실 운영에 계속 필요',d:'동·서부 업무처리지침에 실린 사유',ev:'학교장 확인서'+FM('5-1')+' · 1년, 1회'},
  {t:'시교육청 지정 ‘키움 영재학급’ 운영교사(또는 차년도 예정자) 중 1인',d:'',ev:'학교장 인정서'+FM('5-1')+' · 1년, 1회'},
  {t:'출산휴가 중이거나 출산예정일이 3개월 이내인 여교사 (희망자)',d:'전보일 기준. 휴직 없이 출산휴가만 쓰는 경우이며 유예는 본인 선택',ev:'근무상황부 사본(교감 원본대조필) 또는 임신확인서·의사진단서(출산예정일 명기) 등'+FM('5-1')+' · 1년, 1회'},
- {t:'영어 교과전담교사 중 의무복무 잔여기간 1년 이하',d:'',ev:'학교장 확인서 · 1년, 1회'},
+ {t:'영어 교과전담교사 중 의무복무 잔여기간 1년 이하',d:'',ev:'학교장 확인서'+FM('5-1')+' · 1년, 1회'},
  {t:'혁신학교(예비·차년도 지정 포함) 교사',d:'교사 총 정원 10% 이내, 혁신학교 내실화에 필요하다고 학교 구성원 민주적 절차로 인정',ev:'학교장 요청'+FM('5-1')+' · 근거(회의록, 내부결재 등)는 학교가 자체 보관 · 1년, 1회', inn:true},
  {t:'시교육청 지정 한국어학급 담임교사 중 1인',d:'다문화교육 내실화에 필요하다고 학교 구성원 민주적 절차로 인정',ev:'학교장 요청'+FM('5-1')+' · 근거(회의록, 내부결재 등)는 학교가 자체 보관 · 1년, 1회', kr:true},
  {t:'중증장애인 (장애인고용촉진법 시행령 제4조)',d:'',ev:'중증장애인 등록 증빙 서류'+FM('5-1')+' · 1년, 1회'}
@@ -1898,8 +2056,8 @@ function renderDeferResult(){
     h+=`<ul class="ev">${[...defSt].sort((a,b)=>a-b).map(i=>`<li><b>${DEFER[i].t}</b><br><span class="small">${DEFER[i].ev}</span></li>`).join('')}</ul>`;
     if(defSt.size>1) h+=`<div class="note">여러 사유에 해당해도 유예는 하나의 사유로 신청해요. 사유를 바꿔 가며 이어서 유예할 수는 없어요.</div>`;
   }
-  h+=`<ul class="clean small muted" style="margin-top:10px"><li>모든 유예는 유예원(서식5)을 개인별로 내요.</li><li>농촌학교 근무 교사와 초빙교사는 출산·휴직·파견 예정이어도 전보 조치돼요.</li><li>복직자가 전보 유예자보다 현임교에 먼저 배치돼요.</li></ul>
-  <p class="small faint" style="margin:8px 0 0">서식 번호는 2026 작성 요령 기준이에요. 그 밖의 사항은 전보를 주관하는 교육지원청 안내를 따릅니다.<span class="ref">지침 8</span></p>`;
+  h+=`<ul class="clean small muted" style="margin-top:10px"><li>모든 유예는 유예원(서식5, 초등용·특수용)을 개인별로 내요. 정년 사유를 뺀 모든 유예자는 전보 유예 사유 확인서(서식5-1)도 내고, 서식5-2는 해당자만 내요.</li><li>농촌학교 근무 교사와 초빙교사는 출산·휴직·파견 예정이어도 전보 조치돼요.</li><li>복직자가 전보 유예자보다 현임교에 먼저 배치돼요.</li></ul>
+  <p class="small faint" style="margin:8px 0 0">서식 번호는 2027 작성 요령 기준이에요. 그 밖의 사항은 전보를 주관하는 교육지원청 안내를 따릅니다.<span class="ref">지침 24.거 · 43쪽</span></p>`;
   $('#deferResult').innerHTML=h;
   updateBar();
 }
@@ -1919,26 +2077,26 @@ $('#birth').onchange=e=>{
 const CHG=[
  {id:'c1',k:'mod',sc:'A',t:'적용 대상 명확화',sum:'통합 이후 신규 임용·교류 전입 교사도 이 기준을 똑같이 적용받아요',who:['신규 임용','교류 전입'],
   det:'전남광주통합특별시 출범 이후 선발 공고에 따라 종전 광주 관할로 신규 임용된 교원, 타 시·도나 종전 관할구역 간 교류로 전입한 교원도 적용 대상이에요. 적용 학교와 인사구역은 종전 광주 관할구역(‘관내’)이고, 인사지역은 관내 공립 초등학교 전체(단일 인사지역)예요.',
-  ba:['광주광역시 관내 학교·기관 근무 교원','종전 광주 관할(‘관내’) + 통합 후 신규·전입 교원까지'],ref:'기준 제3조 · 제17조 1항',date:'7. 20.·11. 20.'},
+  ba:['광주광역시 관내 학교·기관 근무 교원','종전 광주 관할(‘관내’) + 통합 후 신규·전입 교원까지'],ref:'기준 제3조 · 제17조 1항 · 7·10쪽',date:'7. 20.·11. 20.'},
  {id:'c2',k:'new',sc:'A',t:'보결전담 순회교사 48점',sum:'보결전담 순회(겸임)교사로 1년 근무하면 48점을 받아요',who:['보결전담 순회교사'],
-  det:'만료자와 같은 48점을 받고, 동점자 기준에서는 ‘6학년 담임 경력’과 같은 순위로 봐요. 2026학년도 선발자에 한해요.',ref:'기준 제19조 14항',date:'7. 20.',go:['score','서열 탭에서 내 순위 보기']},
+  det:'만료자와 같은 48점을 받고, 동점자 기준에서는 ‘6학년 담임 경력’과 같은 순위로 봐요. 2026학년도 선발자에 한해요.',ref:'기준 제19조 14항 · 13쪽',date:'7. 20.',go:['score','서열 탭에서 내 순위 보기']},
  {id:'c3',k:'mod',sc:'A',t:'정원 감축 학교 48점',sum:'폐교·휴교·학급 감축으로 정원이 줄어든 학교 교사는 48점을 받고 전보돼요',who:['폐교·휴교·학급 감축 학교','복직(귀)자'],
-  det:'2027. 3. 1.자 전보부터 적용해요. 이때 복직(귀)자는 근무 1년 미만이면 복직자 배치 기준, 1년 이상이면 일반 희망 기준을 적용해요.',ref:'기준 제19조 7항 · 지침 6.카',date:'7. 20.·8. 24.',go:['score','서열 탭에서 내 순위 보기']},
+  det:'2027. 3. 1.자 전보부터 적용해요. 이때 복직(귀)자는 근무 1년 미만이면 복직자 배치 기준, 1년 이상이면 일반 희망 기준을 적용해요.',ref:'기준 제19조 7항 · 지침 16.마 · 12·37쪽',date:'7. 20.·8. 24.',go:['score','서열 탭에서 내 순위 보기']},
  {id:'c4',k:'mod',sc:'A',t:'늘봄지원연구사 복귀',sum:'늘봄지원연구사 임기 2년을 마치고 복귀하면 48점을 받아요',who:['늘봄지원연구사'],
-  det:'48점과 함께 동점자 기준에서는 ‘보직교사 2년’과 같은 순위로 봐요.',ref:'기준 제31조 8항',date:'7. 20.',go:['score','서열 탭에서 내 순위 보기']},
+  det:'48점과 함께 동점자 기준에서는 ‘보직교사 2년’과 같은 순위로 봐요. 동·서부교육지원청 기준에는 2025~2026학년도 선발자에 한한다고 되어 있어요.',ref:'기준 제31조 8항 · 21쪽',date:'7. 20.',go:['score','서열 탭에서 내 순위 보기']},
  {id:'c5',k:'mod',sc:'A',t:'보직교사 1명 추가 임용',sum:'학교장이 보직교사 1명을 더 임용할 수 있어요',who:['보직교사','학교장'],
-  det:'학교 구성원 의견을 모으면 별도 승인 없이 배치 기준 외 보직교사 1명을 더 임용할 수 있어요.',ref:'지침 4',date:'8. 24.'},
+  det:'학교 구성원 의견을 모으면 별도 승인 없이 배치 기준 외 보직교사 1명을 더 임용할 수 있어요. 보직교사는 가급적 어느 한 성에 편중되지 않도록 임용해요.<br><b>보직교사 배치 기준</b>: 5학급 이하 1명 · 6~11학급 2명 · 12~17학급 4명 이내 · 18~23학급 6명 이내 · 24~29학급 8명 이내 · 30~35학급 10명 이내 · 36학급 이상 12명 이내',ref:'지침 12 · 33~34쪽',date:'8. 24.'},
  {id:'c6',k:'del',sc:'A',t:'우대 전보 ‘나’항 삭제',sum:'우대 전보(기준 제9조) 업무처리지침의 ‘나’항이 없어졌어요',who:['우대 전보 대상'],
   det:'동·서부 업무처리지침에는 ‘나. 삭제 &lt;2026.8.24.&gt;’로만 적혀 있어서, 없어진 항이 어떤 내용이었는지는 이 사이트가 받은 자료에 없어요. 우대 전보 대상이라면 교육지원청 안내로 확인하세요.',
-  ba:['지침 7. 우대 전보 ‘나’항 있음','‘나’항 삭제'],ref:'지침 7.나',date:'8. 24.'},
+  ba:['지침 7. 우대 전보 ‘나’항 있음','‘나’항 삭제'],ref:'동·서부 지침 7.나',date:'8. 24.'},
  {id:'c7',k:'new',sc:'B',t:'영양교사 직전 학교 금지',sum:'영양교사는 직전에 근무한 학교로 전보하지 않아요',who:['영양교사'],
-  det:'인사상 부득이한 경우는 예외예요. 36학급 이상 학교(영양교사 1인 배치) 3년 이상, 공동 급식 운영학교(광주산수초) 4년 이상 근무자 우선 전보 규정도 함께 정비됐어요.',ref:'기준 제19조의7',date:'7. 20.',go:['role:nu','다른 직위에서 영양교사 보기']},
+  det:'인사상 부득이한 경우는 예외예요. 36학급 이상 학교(영양교사 1인 배치) 3년 이상, 공동 급식 운영학교(광주산수초) 4년 이상 근무자 우선 전보 규정도 함께 정비됐어요.',ref:'기준 제19조의7 · 지침 18 · 14·39~40쪽',date:'7. 20.',go:['role:nu','다른 직위에서 영양교사 보기']},
  {id:'c8',k:'mod',sc:'B',t:'전문상담교사 우선 전보',sum:'전문상담교사 우선 전보와 순회교사 배치 순서가 정비됐어요',who:['전문상담교사'],
-  det:'순회교사 2년 이상, 36학급 이상 학교 4년 이상 근무자를 우선 전보하고, 순회교사 배치 순서를 새로 정했어요.',ref:'기준 제19조의8 2항',date:'7. 20.',go:['role:co','다른 직위에서 전문상담교사 보기']},
+  det:'순회교사 2년 이상, 36학급 이상 학교 4년 이상 근무자를 우선 전보하고, 순회교사 배치 순서를 새로 정했어요.',ref:'기준 제19조의8 2항 · 15쪽',date:'7. 20.',go:['role:co','다른 직위에서 전문상담교사 보기']},
  {id:'c9',k:'mod',sc:'B',t:'신규 수석교사 배치',sum:'신규 수석교사는 선발 당시 학교에 배치하는 게 원칙이에요',who:['수석교사'],
-  det:'이미 수석교사가 있는 학교에서 선발되면 희망 학교·대규모 학교·연구(혁신)학교 등을 참고해 정해요.',ref:'기준 제6조 3항',date:'7. 20.',go:['role:hd','다른 직위에서 수석교사 보기']},
+  det:'이미 수석교사가 있는 학교에서 선발되면 희망 학교·대규모 학교·연구(혁신)학교 등을 참고해 정해요.',ref:'기준 제6조 3항 · 지침 3.나 · 8·32쪽',date:'7. 20.',go:['role:hd','다른 직위에서 수석교사 보기']},
  {id:'c10',k:'mod',sc:'B',t:'관련 지침 이름',sum:'기간제·원로·초빙교사 관련 지침 이름이 바뀌었어요',who:['기간제교사','원로교사','초빙교사'],
-  det:'내용 변경 없이 지침 이름만 통합 교육청 이름으로 바뀌었어요.',ba:['광주광역시교육청 ○○ 지침','전남광주통합특별시교육청 ○○ 지침'],ref:'기준 제7조 3항 · 제10조 3항 · 제27조',date:'7. 20.'}
+  det:'내용 변경 없이 지침 이름만 통합 교육청 이름으로 바뀌었어요.',ba:['광주광역시교육청 ○○ 지침','전남광주통합특별시교육청 ○○ 지침'],ref:'기준 제7조 3항 · 제10조 3항 · 제27조 · 8~9·18쪽',date:'7. 20.'}
 ];
 const BADGE={new:'<span class="tag new">신설</span>',mod:'<span class="tag mod">개정</span>',del:'<span class="tag del">삭제</span>'};
 const chgF={k:'',sc:''};
@@ -1988,33 +2146,34 @@ renderChg();
    다른 직위
    ========================================================= */
 const ROLES=[
- {k:'vp',t:'교감',tag:'만 4년 만료 · 정년 1년 이내 제외',ref:'기준 제18조 · 제23조',secs:[
+ {k:'vp',t:'교감',tag:'만 4년 만료 · 정년 1년 이내 제외',ref:'기준 제18조 · 제23조 · 지침 22 · 11·16·41쪽',secs:[
   ['만료·제외','제18조',`<ul class="clean"><li>임용일(전보·전직·신규)로부터 만 4년이 되는 3. 1.자 또는 9. 1.자에 <b>만료로 전보</b>해요.</li><li>정년 잔여기간 <b>1년 이내</b>면 전보하지 않아요.</li></ul>`],
   ['전보 기준','제18조',`<ul class="clean"><li>인사 내신 자료에 근무 기간 경력을 <b>월 1점</b>씩 반영해요. 근무성적평정점은 반영하지 않아요.</li><li>현임교 근무 연한, 교감 경력, 학교경영지원 역량, 청렴성, 학부모 여론 등을 종합해서 봐요.</li></ul>`],
   ['유예','제23조',`<ul class="clean"><li>혁신학교(예비·차년도 포함) 교감은 학교 구성원의 민주적 절차로 인정되면 학교장 요청으로 <b>1년, 1회</b> 유예할 수 있어요.</li></ul>`]]},
- {k:'hd',t:'수석교사',tag:'정년 2년 이하 제외 · 승진 가산점 없음',ref:'기준 제17조 5항 · 제24조',doc:'hd',secs:[
+ {k:'hd',t:'수석교사',tag:'정년 2년 이하 제외 · 승진 가산점 없음',ref:'기준 제6조 3항 · 제17조 5항 · 제24조 · 8·11·16쪽',doc:'hd',secs:[
   ['만료·제외','제24조',`<ul class="clean"><li>근속 연한은 교사와 같아요(1년 이상 4년 이하).</li><li>정년 잔여기간 <b>2년 이하</b>면 전보하지 않아요.</li></ul>`],
   ['전보 기준','제24조',`<ul class="clean"><li>인사 내신 자료에 <b>월 1점</b>씩 반영해요.</li><li>근무 연한, 업무평가(직무수행능력), 컨설팅 장학 활동 실적, 청렴성, 학부모 여론 등을 종합해서 봐요.</li></ul>`],
   ['배치 학교 순서','제24조',`<ol class="rsteps"><li>수석교사 배치를 희망한 학교</li><li>수석교사를 추천해 선발된 학교</li><li>추천했지만 선발되지 않은 학교</li><li>대규모 학교</li><li>연구·혁신학교 등</li></ol>`],
+  ['신규 수석교사 배치','제6조 ③항',`<ul class="clean"><li>신규로 임용되는 수석교사는 <b>선발 당시 소속 학교 배치</b>가 원칙이에요. 학기 중 신규 임용이나 정원 조정 등 교원 수급상 불가피하면 예외예요.</li><li>이미 수석교사가 배치된 학교에서 선발되면 배치 희망 학교, 대규모 학교(학급 수 기준), 연구학교·혁신학교 등을 참고해 정해요. <span class="faint">(지침 3.나)</span></li></ul>`],
   ['알아 둘 점','제17조 5항',`<ul class="clean"><li>농촌·소규모학교 지역가산점 등 <b>승진 가산점을 받지 않아요</b>.</li></ul>`]]},
- {k:'sp',t:'특수교사',tag:'8년 연속 근무 시 특수학급(교) 우선 전보',ref:'기준 제19조의2',common:1,doc:'sp',wish:'sp',secs:[
+ {k:'sp',t:'특수교사',tag:'8년 연속 근무 시 특수학급(교) 우선 전보',ref:'기준 제19조의2 · 13~14쪽',common:1,doc:'sp',wish:'sp',secs:[
   ['우선 전보','제19조의2',`<ul class="clean"><li>특수학교(급) 교사로 <b>8년 이상 연속</b> 근무했는데 그동안 특수학급(교) 근무가 4년 미만이면 특수학급(교)으로 우선 전보가 원칙이에요. 우리 교육청 소재 학교 경력만 인정해요.</li><li>특수학교 우선 전보는 전체 전입 예정 정원의 <b>40% 이내</b>예요.</li><li>특수교육지원센터에서 <b>4년 이상</b> 근무하면 희망 학교에 우선 전보할 수 있어요(2022. 2. 28.자 이전 센터 전입자는 종전 규정).</li></ul>`],
   ['우선 전보가 겹칠 때','제19조의2',`<div class="rchain"><span>특수학급(교) 경력이 적은 사람</span><span>특수교육 경력이 많은 사람</span><span>생년월일이 빠른 사람</span></div>`],
   ['교류 배치 순서','제19조의2',`<ol class="rsteps"><li>국가유공자·중증장애인 등 우대 대상</li><li>특수학교(급) 우선 전보 대상</li><li>특수교육지원센터 4년 이상 근무자</li><li>근무 만료자</li><li>일반 희망자</li></ol><p class="rnote">같은 단계에서 점수가 같으면 일반 동점자 순위를 적용해요.</p>`],
   ['제외','제19조의2',`<ul class="clean"><li>직전에 근무한 특수학교로는 인사상 불가피한 경우가 아니면 전보하지 않아요.</li></ul>`],
   ['서식','작성 요령',`<ul class="clean"><li>초등학교 ↔ 특수학교 전직을 희망하면 <b>서식6</b>과 증빙서류를 내요.</li></ul>`]]},
- {k:'he',t:'보건교사',tag:'일반 교사와 같은 전보 규정',ref:'기준 제19조의4',common:1,doc:'he',wish:'he',secs:[
+ {k:'he',t:'보건교사',tag:'일반 교사와 같은 전보 규정',ref:'기준 제19조의4 · 14쪽',common:1,doc:'he',wish:'he',secs:[
   ['전보 기준','제19조의4',`<ul class="clean"><li>일반 교사와 같은 전보·우대 전보 규정을 적용해요.</li></ul>`],
   ['학교급 간 전직','제19조의4',`<ul class="clean"><li>유·초·중등 간 전직은 <b>1:1 동수 전직</b>이 원칙이에요.</li></ul><div class="rchain"><span>현 학교급 교육경력이 많은 사람</span><span>생년월일이 빠른 사람</span></div>`]]},
- {k:'li',t:'사서교사',tag:'일반 교사와 같은 전보 규정',ref:'기준 제19조의5',common:1,doc:'li',wish:'li',secs:[
+ {k:'li',t:'사서교사',tag:'일반 교사와 같은 전보 규정',ref:'기준 제19조의5 · 14쪽',common:1,doc:'li',wish:'li',secs:[
   ['전보 기준','제19조의5',`<ul class="clean"><li>일반 교사와 같은 전보·우대 전보 규정을 적용해요.</li></ul>`],
   ['학교급 간 전직','제19조의5',`<ul class="clean"><li>유·초·중등 간 전직은 <b>1:1 동수 전직</b>이 원칙이에요.</li></ul><div class="rchain"><span>현 학교급 교육경력이 많은 사람</span><span>생년월일이 빠른 사람</span></div>`]]},
- {k:'nu',t:'영양교사',tag:'36학급 이상 3년 근무 시 우선 전보',ref:'기준 제19조의7',common:1,doc:'nu',wish:'nu',big:1,secs:[
+ {k:'nu',t:'영양교사',tag:'36학급 이상 3년 근무 시 우선 전보',ref:'기준 제19조의7 · 지침 18 · 14·39~40쪽',common:1,doc:'nu',wish:'nu',big:1,secs:[
   ['우선 전보','제19조의7',`<ol class="rsteps"><li><b>36학급 이상 학교</b>(영양교사 1인 배치)에서 3년 이상 근무 <small>경합하면 학급 수가 많은 학교 근무자 우선</small></li><li>공동 급식 운영 학교(광주산수초)에서 4년 이상 근무</li></ol><p class="rnote">둘 다 해당하는 사람이 겹치면 위 번호 순서대로 우선해요.</p>`],
   ['36학급 경력 세는 법','제19조의7',`<ul class="clean"><li>현임교의 해당 학년도 <b>4. 1.자 학급 수</b>(일반학급 기준)로 봐요.</li><li>3년(36개월) 동안 <b>모두</b> 36학급 이상이어야 해요.</li><li>9. 1.자 신설학교는 신설 연도 10. 1.자 학급 수로 봐요.</li></ul>`],
   ['제외','제19조의7',`<ul class="clean"><li>직전에 근무한 학교로는 인사상 부득이한 경우가 아니면 전보하지 않아요. <span class="tag new">2026 신설</span></li></ul>`],
   ['서식','작성 요령',`<ul class="clean"><li>36학급 근무로 우선 전보를 받으려면 <b>서식10</b>을 내요.</li></ul>`]]},
- {k:'co',t:'전문상담교사',tag:'순회 2년 · 36학급 4년 근무 시 우선 전보',ref:'기준 제19조의8',common:1,doc:'co',wish:'co',big:1,secs:[
+ {k:'co',t:'전문상담교사',tag:'순회 2년 · 36학급 4년 근무 시 우선 전보',ref:'기준 제19조의8 · 지침 18 · 14~15·39~40쪽',common:1,doc:'co',wish:'co',big:1,secs:[
   ['교류','제19조의8',`<ul class="clean"><li>학교와 교육(지원)청에 근무하는 전문상담교사는 서로 교류해 전보할 수 있어요.</li></ul>`],
   ['우선 전보','제19조의8',`<ol class="rsteps"><li>교육(지원)청 <b>순회교사로 2년 이상</b> 근무 <small>파견·휴직·직위해제 기간 제외, 2021. 3. 1.자 근무자부터</small></li><li><b>36학급 이상 학교</b>에서 4년 이상 근무 <small>경합하면 학급 수가 많은 학교 근무자 우선</small></li></ol>`],
   ['순회교사 배치 순서','제19조의8',`<ol class="rsteps"><li>순회교사 근무 희망자</li><li>순회교사 경력이 없는 사람 중 전문상담교사 경력이 많은 사람</li><li>순회교사 경력이 적은 사람</li></ol><p class="rnote">2·3단계에서 겹치면 전보순위명부 후순위자를 먼저 배치해요.</p>`],
@@ -2030,7 +2189,7 @@ const R_COMMON=[
 let roleOn=null;
 const rName=k=>(ROLES.find(r=>r.k===k)||{}).t||k;
 function renderRoles(){
-  $('#rCommon').innerHTML=`<div class="rc-h"><b>비교과·특수 공통</b><span class="faint">해당 직위에 함께 적용돼요</span></div><ul>${R_COMMON.map(([t,ks])=>`<li><span>${t}</span><span class="rc-who">${ks.map(k=>`<i>${rName(k).replace('교사','')}</i>`).join('')}</span></li>`).join('')}</ul><p class="rc-ref">기준 제19조의2·4·5·7·8</p>`;
+  $('#rCommon').innerHTML=`<div class="rc-h"><b>비교과·특수 공통</b><span class="faint">해당 직위에 함께 적용돼요</span></div><ul>${R_COMMON.map(([t,ks])=>`<li><span>${t}</span><span class="rc-who">${ks.map(k=>`<i>${rName(k).replace('교사','')}</i>`).join('')}</span></li>`).join('')}</ul><p class="rc-ref">기준 제19조의2·4·5·7·8 · 13~15쪽 · 지침 16.나 4) · 35쪽</p>`;
   $('#rGrid').innerHTML=ROLES.map(r=>`<button class="rcard ${roleOn===r.k?'on':''}" data-r="${r.k}" aria-expanded="${roleOn===r.k}"><b>${r.t}</b><span>${r.tag}</span>${r.common?'<em>공통 사항 적용</em>':''}</button>`).join('');
   $('#roleList').innerHTML=ROLES.map(r=>`<details class="acc rdet" id="role-${r.k}" ${roleOn===r.k?'open':''} style="scroll-margin-top:120px"><summary>${r.t}<span class="rd-x">접기</span></summary><div class="body">
     <p class="rd-tag">${r.tag}${r.common?' · <a href="#" data-rc>공통 사항 적용</a>':''}</p>
@@ -2058,7 +2217,7 @@ function renderRoles(){
 }
 
 /* =========================================================
-   내신 서류 체크리스트 (2026 작성 요령 기준)
+   내신 서류 체크리스트 (2027 작성 요령 기준)
    ========================================================= */
 const DOC_ROLES=[['el','초등'],['sp','특수'],['he','보건'],['li','사서'],['nu','영양'],['co','전문상담'],['hd','수석교사']];
 const DOC_BASE={el:['1-1','2-1'],sp:['1-3','2-2'],he:['1-2','2-1'],li:['1-2','2-1'],nu:['1-2','2-3'],co:['1-2','2-4'],hd:[]};
@@ -2086,8 +2245,8 @@ function renderDocOut(){
     L.push('수석교사는 현임교 만료자로서 정년 잔여기간 2년 이하일 때만 유예 대상이에요.');
     if(o.has('defer')) L.push(`전보 유예자 명부 ${FM('4-1')}, 유예원 ${FM('5')} (개인별)`);
   } else {
-    L.push(`전보 대상자 명부 ${FM(DOC_BASE[r][0])}, 인사 내신 자료표 ${FM(DOC_BASE[r][1])} — 내신 자료표는 ‘초등교원전보시스템’에서 작성`);
-    if(o.has('pref')) L.push(`전보 우대자 명부 ${FM(el?'3-1':'3-2')} + 우대 사유별 증빙(본인 이름으로 신청한 증명서)`);
+    L.push(`전보 대상자 명부 ${FM(DOC_BASE[r][0])}, 인사 내신 자료표 ${FM(DOC_BASE[r][1])} — 내신 자료표는 ‘유·초등교원 전보시스템’에서 작성`);
+    if(o.has('pref')) L.push(`전보 우대자 명부 ${FM(el?'3-1':'3-2')} + 우대 사유별 증빙(교감 원본대조필): 유공자 증명서 · 파견은 인사기록카드(주요경력) 또는 근무경력 증빙 · 국민권익위는 관련 공문 출력본 · 중증장애인 확인서 (모두 본인 이름으로 신청)`);
     if(o.has('defer')) L.push(`전보 유예자 명부 ${FM(el?'4-1':'4-2')}, 유예원 ${FM('5')} + 사유별 ${FM('5-1')}${FM('5-2')}와 증빙 — 사유별 서류는 ‘전보 유예’ 탭 참고`);
     if(o.has('tie')) L.push(`동점자 증빙: 실거주 확인서 ${FM('7')}, 한국어학급 ${FM('8-1')}${FM('8-2')}, 6학년 ${FM('8-3')}, 체육 ${FM('8-4')}, 보직 ${FM('8-5')} 중 해당 서식 + 증빙자료 — 위의 동점자 체크 결과 참고`);
     if(o.has('tour')) L.push(`순회교사 근무 확인서 ${FM('9')} (학교장 발행)`);
@@ -2194,7 +2353,7 @@ function bind1(){
   });
 }
 function step2(){
-  return `<p class="small muted" style="margin-top:0">구역을 누르는 순서대로 1~10희망이 매겨져요. 다시 누르면 빠져요. (11개 구역 중 10개)</p>
+  return `<p class="small muted" style="margin-top:0">구역을 누르는 순서대로 1~10희망이 매겨져요. 다시 누르면 빠져요. (11개 구역 중 10개)</p><p class="small" style="margin:-4px 0 8px;background:#fdeee5;border-radius:10px;padding:8px 10px">희망학교 10곳에서 배정되지 않으면 이 <b>희망 구역 순서</b>대로 배정돼요(만료 우대 → 만료 일반 → 희망자 → 1~10 구역 → 임의 배정). <button class="linkbtn" data-flow>배정 순서 보기</button></p>
   <div class="zpick">${ZONES.map(z=>{const k=plan.zones.indexOf(z.id); return `<button data-z="${z.id}" style="background:${z.color}" class="${k<0&&plan.zones.length>=10?'off':''}">${z.id}${k>=0?`<span class="o">${k+1}</span>`:''}</button>`;}).join('')}</div>
   <div class="zorder">${plan.zones.length? plan.zones.map((z,i)=>`<span class="zo" style="--zc:${ZMAP[z].color}"><b>${i+1}</b>${z}</span>`).join('') : '<span class="faint" style="background:none">아직 고른 구역이 없어요</span>'}</div>
   <div class="row" style="margin-top:10px"><button class="btn sm" id="zFill">희망학교 순서로 채우기</button><button class="btn sm" id="zClear">비우기</button></div>
@@ -2263,8 +2422,8 @@ function step3(){
     ${fld('생년월일',`<input type="date" data-f="birth" value="${plan.birth}">`,'','full')}
   </div></div>
   <div class="fbox"><div class="fbox-h"><b>③ 경력</b><span class="pg ${pgFull(prog[2])?'full':''}" id="pg3">${prog[2]}</span></div>
-    ${ymRow('mon','현임교 근무','휴직·타 시·도 파견 기간은 빼요')}
-    ${ymRow('edu','교육경력','2027. 2. 28. 기준')}
+    ${ymRow('mon','현임교 근무','휴직·타 시·도 파견 기간은 빼요 · 15일 이상은 1개월')}
+    ${ymRow('edu','교육경력','2027. 2. 28. 기준 · NEIS 경력 탭 괄호 안 · 군·기간제 포함')}
     ${ymRow('tour','순회교사 경력','없으면 비워 두세요')}
     ${plan.role==='el'?ymRow('kr','한국어학급 담임 경력','없으면 비워 두세요'):''}
   </div>
@@ -2355,7 +2514,7 @@ function step4(){
   return `<table class="sumtbl">${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
   <div class="info small" style="margin-top:12px">엑셀 파일은 <b>이 기기 안에서 만들어져</b> 바로 내려받아져요. 서버로 보내지 않아요. 교감 선생님께 파일을 보내면 ‘서열’ 탭 맨 아래 ‘여러 명 합치기’로 학교 명부를 만들 수 있어요.</div>
   <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" data-prev>‹ 내 정보</button><button class="btn pri" id="dlOne">엑셀 내려받기</button></div>
-  <p class="small faint" style="margin:10px 0 0">공식 제출은 ‘초등교원전보시스템’에서 해요. 이 파일은 시스템 입력 전 정리·점검용이에요. 서식 칸 배치는 2026 시스템 양식 기준이에요.</p>`;
+  <p class="small faint" style="margin:10px 0 0">공식 제출은 ‘유·초등교원 전보시스템’에서 해요. 이 파일은 시스템 입력 전 정리·점검용이에요. 서식 칸 배치는 2026 시스템 양식 기준이에요.</p>`;
 }
 function bind4(){
   $('#sheetBody [data-prev]').onclick=()=>{plan.step=3; openWish();};
@@ -2453,7 +2612,8 @@ $('#mGo').onclick=async()=>{
   const b=$('#mGo'); b.disabled=true; b.textContent='만드는 중…';
   const meta={no:$('#mNo').value.trim(), head:$('#mHead').value.trim(), vice:$('#mVice').value.trim()};
   const school=$('#mSchool').value;
-  try{ await downloadBook(merged.map(m=>m.P), meta, `전보대상자명부_${school||'학교'}_2027.xlsx`); toast('학교 명부를 내려받았어요'); }
+  const roles=new Set(merged.map(m=>m.P.role)); const sch=school||'OO초'; const fname= roles.size===1&&roles.has('el')? `서식1-1. 전보대상자(초등) ${sch} (사전점검).xlsx` : `전보 내신 명부(서식1·3·4·6·11) ${sch} (사전점검).xlsx`;
+  try{ await downloadBook(merged.map(m=>m.P), meta, fname); toast('학교 명부를 내려받았어요'); }
   catch(e){ toast('엑셀을 만들지 못했어요'); console.error(e); }
   b.disabled=false; b.textContent='학교 명부 내려받기';
 };
@@ -2590,6 +2750,45 @@ setView('map'); renderHomeStat();
   u.searchParams.delete('q'); history.replaceState(history.state,'',u.pathname+u.search);
   setTimeout(()=>{ sOpen(); $('#srchQ').value=q.slice(0,60); sRun(); },120); })(); renderHomeMethods(); refresh(); renderTie(); renderTieResult(); renderDefer(); renderRoles(); renderDocs(); initNav(); loadKakao();
 io.observe($('#tieResult')); io.observe($('#deferResult'));
+/* ---------- 일정 띠 (설명회 44쪽) ---------- */
+(function(){
+  const d=(y,m,dd)=>new Date(y,m-1,dd), dday=t=>Math.round((t-TODAY)/86400000);
+  const up=d(2026,12,21), s1=d(2026,12,28), s2=d(2026,12,30);
+  let h='';
+  if(TODAY<up) h=['기초자료 탑재 12. 21.(월) · 서류 제출 12. 28.~30.','D-'+dday(s1)+' 서류 제출'];
+  else if(TODAY<s1) h=['전보 서류 작성·제출 12. 28.(월)~30.(수) 17:00','D-'+dday(s1)+' 서류 제출'];
+  else if(TODAY<=s2) h=['전보 서류 제출 중 · 12. 30.(수) 17:00 마감', TODAY<s2?'마감 D-'+dday(s2):'오늘 17:00 마감'];
+  if(!h) return;
+  $('#ribTxt').textContent=h[0]; $('#ribGo').textContent=h[1]+' ›'; $('#ribGo').classList.remove('hide');
+  $('#ribGo').onclick=()=>{ showTab('score',true); const a=$('#docAcc'); a.open=true; setTimeout(()=>a.scrollIntoView({behavior:'smooth',block:'start'}),60); };
+})();
+/* ---------- 서류 제출 자가진단 (설명회 22~24쪽) ---------- */
+function dcRun(){
+  const k=$('#dcKind').value, sp=$('#dcSp').checked, ru=$('#dcRu').checked, ch=$('#dcCh').checked, pl=$('#dcPlan').value;
+  let v='', cls='ok', why='';
+  if(!k){ $('#dcOut').innerHTML=''; return; }
+  if(k==='new'){ cls='no'; v='전보 대상이 아니에요'; why='현임교 근무 1년 미만이에요(일반 희망자는 1년 이상).'; }
+  else if(k==='stay'){ cls='no'; v='전보 서류를 내지 않아요'; why='만료자가 아니고 전보를 희망하지 않아요.'; }
+  else if(k==='bo'||k==='nb'){ v='전보 서류를 내요'; why=k==='bo'?'중심학교 소속 보결전담 순회(겸임)교사는 1년 근무로 만료돼요(48점).':'임기 만료 늘봄지원연구사는 전보 서류 제출 대상이에요(48점).'; }
+  else {
+    const forced=sp||ru||ch;
+    if(k==='exp' && (pl==='leave'||pl==='p4')){
+      if(forced){ v='전보 서류를 내요'; why=(sp?'특수·비교과 교사':ru?'농촌지역학교 근무 교사':'초빙교사')+'는 휴직·파견 예정이어도 전보 조치돼요.'+(sp?' 전입교에서 기간제 교사를 채용해요.':''); }
+      else { cls='no'; v='전보 서류를 내지 않아요'; why='현임교 별도정원으로 관리하고, 복직(복귀) 후 전보해요. 유예원도 내지 않아요.'; }
+    } else {
+      v='전보 서류를 내요';
+      const M={leave:'',p4:'',p3:'3호 파견 예정자도 전보 서류를 내요.',ex:'타 시·도 교환·전출 예정자도 내요. 확정 후 전입교에서 정원을 관리해요.',defer:'유예 신청자는 유예원(서식5) 등 유예 서류도 함께 내요.',inv:'초빙·학교장 전입요청 예정자도 내요.',nat:'국립초(교대부설) 전출 예정자도 내요.',ret:'명예퇴직·의원면직 예정자도 내요.',back:'현임교 복직이 어려운 사람도 내요.'};
+      why= k==='exp'? ('현임교 만료자예요. '+(M[pl]||'')) : ('일반 희망자로 전보 내신을 해요. '+(pl==='leave'||pl==='p4'?'휴직·파견 예정이면 희망 내신 여부를 교육지원청 안내로 확인하세요.':(M[pl]||'')));
+      if(k==='hope' && pl==='defer'){ why='유예는 만료자만 해당해요. 일반 희망자는 전보를 희망하지 않으면 서류를 내지 않아요.'; cls='no'; v='유예 대상이 아니에요'; }
+    }
+    if(sp && cls==='ok') why+=' 특수·비교과 교사는 전보인사 기초자료에 희망 내신을 공개한 경우에만 전보 내신해요(2차 교원현황 기초자료 점검 제출일까지 공개).';
+  }
+  $('#dcOut').innerHTML=`<div class="verdict ${cls}">${v}</div><p class="small" style="margin:6px 0 0">${why}</p><p class="small faint" style="margin:4px 0 0">설명회 22~24쪽 기준 참고용이에요. 최종 판단은 교감 선생님·교육지원청 안내를 따르세요.</p>`;
+}
+['#dcKind','#dcSp','#dcRu','#dcCh','#dcPlan'].forEach(id=>$(id).addEventListener('change',dcRun));
+/* 배정 순서 보기 링크 */
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-flow]'); if(!b) return; closeSheet(); showTab('age',true); setTimeout(()=>{ const c=$('#flowCard'); c.scrollIntoView({behavior:'smooth',block:'start'}); c.classList.remove('sflash'); void c.offsetWidth; c.classList.add('sflash'); },80); });
+
 </script>
 </body>
 </html>
