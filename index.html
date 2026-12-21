@@ -714,6 +714,50 @@ details.cdet[open] summary::after{content:"▴"}
 details.cdet p{margin:6px 0 0;font-size:13.5px;line-height:1.6}
 details.cdet .cref{font-size:11.5px;color:var(--faint)}
 .cgo{margin-top:8px}
+
+/* ---------- 전보 기초자료(PDF 불러오기) ---------- */
+.bd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.bd.drag{border-color:#1f4fbf;box-shadow:0 0 0 3px #cddafa}
+.bd-e{display:flex;align-items:center;gap:12px}
+.bd-e .tx{flex:1;min-width:0;font-size:12.5px;color:var(--sub);line-height:1.5}
+.bd-e .tx b{display:block;font-size:14.5px;color:var(--ink)}
+.bd .btn.pri{background:#1f4fbf;border-color:#1f4fbf;flex:0 0 auto}
+.bd-err{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--bad)}
+.bd-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.bd-h b{font-size:14.5px}
+.bd-ages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bd-ages button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-size:14px;font-weight:800;color:var(--sub);white-space:nowrap}
+.bd-ages button.on{background:#1f4fbf;border-color:#1f4fbf;color:#fff}
+.bd-sum{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--sub)}
+.bd-sum b{color:var(--ink)}
+.bd-sum .chip.on{background:#1f4fbf;border-color:#1f4fbf}
+.bd-note{margin:8px 0 0;font-size:12px;color:var(--sub);line-height:1.5}
+.bd-foot{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:12px;color:var(--sub)}
+@media (max-width:520px){.bd-e{flex-wrap:wrap}.bd-e .tx{flex:1 1 100%}.bd-e .btn{flex:1}.bd-ages button{font-size:12.5px;letter-spacing:-.3px}}
+.av{font-size:11.5px;font-weight:800;border-radius:6px;padding:0 6px;line-height:18px;background:#e3f5ea;color:#036247;margin-left:2px;white-space:nowrap}
+.av.z{background:#eef0f3;color:#5d6573}
+.sitem.wished .av{background:rgba(255,255,255,.2);color:#fff}
+.dot.z0{opacity:.4}
+.dot.wz{box-shadow:0 0 0 3px #dc2626,0 1px 3px rgba(0,0,0,.35)}
+.legend-ov{flex-wrap:wrap;gap:2px 9px;max-width:calc(100% - 20px)}
+.legend-ov .ln{flex:1 1 100%;color:var(--ink)}
+.pop .pv2{font-size:12.5px;font-weight:800;color:#036247}.pop .pv2.z{color:#b91c1c}
+.bdx{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bdx-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bdx-h b{font-size:15px}
+.bdx-k{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.bdx-k span{background:#f5f6f8;border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--sub)}
+.bdx-k span b{display:block;font-size:17px;color:var(--ink);line-height:1.3}
+.bdx-r{display:grid;grid-template-columns:62px minmax(0,1fr) 64px;gap:2px 10px;align-items:center;padding:7px 8px;border-radius:10px;font-size:13px}
+.bdx-r.me{background:#eaf0fd}
+.bdx-r .l{font-weight:800}
+.bdx-r .v{text-align:right;font-weight:800;color:#036247;white-space:nowrap}.bdx-r.z .v{color:#5d6573}
+.bdx-r .d{grid-column:2 / -1;font-size:12px;color:var(--sub)}
+.bar{height:14px;border-radius:5px;background:#eef0f3;position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;display:block}
+.bar .c{left:0;background:#64748b}.bar .f{background:#6fcf9c}.bar .m{width:2px;background:#191d26}
+.bdx-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--sub);margin:6px 0 0}
+.bdx-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 </style>
 </head>
 <body data-tab="map">
@@ -755,6 +799,8 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
     <button class="btn pri" id="locBanGo">내 위치 정하기</button>
     <button class="x" id="locBanX" aria-label="나중에">나중에</button>
   </div>
+  <div class="bd" id="bd"></div>
+  <input type="file" id="bdFile" accept=".pdf,application/pdf" hidden>
   <div class="quick" id="quick">
     <button class="chip" data-q="near">집 근처 2km</button>
     <button class="chip" data-q="big">큰 학교 (24학급+)</button>
@@ -799,7 +845,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
     <button class="locbtn" id="locBtn" aria-label="내 위치 정하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span>내 위치</span></button>
     <button class="fsbtn" id="fsBtn" aria-label="지도 크게 보기" title="지도 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="o" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="c" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
     <button class="hometag hide" id="homeTag"></button>
-    <div class="legend-ov"><span><i class="d inn"></i>혁신</span><span><i class="d tg"></i>특구</span><span><i class="d ru"></i>농촌</span><span><i class="d kr"></i>한국어</span></div>
+    <div class="legend-ov"><span class="ln hide" id="lgMap"></span><span><i class="d inn"></i>혁신</span><span><i class="d tg"></i>특구</span><span><i class="d ru"></i>농촌</span><span><i class="d kr"></i>한국어</span></div>
   </div>
   <div class="maptag" id="mapTag"></div>
   </div>
@@ -807,14 +853,13 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
   <div id="listCard">
     <div class="row" style="justify-content:space-between;margin:16px 0 10px">
       <h3 style="margin:0">학교 목록 <span class="small muted" id="listCnt"></span></h3>
-      <span class="row" style="gap:6px"><select class="sortsel" id="sortSel" aria-label="정렬"><option value="zone">구역별</option><option value="big">학급 많은 순</option><option value="small">학급 적은 순</option><option value="near">가까운 순</option></select><button class="btn sm" id="autoFill">가까운 순 채우기</button><button class="btn sm" id="zToggle">모두 펼치기</button></span>
+      <span class="row" style="gap:6px"><select class="sortsel" id="sortSel" aria-label="정렬"><option value="zone">구역별</option><option value="big">학급 많은 순</option><option value="small">학급 적은 순</option><option value="near">가까운 순</option><option value="seat">내 연령대 자리 많은 순</option></select><button class="btn sm" id="autoFill">가까운 순 채우기</button><button class="btn sm" id="zToggle">모두 펼치기</button></span>
     </div>
     <div class="qadd"><input type="search" id="sQ" placeholder="학교 이름 검색 (예: 수완)" enterkeyhint="search" aria-label="학교 이름 검색"></div>
     <div class="row" style="justify-content:space-between;margin:-4px 0 8px"><span class="small faint">학교를 누르면 담기 · 다시 누르면 빼기</span><button class="linkbtn" id="multiBtn">여러 곳 한 번에 넣기</button></div>
     <div class="multirow" id="multiRow"><textarea id="multiTa" placeholder="학교 이름을 쉼표나 줄바꿈으로 나열하세요&#10;예: 첨단, 봉산, 수완, 광주남"></textarea><div class="row" style="margin-top:6px"><button class="btn sm pri" id="multiGo">순서대로 담기</button><button class="btn sm" id="multiX">닫기</button></div></div>
-    <div class="legend-l"><span><i class="d inn"></i>혁신</span><span><i class="d tg"></i>인사특구</span><span><i class="d ru"></i>농촌</span><span><i class="d kr"></i>한국어학급</span><span>· 숫자 = 학급 수</span><span>· ⓘ 학교 정보</span></div>
+    <div class="legend-l"><span><i class="d inn"></i>혁신</span><span><i class="d tg"></i>인사특구</span><span><i class="d ru"></i>농촌</span><span><i class="d kr"></i>한국어학급</span><span id="lgNum">· 숫자 = 학급 수</span><span>· ⓘ 학교 정보</span></div>
     <div id="schoolList"></div>
-    <p class="small faint" style="margin:6px 0 0">학급 수·재임 예상 연령대·만료자 현황은 공지 후 반영</p>
   </div>
   <div id="homeHold" hidden>
   <div id="homeCard">
@@ -1178,7 +1223,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
       <li>학교마다 연령대별 인원이 <b>광주 공립 초등교사 전체 비율의 ±10% 범위</b> 안에 들도록 배치합니다.<sup>*</sup></li>
       <li>그래서 내 연령대 자리가 이미 찬 학교는 점수가 높아도 가기 어려워요.</li>
       <li>실습대용학교와 <b>12학급 이하 학교</b>(농촌소규모학교 포함)는 연령대 서열명부에서 제외될 수 있어요.</li>
-      <li>교육지원청은 <b>학교별 재임 예상 연령대 비율</b>과 만료자·일반 희망자 현황을 미리 공개하도록 노력합니다. 공지되면 지도에 반영할게요.</li>
+      <li>교육지원청은 <b>학교별 재임 예상 연령대 비율</b>과 만료자·일반 희망자 현황을 미리 공개하도록 노력합니다. 인사클린센터에서 받은 <b>초등교사 전보인사 기초자료 PDF</b>를 불러오면 학교별 연령대 인원을 지도에서 볼 수 있어요. <button class="linkbtn" data-bdgo>학교 지도에서 불러오기</button></li>
     </ol>
     <p class="fn">* ±10%를 퍼센트포인트로 볼지 비율의 10%로 볼지는 문서에 풀이가 없어 해석하지 않았어요. 교육지원청 안내를 확인하세요.</p>
   </div>
@@ -1225,7 +1270,7 @@ details.cdet .cref{font-size:11.5px;color:var(--faint)}
         <p class="ft-hint">본문의 ‘기준 제19조 6항’은 2027 인사관리기준(광주) 조항, ‘지침 16.마’는 2027 업무처리지침(시교육청) 항목, ‘동·서부 지침 5.바’는 동·서부교육지원청 업무처리지침 항목, ‘서식7’은 2027 작성 요령의 서식 번호예요. ‘11쪽’ 같은 쪽수는 『2027학년도 초등 교육공무원 인사 업무 처리 지침 및 인사 서류 작성 요령』(시교육청) 책자 쪽수, ‘설명회 22쪽’은 2027. 3. 1.자 전보 인사 설명회 자료(동·서부교육지원청) 쪽수예요. 동·서부 설명회 자료의 조항 번호(예: 제8조 ⑪)는 동·서부교육지원청 인사관리기준 번호라 이 사이트 표기와 다를 수 있어요.</p>
       </details>
       <details class="ft"><summary><span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>서버 없는 사이트</span> 개인정보</summary>
-        <p>이 사이트는 서버 없이 브라우저 안에서만 작동해요. 입력한 정보(집 위치, 체크 항목, 희망학교, 성명·생년월일 등)는 어디로도 전송되지 않고, 저장되지도 않아 새로고침하면 사라집니다.</p><p>엑셀 파일도 내 기기 안에서 만들어져 바로 내려받아져요(엑셀 생성 도구: ExcelJS, MIT 라이선스). 지도 표시와 주소 검색에는 카카오맵을 사용하며, 이때 주소 검색어만 카카오맵으로 전달돼요.</p>
+        <p>이 사이트는 서버 없이 브라우저 안에서만 작동해요. 입력한 정보(집 위치, 체크 항목, 희망학교, 성명·생년월일 등)는 어디로도 전송되지 않고, 저장되지도 않아 새로고침하면 사라집니다.</p><p>전보인사 기초자료는 무단 복제·재배포가 금지된 자료라 이 사이트에 싣지 않았어요. 내가 고른 PDF를 브라우저 안에서만 읽고(PDF 읽기 도구: PDF.js, Apache-2.0 라이선스), 새로고침하면 읽은 내용도 사라져요.</p><p>엑셀 파일도 내 기기 안에서 만들어져 바로 내려받아져요(엑셀 생성 도구: ExcelJS, MIT 라이선스). 지도 표시와 주소 검색에는 카카오맵을 사용하며, 이때 주소 검색어만 카카오맵으로 전달돼요.</p>
       </details>
     </div>
     <div class="credit">만든이 2026 최창훈 · <a href="https://edu-hub-alpha-ten.vercel.app/" target="_blank" rel="noopener">학교 연장통의 도구</a></div>
@@ -1316,7 +1361,7 @@ const schZone=nm=>{ const x=SCHOOLS.find(y=>y.name===nm||y.name===nm+'초'||y.na
 
 /* ---------- 상태 (저장하지 않음) ---------- */
 const st = { office:'all', zonesOff:new Set(), types:new Set(), showSp:false, q:'',
-  sel:null, home:null, homeZone:'', wish:[], picking:false, radius:0, allOpen:false, zManual:new Map(), sizes:new Set(), sort:'zone' };
+  sel:null, home:null, homeZone:'', wish:[], picking:false, radius:0, allOpen:false, zManual:new Map(), sizes:new Set(), sort:'zone', age:null, seat:false };
 
 /* ---------- 공통 ---------- */
 const $ = s=>document.querySelector(s);
@@ -1428,6 +1473,7 @@ function visible(s){
   if(st.radius && st.home){ if(s.lat==null) return false; if(distKm(st.home,s)>st.radius) return false; }
   if(s.sp && !st.showSp) return false;
   if(st.office!=='all' && s.office!==st.office) return false;
+  if(st.seat && bdReady() && !(bdAv(s)>0)) return false;
   if(st.zonesOff.has(s.zone)) return false;
   if(st.sizes.size && !(s.cls && st.sizes.has(sizeBand(s.cls.g)))) return false;
   if(st.types.size && !((st.types.has('inn')&&s.inn)||(st.types.has('tg')&&s.tg)||(st.types.has('ru')&&s.ru)||(st.types.has('kr')&&s.kr))) return false;
@@ -1441,6 +1487,7 @@ function activeFilters(){
   if(st.zonesOff.size) a.push([`구역 ${ZONES.length-st.zonesOff.size}개`,()=>st.zonesOff.clear()]);
   if(st.radius&&st.home) a.push([`집 ${st.radius}km`,()=>{st.radius=0; drawRadius(false);}]);
   if(st.showSp) a.push(['특수학교',()=>{st.showSp=false;}]);
+  if(st.seat&&bdReady()) a.push([`${AGE_L[st.age]} 자리 있음`,()=>{st.seat=false;}]);
   [...st.sizes].forEach(z=>a.push([SIZE_LABEL[z],()=>st.sizes.delete(z)]));
   return a;
 }
@@ -1485,6 +1532,130 @@ $('#zClose').onclick=()=>$('#zonePop').classList.remove('on');
 $('#zAll').onclick=()=>{st.zonesOff.clear(); refresh();};
 $('#sQ').oninput=e=>{st.q=e.target.value.trim(); renderList();};
 
+/* =========================================================
+   전보인사 기초자료: 이용자가 고른 PDF를 브라우저 안에서만 읽어요.
+   (재배포 금지 자료라 수치를 이 파일에 넣지 않습니다)
+   ========================================================= */
+const AGE_L=['40세 미만','40~44세','45~49세','50세 이상'];
+const PDFJS=['https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/'];
+let BD=null, bdBusy=false, bdErr='', bdAfter=null, pdfLoading=null;
+const bdOf=s=>BD&&BD.rows[s.id]||null;
+const bdReady=()=>!!BD&&st.age!=null;
+const bdAv=s=>{ const b=bdOf(s); return b&&st.age!=null? b.av[st.age] : null; };
+const bdZero=s=>{ const b=bdOf(s); return !!b&&(b.inn===0||(st.age!=null&&b.av[st.age]===0)); };
+const bdTxt=s=>{ const b=bdOf(s); return b? (st.age!=null?`내 연령대 ${b.av[st.age]} / `:'')+`전입 ${b.inn}` : ''; };
+function bdBadge(s){ const b=bdOf(s), long=st.sort!=='zone', a=bdAv(s);
+  return `<span class="av ${(a!=null?a:b.inn)===0?'z':''}" title="${bdTxt(s)}">${long?bdTxt(s):(a!=null?a+'/'+b.inn:b.inn)}</span>`; }
+function bdPop(s){ if(!bdOf(s)) return ''; const z=bdZero(s); return `<span class="pv2 ${z?'z':''}">${bdTxt(s)}</span>`; }
+const bandOf=d=>!d?null: d>='1987-01-02'?0: d>='1982-01-02'?1: d>='1977-01-02'?2: 3;
+function bdFlash(){ const c=$('#bd'); c.scrollIntoView({behavior:'smooth',block:'center'}); c.classList.remove('flashp'); c.style.animation='none'; void c.offsetWidth; c.style.animation='flash 1.2s'; }
+
+function loadScript(u){ return new Promise((ok,no)=>{ const sc=document.createElement('script'); sc.src=u; sc.onload=ok; sc.onerror=()=>no(new Error('load')); document.head.appendChild(sc); }); }
+function loadPdfJS(){
+  if(window.pdfjsLib) return Promise.resolve();
+  if(!pdfLoading) pdfLoading=(async()=>{
+    for(const b of PDFJS){ try{ await loadScript(b+'pdf.min.js'); pdfjsLib.GlobalWorkerOptions.workerSrc=b+'pdf.worker.min.js'; return; }catch(e){} }
+    pdfLoading=null; throw new Error('load'); })();
+  return pdfLoading;
+}
+/* 같은 줄의 글자를 왼쪽부터 이어 한 줄로 만들기 */
+function pdfLines(items){
+  const L=[];
+  items.filter(t=>t.str&&t.str.trim()).forEach(t=>{ const x=t.transform[4], y=t.transform[5];
+    let l=L.find(k=>Math.abs(k.y-y)<2.5); if(!l){ l={y,a:[]}; L.push(l); } l.a.push({x,w:t.width||0,s:t.str}); });
+  return L.map(l=>{ l.a.sort((p,q)=>p.x-q.x); let o='', end=null; l.a.forEach(t=>{ o+=(end!=null&&t.x-end>1?' ':'')+t.s; end=t.x+t.w; }); return o.replace(/\s+/g,' ').trim(); });
+}
+/* 표 한 줄 → 학교별 값 (열 순서: 기초자료 표와 같음) */
+function parseBase(lines){
+  const all=lines.join('').replace(/\s+/g,'');
+  const rows={}, bad=[]; let n=0, seen=0;
+  lines.forEach(l=>{
+    const m=l.match(/^([동서])초\s?(\d{2,3}) (\S*?초등학교)\s?(\(휴교\))? ?((?:-?\d+ ?)+)$/); if(!m) return; seen++;
+    const v=m[5].trim().split(' ').map(Number), office=m[1]+'부';
+    const s=SCHOOLS.find(x=>!x.sp&&x.office===office&&x.match===m[3]);
+    if(v.length!==25&&v.length!==26){ bad.push(m[3]); return; }
+    const cur=v.slice(11,15), mx=v.slice(16,20), av=v.slice(21,25), inn=v[20];
+    if(!s || cur.reduce((a,b)=>a+b,0)!==v[15] || inn!==Math.max(0,v[10]) || av.some(a=>a<0||a>inn)){ bad.push(m[3]); return; }
+    if(m[4]||(v[0]===0&&v[2]===0)) return;
+    rows[s.id]={q26:v[0],q27:v[2],back:v[4],defer:v[5],hope:v[7],exp:v[8],out:v[9],vac:v[10],cur,mx,inn,av,inv:v[25]||0}; n++;
+  });
+  if(!all.includes('전보인사기초자료')||!seen) throw new Error(all.length<50?'scan':'other');
+  if(!all.includes('초등교사전보인사')&&!all.includes('초등교사정원')&&!/초등교사/.test(all)) throw new Error('other');
+  if(!n||bad.length>seen*0.1) throw new Error('form');
+  const d=all.match(/\((\d{4})\.(\d{1,2})\.(\d{1,2})\.현재/), y=all.match(/(\d{4})\.3\.1\.자/);
+  return {rows,n,bad,date:d?`${d[1]}. ${d[2]}. ${d[3]}.`:'', year:y?y[1]:''};
+}
+async function bdLoad(file){
+  if(!file||bdBusy) return;
+  bdBusy=true; bdErr=''; renderBd();
+  const after=bdAfter; bdAfter=null; let task=null;
+  try{
+    if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf') throw new Error('type');
+    const buf=await file.arrayBuffer();
+    await loadPdfJS();
+    task=pdfjsLib.getDocument({data:buf,isEvalSupported:false});
+    const doc=await task.promise, lines=[];
+    for(let i=1;i<=Math.min(doc.numPages,30);i++){ const t=await (await doc.getPage(i)).getTextContent(); lines.push(...pdfLines(t.items)); }
+    const r=parseBase(lines);
+    if(r.year&&r.year!=='2027') throw new Error('year');
+    BD=r; if(st.age==null) st.age=bandOf(plan.birth||$('#birth').value);
+    toast(`${r.n}개 학교를 읽었어요${st.age==null?'. 내 연령대를 골라 주세요':''}`);
+  }catch(e){
+    bdErr=({type:'PDF 파일만 불러올 수 있어요.',load:'PDF 읽기 도구를 내려받지 못했어요. 인터넷 연결이나 학교망 차단을 확인하고 다시 시도해 주세요.',
+      scan:'글자를 읽을 수 없는 PDF예요. 스캔본 말고 인사클린센터에서 받은 원본을 넣어 주세요.',
+      other:'초등교사 전보인사 기초자료가 아닌 것 같아요. 파일을 확인해 주세요.',
+      form:'표 양식이 달라 읽지 못했어요. 잘못된 숫자를 보여 드리지 않으려고 멈췄어요.',
+      year:'2027. 3. 1.자 기초자료가 아니에요. 파일을 확인해 주세요.'})[e.message]
+      || (e.name==='PasswordException'?'암호가 걸린 PDF라 읽을 수 없어요.':'PDF를 읽지 못했어요. 파일이 손상되지 않았는지 확인해 주세요.');
+    if(BD) bdErr+=' 앞서 불러온 자료를 그대로 쓰고 있어요.';
+    toast(bdErr);
+  }
+  if(task) task.destroy();
+  bdBusy=false; closePop(); refresh();
+  if($('#sheet').classList.contains('on')&&sheetKind==='school'&&after!=null&&BD) selectSchool(after,false);
+}
+function bdClear(){ BD=null; bdErr=''; st.age=null; st.seat=false; if(st.sort==='seat') st.sort='zone'; closePop(); refresh(); toast('불러온 기초자료를 지웠어요'); }
+function setAge(i){ st.age=st.age===i?null:i; if(st.age==null){ st.seat=false; if(st.sort==='seat') st.sort='zone'; } closePop(); refresh(); }
+function renderBd(){
+  const c=$('#bd'), safe='<span class="safe">서버 없음 · 파일은 전송되지 않아요</span>', err=bdErr?`<p class="bd-err" role="alert">${esc(bdErr)}</p>`:'';
+  $('#lgNum').textContent= !BD?'· 숫자 = 학급 수': st.age==null?'· 숫자 = 전입 예정 인원':'· 숫자 = 내 연령대 최대 가능 / 전입 예정';
+  $('#lgMap').textContent= bdReady()?`숫자 = ${AGE_L[st.age]} 최대 가능 인원`:''; $('#lgMap').classList.toggle('hide',!bdReady());
+  if(!BD){
+    c.innerHTML=`<div class="bd-e"><div class="tx"><b>내 연령대로 갈 수 있는 학교 보기</b>인사클린센터에서 받은 ‘초등교사 전보인사 기초자료’ PDF를 넣어 주세요. ${safe}</div><button class="btn pri" data-l ${bdBusy?'disabled':''}>${bdBusy?'읽는 중…':'PDF 불러오기'}</button></div>${err}`;
+  } else {
+    const A=SCHOOLS.filter(bdOf), op=A.filter(s=>bdOf(s).inn>0), ok=st.age==null?0:op.filter(s=>bdAv(s)>0).length;
+    c.innerHTML=`<div class="bd-h"><b>내 연령대</b><span class="small muted">2027. 1. 1. 기준 나이</span></div>
+      <div class="bd-ages" role="group" aria-label="내 연령대">${AGE_L.map((l,i)=>`<button data-a="${i}" class="${st.age===i?'on':''}" aria-pressed="${st.age===i}">${l}</button>`).join('')}</div>
+      <div class="bd-sum">${st.age==null?`<span>전입 예정이 있는 학교 <b>${op.length}교</b> · 연령대를 고르면 지도 숫자가 바뀌어요</span>`:`<button class="chip ${st.seat?'on':''}" data-s aria-pressed="${st.seat}">내 연령대 자리 있는 학교만</button><span>가능 <b>${ok}교</b> · 전입은 있지만 내 연령대 0명 <b>${op.length-ok}교</b></span>`}</div>
+      <p class="bd-note">연령대별 숫자는 <b>최대 가능 인원</b>이라 서로 겹쳐요. 더하면 실제 전입 예정보다 많아집니다. 예정 자료라 0명도 바뀔 수 있어요.</p>
+      <div class="bd-foot"><span>${BD.date?BD.date+' 기준 기초자료 · ':''}${BD.n}교${BD.bad.length?` · <b style="color:var(--bad)">읽지 못한 학교: ${BD.bad.map(esc).join(', ')}</b>`:''}</span><button class="linkbtn" data-l ${bdBusy?'disabled':''}>${bdBusy?'읽는 중…':'다른 PDF로 바꾸기'}</button><button class="linkbtn" data-c>지우기</button></div>${err}`;
+  }
+  c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>$('#bdFile').click());
+  c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.a; setAge(i); const n=$(`#bd [data-a="${i}"]`); if(n) n.focus({preventScroll:true}); });
+  const q=c.querySelector('[data-s]'); if(q) q.onclick=()=>{ st.seat=!st.seat; refresh(); const n=$('#bd [data-s]'); if(n) n.focus({preventScroll:true}); };
+  const x=c.querySelector('[data-c]'); if(x) x.onclick=bdClear;
+}
+/* 학교 정보: 연령대별 막대 */
+function bdBlock(s){
+  if(s.sp||s.closed) return '';
+  if(!BD) return `<div class="bdx"><div class="bdx-h"><b>연령대별 인원</b></div><p class="small muted" style="margin:4px 0 8px">인사클린센터에서 받은 기초자료 PDF를 불러오면 보여 드려요. 파일은 전송되지 않아요.</p><button class="btn sm" data-bdload>기초자료 PDF 불러오기</button></div>`;
+  const b=bdOf(s); if(!b) return '<div class="bdx"><div class="bdx-h"><b>연령대별 인원</b></div><p class="small muted" style="margin:4px 0 0">불러온 기초자료에서 이 학교를 읽지 못했어요. 원본을 확인해 주세요.</p></div>';
+  const top=Math.max(1,...b.mx,...b.cur), pc=x=>(x/top*100).toFixed(1)+'%', dq=b.q27-b.q26;
+  return `<div class="bdx"><div class="bdx-h"><b>연령대별 인원</b><span class="small muted">${BD.date?BD.date+' 기준 기초자료':'기초자료'}</span></div>
+    <div class="bdx-k"><span>전입 예정<b>${b.inn}명</b></span><span>2027 예정 정원<b>${b.q27}명 <small class="muted">(${dq>0?'+':''}${dq})</small></b></span>${b.inv?`<span>초빙·전입요청(예정)<b>${b.inv}명</b></span>`:''}</div>
+    ${AGE_L.map((l,i)=>`<div class="bdx-r ${st.age===i?'me':''} ${b.av[i]===0?'z':''}"><span class="l">${l}</span><span class="bar" aria-hidden="true"><i class="c" style="width:${pc(b.cur[i])}"></i><i class="f" style="left:${pc(b.cur[i])};width:${pc(b.av[i])}"></i><i class="m" style="left:calc(${pc(b.mx[i])} - 2px)"></i></span><span class="v">가능 ${b.av[i]}</span><span class="d">재임 ${b.cur[i]}명 · 최대 배치 ${b.mx[i]}명${st.age===i?' · <b>내 연령대</b>':''}</span></div>`).join('')}
+    <div class="bdx-lg"><span><i style="background:#64748b"></i>재임자</span><span><i style="background:#6fcf9c"></i>가능 인원</span><span><i style="background:#191d26;width:3px"></i>최대 배치</span></div>
+    <ul class="clean small muted"><li>가능 인원은 연령대끼리 겹쳐요. 모두 합쳐 전입 예정 ${b.inn}명까지예요.</li>
+    <li>만료 ${b.exp} · 일반 희망 ${b.hope} · 정년퇴직·전직 ${b.out} · 별도정원 복귀 ${b.back} · 유예 ${b.defer}</li>${b.inv?'<li>초빙·전입요청 인원이 전입 예정에 포함되는지는 기초자료에 설명이 없어요.</li>':''}<li>예정 자료라 정원·휴복직 확정에 따라 바뀔 수 있어요.</li></ul></div>`;
+}
+$('#bdFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; bdLoad(f); };
+/* PDF를 화면 아무 곳에나 끌어다 놓기 */
+const hasFile=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
+document.addEventListener('dragover',e=>{ if(hasFile(e)){ e.preventDefault(); $('#bd').classList.add('drag'); } });
+document.addEventListener('dragleave',e=>{ if(!e.relatedTarget) $('#bd').classList.remove('drag'); });
+document.addEventListener('drop',e=>{ if(!hasFile(e)) return; e.preventDefault(); $('#bd').classList.remove('drag'); if(curTab!=='map') showTab('map',true); bdLoad(e.dataTransfer.files[0]); });
+document.addEventListener('click',e=>{ if(e.target.closest('[data-bdgo]')){ showTab('map',true); setTimeout(bdFlash,80); } });
+
 /* ---------- 도식 지도 (키 없을 때) ---------- */
 function renderTiles(){
   const el=$('#tilemap'); if(map){ el.classList.add('hide'); $('.mapbox').classList.remove('tiles'); return; }
@@ -1495,6 +1666,7 @@ function renderTiles(){
     const off = !vis.length;
     const sub=[]; const c=k=>all.filter(s=>s[k]).length;
     if(c('inn')) sub.push('혁신 '+c('inn')); if(c('tg')) sub.push('인사특구 '+c('tg')); if(c('ru')) sub.push('농촌 '+c('ru')); if(c('kr')) sub.push('한국어학급 '+c('kr'));
+    if(bdReady()) sub.unshift('내 연령대 자리 '+all.filter(s=>bdAv(s)>0).length+'교');
     return `<button class="tile ${off?'dim':''}" style="grid-area:${z.area};background:${z.color}" data-z="${z.id}">
       <span><span class="zn">${z.id}</span><span class="of">${z.office}</span></span>
       <span class="ct"><b>${vis.length}</b>교${sub.length?`<span class="sub">${sub.join(' · ')}</span>`:''}</span></button>`;
@@ -1515,7 +1687,7 @@ function dots(s){ return (s.inn?'<i class="d inn" title="혁신학교"></i>':'')
 function rankMeta(s){ const d=distKm(st.home,s); return `<span class="meta">${s.zone}${s.cls?' · '+s.cls.g+'학급':''}${d!=null?' · '+fmtKm(d):''}</span>`; }
 function sitem(s){
   const k=st.wish.indexOf(s.id);
-  return `<span class="sitem ${k>=0?'wished':''} ${s.closed?'closed':''}"><button class="sb" data-add="${s.id}" aria-label="${esc(s.name)} ${k>=0?'빼기':'담기'}">${k>=0?`<span class="ord">${k+1}</span>`:''}${esc(s.name)}${dots(s)}${s.closed?' <span class="cn">휴교</span>':(s.cls&&st.sort==='zone')?`<span class="cn" title="일반학급 수">${s.cls.g}</span>`:''}${st.sort!=='zone'?rankMeta(s):''}</button><button class="si" data-info="${s.id}" aria-label="${esc(s.name)} 정보">ⓘ</button></span>`;
+  return `<span class="sitem ${k>=0?'wished':''} ${s.closed?'closed':''}"><button class="sb" data-add="${s.id}" aria-label="${esc(s.name)} ${k>=0?'빼기':'담기'}">${k>=0?`<span class="ord">${k+1}</span>`:''}${esc(s.name)}${dots(s)}${s.closed?' <span class="cn">휴교</span>':bdOf(s)?bdBadge(s):(s.cls&&st.sort==='zone')?`<span class="cn" title="일반학급 수">${s.cls.g}</span>`:''}${st.sort!=='zone'?rankMeta(s):''}</button><button class="si" data-info="${s.id}" aria-label="${esc(s.name)} 정보">ⓘ</button></span>`;
 }
 function bindItems(root, pan){
   root.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>toggleWish(+b.dataset.add,true));
@@ -1524,12 +1696,13 @@ function bindItems(root, pan){
 /* ---------- 학교 목록 ---------- */
 function renderList(){
   const q=normName((st.q.split(/[,\n，、·]+/).pop()||'')); let html='', total=0;
-  const narrowed= !!q || st.types.size>0 || st.sizes.size>0 || (st.radius&&st.home) || st.office!=='all' || st.zonesOff.size>0;
+  const narrowed= !!q || st.types.size>0 || st.sizes.size>0 || (st.radius&&st.home) || st.office!=='all' || st.zonesOff.size>0 || (st.seat&&bdReady());
   if(st.sort!=='zone'){
     let arr=SCHOOLS.filter(s=>visible(s) && (!q || s.name.includes(q)));
     if(st.sort==='near' && st.home) arr=arr.filter(s=>s.lat!=null).sort((a,b)=>distKm(st.home,a)-distKm(st.home,b));
     if(st.sort==='big') arr.sort((a,b)=>((b.cls||{g:-1}).g)-((a.cls||{g:-1}).g));
     if(st.sort==='small') arr.sort((a,b)=>((a.cls||{g:999}).g)-((b.cls||{g:999}).g));
+    if(st.sort==='seat' && bdReady()) arr=arr.filter(s=>bdOf(s)).sort((a,b)=>bdAv(b)-bdAv(a)||bdOf(b).inn-bdOf(a).inn);
     total=arr.length;
     html=`<div class="zcard rank" style="--zc:#191d26"><div class="zb" style="padding-top:12px"><div class="slist">${arr.map(sitem).join('')}</div></div></div>`;
     if(!arr.length) html='';
@@ -1583,13 +1756,13 @@ function selectSchool(id, pan){
       ${(tieSt[3]===true||tieSt[4]===true)&&st.homeZone?`<dt>동점자 3·4번</dt><dd>${st.homeZone===s.zone?'<b style="color:var(--ok)">거주지 구역(추정) 학교</b> · 적용 가능':'거주지 구역(추정) 밖 · 적용 안 될 수 있음'}</dd>`:''}
       ${d!=null?`<dt>집에서 거리</dt><dd>직선 ${fmtKm(d)}</dd>`:''}
       <dt>학급 수</dt><dd>${s.closed?`<b style="color:var(--bad)">휴교</b> <span class="faint small">(${CLS_DATE}자)</span>`: s.cls?`일반 <b>${s.cls.g}</b>${s.cls.kr?` (한국어학급 ${s.cls.kr} 포함)`:''} · 특수 ${s.cls.sp} <span class="faint small">(${CLS_DATE}자)</span>${s.note?`<br><span class="faint small">충효분교 일반 6학급 별도</span>`:''}${sizeNote(s)}`:'<span class="muted">자료 없음</span>'}</dd>
-      <dt>학교 현황</dt><dd class="muted">재임 예상 연령대·만료자 현황은 공지 후 반영</dd>
     </dl>
+    ${bdBlock(s)}
     <div class="row" style="margin-top:14px">
       <button class="btn ${inW?'':'pri'}" data-w style="flex:1">${inW?'희망 목록에서 빼기':'희망 목록에 담기'}</button>
       <a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/${encodeURIComponent(s.query)}">카카오맵</a>
     </div>`,
-    ()=>{ $('#sheetBody [data-x]').onclick=closeSheet; $('#sheetBody [data-w]').onclick=()=>{toggleWish(id,true); closeSheet();}; });
+    ()=>{ $('#sheetBody [data-x]').onclick=closeSheet; const bl=$('#sheetBody [data-bdload]'); if(bl) bl.onclick=()=>{ bdAfter=id; $('#bdFile').click(); }; $('#sheetBody [data-w]').onclick=()=>{toggleWish(id,true); closeSheet();}; });
   drawMarkers();
   if(pan && map && s.lat!=null){ map.panTo(new kakao.maps.LatLng(s.lat,s.lng)); }
 }
@@ -1620,7 +1793,7 @@ function renderTray(){
   $('#trayChips').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>toggleWish(+b.dataset.rm,true));
 }
 $('#trayGo').onclick=()=>{ if(!st.wish.length){ toast('먼저 지도나 목록에서 희망학교를 선택하세요'); return; } openWish(); };
-$('#sortSel').onchange=e=>{ const v=e.target.value; if(v==='near'&&!st.home){ toast('가까운 순은 집 위치를 정하면 쓸 수 있어요'); e.target.value=st.sort; goHomeCard(); return; } st.sort=v; renderList(); };
+$('#sortSel').onchange=e=>{ const v=e.target.value; if(v==='near'&&!st.home){ toast('가까운 순은 집 위치를 정하면 쓸 수 있어요'); e.target.value=st.sort; goHomeCard(); return; } if(v==='seat'&&!bdReady()){ toast(BD?'먼저 내 연령대를 골라 주세요':'기초자료 PDF를 불러오면 쓸 수 있어요'); e.target.value=st.sort; bdFlash(); return; } st.sort=v; renderList(); };
 $('#zToggle').onclick=()=>{ st.allOpen=!st.allOpen; st.zManual.clear(); if(!st.allOpen){ ZONES.forEach(z=>st.zManual.set(z.id,false)); } renderList(); };
 /* 이름으로 담기 (쉼표·줄바꿈으로 여러 곳) */
 const normName=t=>t.replace(/\s/g,'').replace(/(초등학교|초교|학교|초)$/,'');
@@ -1657,10 +1830,10 @@ $('#sQ').addEventListener('paste',e=>{ const t=(e.clipboardData||window.clipboar
 /* 가까운 순 채우기 */
 $('#autoFill').onclick=()=>{
   if(!st.home){ toast('집 위치를 먼저 정해 주세요'); goHomeCard(); return; }
-  const cand=SCHOOLS.filter(s=>visible(s)&&!s.sp&&!s.closed&&s.lat!=null&&!st.wish.includes(s.id)).sort((a,b)=>distKm(st.home,a)-distKm(st.home,b));
+  const cand=SCHOOLS.filter(s=>visible(s)&&!s.sp&&!s.closed&&s.lat!=null&&!st.wish.includes(s.id)&&!bdZero(s)).sort((a,b)=>distKm(st.home,a)-distKm(st.home,b));
   const room=10-st.wish.length; if(room<=0){ toast('이미 10곳을 담았어요'); return; }
   cand.slice(0,room).forEach(s=>st.wish.push(s.id)); lastUndo=null; refresh();
-  toast(`지금 필터 조건에서 가까운 순으로 ${Math.min(room,cand.length)}곳을 채웠어요. 후보일 뿐이니 꼭 직접 검토하세요`);
+  toast(`지금 필터 조건에서 가까운 순으로 ${Math.min(room,cand.length)}곳을 채웠어요.${BD?(bdReady()?' 내 연령대 0명인 학교는 뺐어요.':' 전입 예정 0명인 학교는 뺐어요.'):''} 후보일 뿐이니 꼭 직접 검토하세요`);
 };
 function wishHtml(){
   if(!st.wish.length) return '<p class="muted small" style="margin:6px 0 0">아직 선택한 희망학교가 없어요. 지도나 목록에서 희망학교를 선택하세요.</p>';
@@ -1815,7 +1988,7 @@ function openPop(id){
   closePop(); const s=SCHOOLS[id]; if(!map||s.lat==null) return; popId=id;
   const inW=st.wish.includes(id);
   const el=document.createElement('div'); el.className='pop';
-  el.innerHTML=`<b>${esc(s.name)}</b><span class="faint small">${s.zone}</span><button class="add ${inW?'rm':''}" data-a>${inW?'빼기':'담기'}</button><button data-i>정보</button>`;
+  el.innerHTML=`<b>${esc(s.name)}</b><span class="faint small">${s.zone}</span>${bdPop(s)}<button class="add ${inW?'rm':''}" data-a>${inW?'빼기':'담기'}</button><button data-i>정보</button>`;
   el.querySelector('[data-a]').onclick=ev=>{ev.stopPropagation(); toggleWish(id,true); openPop(id);};
   el.querySelector('[data-i]').onclick=ev=>{ev.stopPropagation(); closePop(); selectSchool(id,false);};
   el.addEventListener('click',ev=>ev.stopPropagation());
@@ -1857,8 +2030,8 @@ function drawMarkers(){
     }
     const el=ov._el, vis=visible(s);
     const hitTy=[...st.types].find(t=>s[t]);
-    const k=st.wish.indexOf(s.id); el.textContent= k>=0? String(k+1) : s.zn;
-    el.className='dot'+(s.sp?' sp':'')+(hitTy?' hl':'')+(st.homeZone&&st.homeZone===s.zone?' hz':'')+(st.sel===s.id?' sel':'')+(st.wish.includes(s.id)?' wished':'');
+    const k=st.wish.indexOf(s.id); const bz=bdReady()&&bdOf(s); el.textContent= k>=0? String(k+1) : bz? String(bdAv(s)) : s.zn;
+    el.className='dot'+(s.sp?' sp':'')+(hitTy?' hl':'')+(st.homeZone&&st.homeZone===s.zone?' hz':'')+(st.sel===s.id?' sel':'')+(st.wish.includes(s.id)?' wished':'')+(bz&&bdAv(s)===0?(k>=0?' wz':' z0'):'');
     el.style.background=s.color; el.style.setProperty('--hl', hitTy?TYCOL[hitTy]:'#111');
     ov.setMap(vis?map:null);
     ov.setZIndex(st.sel===s.id?10:3);
@@ -1882,7 +2055,7 @@ function doHomeSearch(){
   });
 }
 
-function refresh(){ renderFilters(); renderTiles(); renderList(); drawMarkers(); renderTray(); renderHomeTag(); renderQuick(); renderStepper(); }
+function refresh(){ renderBd(); renderFilters(); renderTiles(); renderList(); drawMarkers(); renderTray(); renderHomeTag(); renderQuick(); renderStepper(); }
 
 /* ---------- 관리자: 좌표 만들기 (?admin=1) ---------- */
 const isAdmin=new URL(location.href).searchParams.get('admin')==='1';
@@ -2069,6 +2242,7 @@ $('#birth').onchange=e=>{
   const v=e.target.value; const bands=[...document.querySelectorAll('#bands > div')];
   let k=-1; if(v){ k= v>='1987-01-02'?0 : v>='1982-01-02'?1 : v>='1977-01-02'?2 : 3; }
   bands.forEach((b,i)=>{ b.classList.toggle('me',i===k); b.classList.toggle('dimmed',k>=0&&i!==k); });
+  if(BD&&k>=0&&st.age!==k) setAge(k);
 };
 
 /* =========================================================
@@ -2323,6 +2497,9 @@ function wishWarn(s){
   const w=[];
   if((tieSt[3]===true||tieSt[4]===true) && st.homeZone && s.zone!==st.homeZone) w.push('거주지 구역(추정) 밖 → 동점자 3·4번 미적용 가능');
   if(plan.kind==='우대' && plan.prefC==='제9조 제①항 제2호' && s.ru && !s.name.startsWith('광주북')) w.push('농촌학교 → 우대(파견) 우선 전보 대상 아님');
+  if(plan.role==='el'){ const b=bdOf(s), sm=s.cls&&s.cls.g<=12?' · 12학급 이하라 연령대 명부에서 제외될 수 있음':'';
+    if(b && b.inn===0) w.push('기초자료: 전입 예정 0명');
+    else if(b && bdReady() && bdAv(s)===0) w.push(`기초자료: 내 연령대(${AGE_L[st.age]}) 가능 인원 0명${sm}`); }
   if(s.sp && plan.role!=='sp') w.push('특수학교');
   if(tieSt[2]===true && plan.role==='el' && s.cls && s.cls.g<20) w.push(`${s.cls.g}학급 → 동점자 2번(중증장애) 미적용(20학급 이상만)`);
   return w;
@@ -2331,7 +2508,7 @@ function step1(){
   if(!st.wish.length) return '<p class="muted small">아직 담은 학교가 없어요. 지도나 목록에서 학교를 눌러 <b>최대 10곳</b>까지 담고, 여기서 1~10희망 순서를 정하세요.</p><button class="btn" data-go-map>학교 고르러 가기</button>';
   return `<div class="row" style="margin-bottom:6px"><button class="btn sm" id="wishSort">거리순 정렬</button><button class="btn sm" id="wishPrint">인쇄</button><span class="small faint">▲▼로 희망 순서 조정</span></div>
   <div class="wish"><ol>${st.wish.map((id,i)=>{const s=SCHOOLS[id]; const d=distKm(st.home,s); const ww=wishWarn(s);
-    return `<li style="--zc:${ZMAP[s.zone]?ZMAP[s.zone].color:'#ccc'}"><span class="no">${i+1}</span><span class="nm">${esc(s.name)}<small>${zTag(s.zone)}${s.inn?' · 혁신':''}${s.tg?' · 특구':''}${s.ru?' · 농촌':''}${s.kr?' · 한국어학급':''}${st.homeZone===s.zone?' · 거주지 구역':''}${d!=null?' · '+fmtKm(d):''}</small>${ww.map(x=>`<span class="warn-l">${x}</span>`).join('')}</span>
+    return `<li style="--zc:${ZMAP[s.zone]?ZMAP[s.zone].color:'#ccc'}"><span class="no">${i+1}</span><span class="nm">${esc(s.name)}<small>${zTag(s.zone)}${s.inn?' · 혁신':''}${s.tg?' · 특구':''}${s.ru?' · 농촌':''}${s.kr?' · 한국어학급':''}${st.homeZone===s.zone?' · 거주지 구역':''}${d!=null?' · '+fmtKm(d):''}${bdOf(s)?' · '+bdTxt(s):''}</small>${ww.map(x=>`<span class="warn-l">${x}</span>`).join('')}</span>
     <span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm" data-a="up" data-i="${i}" ${i===0?'disabled':''} aria-label="위로">▲</button><button class="btn sm" data-a="dn" data-i="${i}" ${i===st.wish.length-1?'disabled':''} aria-label="아래로">▼</button><button class="btn sm" data-a="rm" data-i="${i}">빼기</button></span></li>`;}).join('')}</ol></div>
   ${st.wish.length<10?`<p class="small muted" style="margin:8px 0 0">${10-st.wish.length}곳 더 담을 수 있어요. 서식1에는 1~10희망 칸이 있어요.</p>`:''}
   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn pri" data-next>다음: 구역 순서 ›</button></div>`;
