@@ -771,8 +771,6 @@ body.fsmode .legend-ov{position:fixed;left:10px;right:10px;bottom:76px;z-index:7
 .legend-ov i.k{display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box;background:#1f4fbf}
 .legend-ov i.k.none{background:#fff;border:3px solid #1f4fbf}.legend-ov i.k.zero{background:#a3abb8}.legend-ov i.k.half{background:#a35f00}.legend-ov i.k.wished{background:#191d26}
 .legend-ov em{font-style:normal;font-weight:600;color:var(--sub)}
-#zcBtn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;color:#1f4fbf}
-#zcBtn[aria-pressed=true]{background:#1f4fbf;border-color:#1f4fbf;color:#fff}
 .mapbox .locbtn.need{background:#1f4fbf;color:#fff}
 /* ---- 목록: 학교 단추 (누르면 담기, ⓘ 정보) ---- */
 .sitem .sb i.d{margin-left:1px}
@@ -815,6 +813,23 @@ body.fsmode .legend-ov{position:fixed;left:10px;right:10px;bottom:76px;z-index:7
   .fx-on #aChips{display:none}
 }
 @media (min-width:1024px){.fx-l{display:inline-flex}.fx-on.idle{display:flex}}
+/* 켜고 끄는 보기 단추: 내 연령대 자리만 · 구역 색으로 보기 */
+.vtog{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1.5px solid #1f4fbf;background:#eaf0fd;color:#1f4fbf;border-radius:12px;padding:0 14px;min-height:40px;font-size:14px;font-weight:800;white-space:nowrap}
+.vtog.hide{display:none}
+.vtog:hover{background:#dbe5fc}
+.vtog[aria-pressed=true]{background:#1f4fbf;color:#fff}
+.vtog .bx{width:17px;height:17px;border:2px solid #1f4fbf;border-radius:5px;background:#fff;box-sizing:border-box;position:relative}
+.vtog[aria-pressed=true] .bx{border-color:#fff}
+.vtog[aria-pressed=true] .bx::after{content:"";position:absolute;left:4px;top:0;width:4px;height:8px;border:solid #1f4fbf;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.vtog .pal{display:inline-flex}
+.vtog .pal i{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;background:#0284c7}
+.vtog .pal i+i{margin-left:-5px;background:#ea580c}.vtog .pal i+i+i{background:#0d9488}
+#zcBtn{min-height:36px;font-size:13.5px;padding:0 12px}
+/* 저장한 자료 지우기 */
+.bd-del{display:inline-flex;align-items:center;gap:5px;border:1px solid #f0b4b4;background:#fff5f5;color:#b91c1c;border-radius:9px;padding:5px 11px;font-size:13px;font-weight:800;white-space:nowrap;vertical-align:middle}
+.bd-del svg{width:14px;height:14px}
+.bd-del:hover{background:#fde8e8;border-color:#e08a8a}
+.bd-h .bd-del{margin-left:10px}
 /* PDF 넣기 전 안내 */
 .bd-e .tx b{font-weight:700;line-height:1.45;word-break:keep-all;text-wrap:balance}
 .bd-e .go{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -859,7 +874,7 @@ body.fsmode .legend-ov{position:fixed;left:10px;right:10px;bottom:76px;z-index:7
     <div class="fx-b">
       <span class="fx-l" id="fxL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V19l-3.6-2v-4.600z"/></svg>학교 거르기</span>
       <div class="fx-g" role="group" aria-labelledby="fxL"><button data-fx="area" aria-expanded="false" aria-controls="fpanel"><span class="k">지역</span><span class="v">전체</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500"/></svg></button><button data-fx="type" aria-expanded="false" aria-controls="fpanel"><span class="k">유형</span><span class="v">전체</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500"/></svg></button><button data-fx="size" aria-expanded="false" aria-controls="fpanel"><span class="k">규모</span><span class="v">전체</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500"/></svg></button><button data-fx="dist" aria-expanded="false" aria-controls="fpanel"><span class="k">거리</span><span class="v">전체</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500"/></svg></button></div>
-      <button class="chip hide" id="fxSeat" aria-pressed="false"></button>
+      <button class="vtog hide" id="fxSeat" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span></span></button>
       <div class="fx-on" id="fxOn"><span class="c"><b id="fxCnt"></b> 보는 중</span><div id="aChips"></div><button class="linkbtn" id="fxClear">전체 해제</button></div>
     </div>
     <div class="fpanel" id="fpanel">
@@ -890,7 +905,7 @@ body.fsmode .legend-ov{position:fixed;left:10px;right:10px;bottom:76px;z-index:7
   <div class="vsw" id="vsw"><button data-v="map" class="on">지도</button><button data-v="list">목록 <span id="vswCnt"></span></button></div>
 
   <div id="mapWrap">
-    <div class="legend-ov"><span id="lgMap"></span><button id="zcBtn" aria-pressed="false">구역 색으로 보기</button></div>
+    <div class="legend-ov"><span id="lgMap"></span><button class="vtog" id="zcBtn" aria-pressed="false"><i class="pal" aria-hidden="true"><i></i><i></i><i></i></i>구역 색으로 보기</button></div>
   <div class="mapbox">
     <div id="map"></div>
     <div class="tilemap" id="tilemap"></div>
@@ -1508,7 +1523,7 @@ function renderQuick(){
   const L={area:[st.office!=='all'?st.office:'', st.zonesOff.size?`구역 ${zn}개`:''].filter(Boolean).join(' · '), type:more(ty), size:isBig()?'24학급 이상':more(sz), dist:st.home&&st.radius?`${st.radius}km 이내`:''};
   document.querySelectorAll('[data-fx]').forEach(b=>{ const v=L[b.dataset.fx]; b.querySelector('.v').textContent=v||'전체'; b.classList.toggle('has',!!v); b.setAttribute('aria-label',`${b.querySelector('.k').textContent} ${v||'전체'}`); });
   const rd=bdReady(), sb=$('#fxSeat'); sb.classList.toggle('hide',!rd); sb.classList.toggle('on',rd&&st.seat); sb.setAttribute('aria-pressed',rd&&st.seat);
-  sb.textContent= st.job==='el'?'내 연령대 자리만': st.job==='sp'?'지원 가능한 곳만':'자리 표시만';
+  sb.lastElementChild.textContent= st.job==='el'?'내 연령대 자리만': st.job==='sp'?'지원 가능한 곳만':'자리 표시만';
   $('#fxOn').classList.toggle('idle',!activeFilters().length&&!(rd&&st.seat)); $('#fxCnt').textContent=n+'교'; $('#fxDone').textContent=n+'교 보기';
 }
 document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>fxShow(b.dataset.fx));
@@ -1803,7 +1818,7 @@ function renderBd(){
   $('#lgNum').textContent='· '+num;
   const one=rd&&!bdEdit;
   c.classList.toggle('new',!!j&&!D);
-  const has=BD||SPD||NPD; let h=(!D&&!has?'':`<div class="bd-h">${D?'<b>내 직위</b>':''}${BD||SPD||NPD?`<span class="small muted"><i class="d inn"></i> ${bdSaved?'이 기기에 저장됨':'자료 불러옴'}${D?'':' · <button class="linkbtn" data-c>모두 지우기</button>'}</span>`:''}</div>`)+`<div class="bd-jobs" role="group" aria-label="내 직위">${Object.entries(JOB_L).map(([k,l])=>`<button data-j="${k}" class="${j===k?'on':''} ${kindD(jobK(k))?'has':''}" aria-pressed="${j===k}">${l}</button>`).join('')}</div>`;
+  const has=BD||SPD||NPD; let h=(!D&&!has?'':`<div class="bd-h">${D?'<b>내 직위</b>':''}${BD||SPD||NPD?`<span class="small muted"><i class="d inn"></i> ${bdSaved?'이 기기에 저장됨':'자료 불러옴'}${D?'':'<button class="bd-del" data-c><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>모두 지우기</button>'}</span>`:''}</div>`)+`<div class="bd-jobs" role="group" aria-label="내 직위">${Object.entries(JOB_L).map(([k,l])=>`<button data-j="${k}" class="${j===k?'on':''} ${kindD(jobK(k))?'has':''}" aria-pressed="${j===k}">${l}</button>`).join('')}</div>`;
   const load=`<button class="btn pri" data-l ${bdBusy?'disabled':''}>${bdBusy?'읽는 중…':'PDF 불러오기'}</button>`;
   if(!j) h+='<p class="small" style="margin:0;font-weight:700">보건·영양·사서·상담 가운데 내 직위를 골라 주세요.</p>';
   else if(!D) h+=`<div class="bd-e"><div class="tx"><b>기초자료 PDF를 넣으면 ${j==='el'?'내 연령대로 갈 수 있는 학교가':JOB_L[j]+'교사 자리가 있는 학교가'} 보여요</b><button class="linkbtn" data-w aria-expanded="${bdWhat}">어떤 파일인가요?</button></div><div class="go">${load}<span>파일은 전송되지 않아요</span></div></div>${bdWhat?`<p class="bd-w">인사클린센터에서 받은 <b>‘${JOB_F[jobK(j)]}’</b> PDF예요. 이 브라우저 안에서만 읽어요.</p>`:''}`;
@@ -1826,7 +1841,7 @@ function renderBd(){
       sum=`✓ 전입 가능 <b>${n(2)}교</b> · △ 만료·희망 있음 <b>${n(1)}교</b>`;
       note='✓는 자료에 <b>‘전입 가능 학교’</b>로 칠해진 곳이에요. △는 만료·퇴직이나 희망·정원 신설 숫자만 있는 곳으로, 전입할 수 있는 자리인지는 자료에 설명이 없어요.';
     }
-    const foot=`<div class="bd-foot"><span>${D.date?D.date+' 기준 기초자료 · ':''}${D.n}교${D.bad.length?` · <b style="color:var(--bad)">원본 확인 필요: ${D.bad.map(esc).join(', ')}</b>`:''}</span><button class="linkbtn" data-l ${bdBusy?'disabled':''}>${bdBusy?'읽는 중…':'다른 PDF 넣기'}</button><button class="linkbtn" data-c>모두 지우기</button></div>${bdSaved?'<p class="bd-note">새로고침해도 남아 있어요. 여럿이 쓰는 PC라면 다 본 뒤 ‘모두 지우기’를 눌러 주세요.</p>':''}`;
+    const foot=`<div class="bd-foot"><span>${D.date?D.date+' 기준 기초자료 · ':''}${D.n}교${D.bad.length?` · <b style="color:var(--bad)">원본 확인 필요: ${D.bad.map(esc).join(', ')}</b>`:''}</span><button class="linkbtn" data-l ${bdBusy?'disabled':''}>${bdBusy?'읽는 중…':'다른 PDF 넣기'}</button><button class="bd-del" data-c><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>모두 지우기</button></div>${bdSaved?'<p class="bd-note">새로고침해도 남아 있어요. 여럿이 쓰는 PC라면 다 본 뒤 ‘모두 지우기’를 눌러 주세요.</p>':''}`;
     const long=`<div class="bd-sum"><span>${sum}</span></div><p class="bd-note">${note}</p>${foot}`;
     if(one) h=`<div class="bd-1"><span class="me">${JOB_L[j]}${j==='el'?' · '+AGE_L[st.age]:'교사'}</span><span class="r">${res}</span><button class="btn sm" data-e>바꾸기</button></div>
       <div class="bd-s"><span>${tip}</span>${D.bad.length?`<b style="color:var(--bad)">원본 확인 ${D.bad.length}교</b>`:''}${bdSaved?'<span><i class="d inn"></i>이 기기에 저장됨</span>':''}<button class="linkbtn" data-m aria-expanded="${bdMore}">ⓘ ${bdMore?'접기':'자세히'}</button></div>${bdMore?`<div class="bd-d">${long}</div>`:''}`;
