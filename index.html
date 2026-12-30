@@ -430,6 +430,15 @@ details.acc .body{padding:0 14px 14px;font-size:14px}
 .mecard{background:#191d26;color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:800}
 .demo-me .arrow{font-weight:800;color:var(--bad);font-size:13.5px}
 .fn{font-size:12px;color:var(--faint);margin-top:8px}
+/* 희망 순위가 먼저: 예시 세 칸 */
+.prio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.prio > div{background:#fff;border:1px solid #f1dccd;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;word-break:keep-all}
+.prio b{display:block;font-size:14px}
+.prio .ps{display:flex;gap:4px;margin:7px 0}
+.prio .rs{display:block;margin-top:3px;font-weight:800;color:var(--bad)}
+.prio .rs.go{color:var(--ink)}
+#prioCard,#flowCard{scroll-margin-top:120px}
+@media (max-width:600px){.prio{grid-template-columns:1fr}}
 
 /* ---------- 변경 ---------- */
 .chg{padding:13px 0;border-top:1px solid var(--line)}
@@ -1122,6 +1131,7 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
     <ul class="clean small">
       <li>전보 우대자 명부 <b>서식3</b>: 공문에 엑셀 파일 첨부, 날인 후 인편 제출</li>
       <li>증빙자료(교감 원본대조필) — 유공자(국가·독립·5·18): 본인 이름으로 신청한 유공자 증명서 · 특수 목적 근무 또는 파견 경력 교사: 인사기록카드의 임용발령(주요경력) 출력 또는 센터 근무 경력 증빙 자료(업무분장표, 내부결재 공문 등) · 국민권익위: 관련 공문 출력본 · 중증장애인: 본인 이름으로 신청한 중증장애인 확인서</li>
+      <li>가족 관계를 확인해야 하는데 등본에 ‘세대원’으로만 적혀 있으면 등본과 가족관계증명서를 함께 내요. 배우자·자녀 등 신청인과의 관계가 적혀 있으면 등본만 내도 돼요.<span class="ref">제출 서류 안내 · 2026. 12.</span></li>
       <li>동점자 순위(직무연수·3세 미만·3자녀·한국어학급·6학년 담임·보직교사 등)는 <b>우대 조항이 아니에요</b>. <span class="faint">(설명회 43쪽)</span></li>
     </ul>
     <p class="acc-src">근거: 기준 제19조 8항 · 지침 16.바 · 12·37~38쪽</p>
@@ -1215,12 +1225,13 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
     </table>
     <p class="acc-src">근거: 설명회 42~47쪽</p>
   </div></details>
-  <details class="acc"><summary><span class="at"><span class="att">작성·처리할 때 유의사항</span> <span class="atd">학교 마감 후 출력, 직무연수 등록, 등본 주소 확인 등</span></span></summary><div class="body">
+  <details class="acc"><summary><span class="at"><span class="att">작성·처리할 때 유의사항</span> <span class="atd">학교 마감 후 출력, 직무연수 등록, 등본 주소·관계 확인 등</span></span></summary><div class="body">
     <div class="mini-t" style="margin-top:0">서류 작성</div>
     <ol class="clean">
       <li>인편 제출한 전보내신서와 시스템의 전보내신서는 같아야 해요. 다르면 인편 내신서를 기준으로 시스템 내신서를 고쳐요. <b>반드시 학교 마감 후 출력</b>해요.</li>
       <li>직무연수 시간은 조회만 하면 안 되고, 직무연수 앞 상자에 체크한 뒤 <b>등록</b>까지 해야 해요(본인 책임).</li>
       <li>3세 미만·3자녀 양육은 전보내신서 주소와 주민등록등본 주소가 같아야 해요. 다르면 등본 기준으로 처리해요. 거주지역 인사구역 안 학교를 입력했는지도 확인해요.</li>
+      <li>등본의 <b>‘세대주와의 관계’</b> 칸을 확인해요. ‘세대원’으로 적혀 신청인(교사)과의 관계를 알 수 없으면 <b>가족관계증명서를 함께</b> 받아요(중증장애인 부양, 3세 미만, 3자녀 이상 등).<span class="ref">제출 서류 안내 · 2026. 12.</span></li>
       <li>동점자 순위는 우대 조항이 아니에요.</li>
       <li>모든 제출 서류의 사본은 학교에 보관해요(원본대조필 처리).</li>
     </ol>
@@ -1331,6 +1342,21 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
       <li>희망 구역까지 정해지지 않으면 교육지원청이 임의 배정해요.</li>
     </ul>
     <p class="fn">흐름은 설명회 자료의 ‘전보 배정 업무 흐름 안내’를 옮긴 것이에요. ‘학급 수 기준 정렬’에 서식1의 희망순서 표시가 어떻게 쓰이는지는 자료에 자세한 풀이가 없으니 교육지원청 안내를 확인하세요.</p>
+  </div>
+
+  <div class="card" id="prioCard">
+    <h3>희망 순위가 먼저, 동점자 순위는 그다음이에요 <span class="ref">전보 문의 답변 · 2026. 12.</span></h3>
+    <p style="margin:0 0 10px">같은 단계(만료자끼리, 일반 희망자끼리) 안에서는 <b>1희망으로 쓴 사람을 먼저 배치</b>하고, 남은 자리에 2희망으로 쓴 사람을 배치해요. 3세 미만 유아 양육 같은 동점자 순위는 <b>같은 희망 순위 안에서만</b> 비교해요.</p>
+    <div class="demo">
+      <div class="small" style="font-weight:800">예시: 3세 미만 자녀가 있는 김 교사</div>
+      <div class="prio">
+        <div><b>1희망 A초</b><span class="ps"><span class="seat f"></span><span class="seat f"></span><span class="seat f"></span></span>3세 미만 자녀가 있는 교사끼리 경합했어요.<span class="rs">경합에서 탈락</span></div>
+        <div><b>2희망 B초</b><span class="ps"><span class="seat f"></span><span class="seat f"></span><span class="seat f"></span></span>B초를 1희망으로 쓴 교사들로 이미 찼어요.<span class="rs">3세 미만이어도 1희망자보다 뒤</span></div>
+        <div><b>3희망 C초</b><span class="ps"><span class="seat f"></span><span class="seat f"></span><span class="seat"></span></span>1·2희망자를 배치하고 남은 자리가 있는지 봐요.<span class="rs go">다음 희망으로 넘어감</span></div>
+      </div>
+      <p class="fn">이해를 돕기 위한 가상의 예시예요.</p>
+    </div>
+    <p class="fn">인사관리기준·지침 문구가 아니라 문의해서 받은 답변을 정리한 내용이에요. 내 경우에 어떻게 적용되는지는 교육지원청에 확인하세요.</p>
   </div>
 
   <div class="card">
@@ -2443,10 +2469,19 @@ const CASES={
  3:[['m6','자녀의 연령이 6개월 이상'],['u6','자녀의 연령이 6개월 미만'],['exp','출산 예정자']],
  4:[['born','출산 예정자 아님'],['exp','출산 예정자']]
 };
+const PRIO='같은 희망 순위끼리 비교할 때만 써요. 2희망으로 쓴 학교에서는 그 학교를 1희망으로 쓴 사람보다 앞서지 못해요. <button class="linkbtn" data-flow="prio">예시 보기</button>';
 const PRE={}; [3,4].forEach(n=>PRE[n]=['거주 지역 인사구역에 2026. 9. 1. 이전 전입하여 현재까지 거주 중인지 확인','거주지역 내 인사구역, 인사구역에 맞는 희망학교를 입력했는지 확인','전보내신서 주소와 주민등록등본 주소가 같은지 확인 <span class="faint">(설명회 자료)</span>','부부교사 중 1인만 사용 여부 확인(부부교사 중 1명이 사용한 후, '+(n===4?'해당교사가 그 학교에서 ':'')+'4년 지나기 전에 나머지 배우자는 사용 못함)']);
 const PRE_S=['거주 여부','인사구역 입력 여부','내신서·등본 주소','부부교사 중 1인만 사용 여부'];
 const tieCase={}, tieChk={3:new Set(),4:new Set()};
-const caseDocs=q=>q.docs.filter(d=>!d.w||!tieCase[q.n]||d.w===tieCase[q.n]);
+/* 등본에 적힌 관계(tieCase.rel): ok 배우자·자녀 등으로 표기 / sew ‘세대원’으로만 표기. 2·3·4번이 함께 써요 */
+const REL=[['ok','배우자·자녀 등으로 적혀 있어요'],['sew','‘세대원’으로 적혀 있어 관계를 알 수 없어요']];
+const D_FAM={id:'fam',rel:1,s:'가족관계증명서: 등본에 ‘세대원’으로 적혀 신청인(교사)과의 관계를 확인할 수 없는 경우, 등본과 함께 제출',t:'가족관계증명서',c:'등본에 ‘세대원’으로 적힌 경우',li:['등본상 세대주와의 관계가 ‘세대원’으로 표기되어 신청인(교사)과의 관계를 확인할 수 없으면 <b>등본과 함께</b> 제출']};
+const relOn=q=>!!q.rel&&!(q.n===2&&tieCase[2]==='self')&&!(q.n===3&&tieCase[3]==='exp');
+const relOf=q=>relOn(q)?tieCase.rel:undefined;
+const caseDocs=q=>q.docs.filter(d=>(!d.w||!tieCase[q.n]||d.w===tieCase[q.n])&&(!d.rel||(relOn(q)&&tieCase.rel!=='ok')));
+const docT=(q,d)=>d.tr&&relOf(q)?d.tr:d.t;
+const docS=(q,d)=>d.sr&&relOf(q)?d.sr:(d.sby&&d.sby[tieCase[q.n]])||d.s;
+const docC=(q,d)=>d.rel&&!relOf(q)?d.c: d.w&&!tieCase[q.n]?(d.cw||d.c): d.w||d.rel?'':d.c;
 const TIE=[
  {n:1,t:'직무연수 이수 실적',d:'현임교 근무 중 받은 직무연수만(4년 기준 120시간). 휴직·파견 기간 중 받은 연수는 제외하되, 3호 파견(교육(지원)청·AI교육원 등) 기간 중 연수는 포함. 보결전담 순회(겸임)교사는 현임교 재직 1년, 늘봄지원연구사는 임기 2년 기준. NEIS 인사기록 등재분만, 내신 서류 제출일까지 인정. 집합연수는 기간이 겹치지 않는지 확인.',
   opts:[['120시간 이상',4],['90~119시간',3],['60~89시간',2],['30~59시간',1],['30시간 미만',0]], kind:'hours'},
@@ -2454,10 +2489,10 @@ const TIE=[
   sub:['초등교사의 경우 당해 12. 1.자 기준 일반학급 20학급 이상 학교 희망자에 한하며, 특수·비교과 교사의 경우 거주 지역 인사구역 내 학교 희망자에 한함','(특수, 비교과) 거주지역 인사구역은 전보예정일(2027. 3. 1.) 기준 6개월 이전에 전입자만 인정',COUPLE],
   docs:[
    {s:'중증장애인 등록 증빙 서류(중증장애인 확인서)',t:'중증장애인 등록 증빙 서류(중증장애인 확인서)',li:['(방문) 한국장애인고용공단 소속기관 또는 읍면동 주민센터에서 발급','(온라인) 장애인직업능력평가포털 또는 정부24에서 로그인 후 신청·발급']},
-   {w:'dep',s:'주민등록등본 또는 가족관계증명서',t:'주민등록등본 또는 가족관계증명서',c:'중증장애인 부양자인 경우',li:['중증장애인 부양자(배우자 또는 미혼 자녀)인 경우 제출']},
-   D_LIVE]},
+   {w:'dep',s:'주민등록등본 또는 가족관계증명서',t:'주민등록등본 또는 가족관계증명서',c:'중증장애인 부양자인 경우',tr:'주민등록등본',sr:'주민등록등본',li:['중증장애인 부양자(배우자 또는 미혼 자녀)인 경우 제출']},
+   {...D_FAM,w:'dep',cw:'중증장애인 부양자인 경우'},D_LIVE],rel:true},
  {n:3,t:'3세 미만 유아 양육',d:'2027. 3. 1.자 기준 만 36개월 미만. 해당 자녀: 2024. 3. 2. 이후 출생 자녀',
-  sub:['거주지역 인사구역 내 학교를 희망할 때만 적용',RES,'전입 예정 교원(초빙·전입요청 제외)의 25% 범위 안에서만 적용','부부교사는 자녀별 1인만 사용 가능. 같은 자녀로 1명이 사용한 후, 4년 지나기 전에 나머지 배우자는 사용 못함(다른 자녀는 가능)'],
+  sub:['거주지역 인사구역 내 학교를 희망할 때만 적용',RES,'전입 예정 교원(초빙·전입요청 제외)의 25% 범위 안에서만 적용',PRIO,'부부교사는 자녀별 1인만 사용 가능. 같은 자녀로 1명이 사용한 후, 4년 지나기 전에 나머지 배우자는 사용 못함(다른 자녀는 가능)'],
   docs:[
    {t:'주민등록등본',
     s:'주민등록등본: 해당 교사와 자녀 확인(자녀명, 생년월일), 2026. 9. 1.~ 현재까지 해당자녀와 동일거주지인지 확인(단, 자녀의 연령이 6개월 미만인 경우는 자녀의 출생일부터 현재까지 동일거주지여야 함)',
@@ -2466,12 +2501,12 @@ const TIE=[
     by:{m6:['해당 교사와 자녀 확인(자녀명, 생년월일)','2026. 9. 1.~ 현재까지 해당자녀와 동일거주지인지 확인'],
         u6:['해당 교사와 자녀 확인(자녀명, 생년월일)','자녀의 연령이 6개월 미만인 경우는 자녀의 출생일부터 현재까지 동일거주지여야 함'],
         exp:[RES]}},
-   D_LIVE,D_BIRTH], zone:true},
+   D_FAM,D_LIVE,D_BIRTH], zone:true, rel:true},
  {n:4,t:'3자녀 이상 부양 (단, 1명 이상이 12세 이하)',d:'자녀가 3명 이상, 이 중 1명 이상이 만12세 이하(2014. 3. 2. 이후 출생). 2027. 3. 1.자 기준',
-  sub:['거주지역 인사구역 내 학교를 희망할 때만 적용',RES,'전입 예정 교원(초빙·전입요청 제외)의 25% 범위 안에서만 적용',COUPLE4],
+  sub:['거주지역 인사구역 내 학교를 희망할 때만 적용',RES,'전입 예정 교원(초빙·전입요청 제외)의 25% 범위 안에서만 적용',PRIO,COUPLE4],
   docs:[
-   {s:'가족관계 증명서 또는 주민등록등본: 해당 교사와 자녀 확인(자녀명, 생년월일)',t:'가족관계 증명서 또는 주민등록등본',li:['해당 교사와 자녀 확인(자녀명, 생년월일)']},
-   D_LIVE,D_BIRTH], zone:true},
+   {s:'가족관계 증명서 또는 주민등록등본: 해당 교사와 자녀 확인(자녀명, 생년월일)',t:'가족관계 증명서 또는 주민등록등본',tr:'주민등록등본',sr:'주민등록등본: 해당 교사와 자녀 확인(자녀명, 생년월일)',li:['해당 교사와 자녀 확인(자녀명, 생년월일)','작성 요령에는 ‘가족관계 증명서 또는 주민등록등본’으로 적혀 있어요']},
+   D_FAM,D_LIVE,D_BIRTH], zone:true, rel:true},
  {n:5,t:'한국어학급 운영 학교 일반학급 담임 경력',d:'현임교 근무 중 외국인 학생 50% 이상 학급 담임 24개월 이상(2027. 2. 28.자, 교감 확인). 2024. 3. 1. 이후 경력부터 적용. 외국인 = 외국 국적 학생',
   sub:['월별 학급 내 외국인 비율 50% 이상이 1일 이상인 경우 1개월로 간주(예: 나이스 월별 출석부 등)','외국인 비율 산정시 소수점 이하 절사','제출 해당교: 대반, 영천, 월곡, 하남중앙은 2026. 3. 1.자 전보부터, 어등은 2028. 3. 1.자 전보부터 해당 — 학교 지도의 ‘한국어학급’ 필터로 확인'],
   docs:[{t:'한국어학급 운영 학교 일반학급 담임 경력 확인서'+FM('8-1')+FM('8-2'),li:['학교장 확인대장 사본(교감 원본대조필) 또는 내부결재 공문','내부결재 시 증빙서류: 외국인임을 증빙할 수 있는 서류(예: 나이스 명렬표, 학생생활기록부 등), 외국인 비율 현황[예시안 참고, 65쪽]','내부결재를 근거로 서식 8-1, 서식 8-2 작성']}],
@@ -2500,7 +2535,7 @@ function renderTie(){
     else if(q.kind==='hours') opts=`<div class="opts">${q.opts.map(([l,p],i)=>`<button class="opt ${tieSt[q.n]===i?'on':''}" data-q="${q.n}" data-v="${i}">${l} · ${p}점</button>`).join('')}</div>`;
     else if(q.kind==='multi') opts=`<div class="sub-q on">${q.items.map((it,i)=>`<label><input type="checkbox" data-q="${q.n}" data-i="${i}" ${(tieSt[q.n]||[]).includes(i)?'checked':''}> <span>${it[0]}<span class="itdoc"><b>증빙자료</b> ${it[1]}</span></span></label>`).join('')}${q.sub?'<ul class="clean small muted">'+q.sub.map(x=>`<li>${x}</li>`).join('')+'</ul>':''}</div>`;
     else opts=`<div class="opts"><button class="opt ${tieSt[q.n]===true?'on':''}" data-q="${q.n}" data-v="y">해당</button><button class="opt ${tieSt[q.n]===false?'on':''}" data-q="${q.n}" data-v="n">해당 없음</button></div>`+
-      ((q.sub||q.docs)?`<div class="sub-q ${tieSt[q.n]===true?'on':''}">${q.sub?`<b>적용 조건</b><ul class="clean">${q.sub.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${q.zone?zoneHint():''}${caseHtml(q)}${docsHtml(q,!q.sub)}${preHtml(q)}</div>`:'');
+      ((q.sub||q.docs)?`<div class="sub-q ${tieSt[q.n]===true?'on':''}">${q.sub?`<b>적용 조건</b><ul class="clean">${q.sub.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${q.zone?zoneHint():''}${caseHtml(q)}${relHtml(q)}${docsHtml(q,!q.sub)}${preHtml(q)}</div>`:'');
     return `<div class="q"><div class="qh"><span class="num ${q.auto?'auto':''}">${q.n}</span><div><div class="qt">${q.t}</div><div class="qd">${q.d}</div></div></div>${opts}</div>`;
   }).join('');
   $('#tieQs').querySelectorAll('.opt[data-q]').forEach(b=>b.onclick=()=>{
@@ -2511,6 +2546,11 @@ function renderTie(){
   $('#tieQs').querySelectorAll('.opt[data-cq]').forEach(b=>b.onclick=()=>{
     const n=+b.dataset.cq, c=b.dataset.c;
     tieCase[n]= tieCase[n]===c? undefined : c; renderTie(); renderTieResult();
+  });
+  $('#tieQs').querySelectorAll('.opt[data-rel]').forEach(b=>b.onclick=()=>{
+    const y=b.getBoundingClientRect().top, n=b.closest('.q').querySelector('.opt[data-q]').dataset.q, k=b.dataset.rel;
+    tieCase.rel= tieCase.rel===k? undefined : k; renderTie(); renderTieResult();
+    const nb=$(`#tieQs .opt[data-q="${n}"]`).closest('.q').querySelector(`[data-rel="${k}"]`); if(nb) window.scrollBy({top:nb.getBoundingClientRect().top-y,behavior:'instant'});
   });
   $('#tieQs').querySelectorAll('input[data-pq]').forEach(c=>c.onchange=()=>{
     const n=+c.dataset.pq, set=tieChk[n]; c.checked? set.add(+c.dataset.p) : set.delete(+c.dataset.p);
@@ -2526,10 +2566,14 @@ function caseHtml(q){
   const cs=CASES[q.n]; if(!cs) return '';
   return `<div class="cases"><b>내 상황</b> <span class="small muted">고르면 해당 증빙자료만 표시</span><div class="opts">${cs.map(([k,l])=>`<button class="opt ${tieCase[q.n]===k?'on':''}" data-cq="${q.n}" data-c="${k}" aria-pressed="${tieCase[q.n]===k}">${l}</button>`).join('')}</div></div>`;
 }
+function relHtml(q){
+  if(!relOn(q)) return '';
+  return `<div class="cases"><b>등본에서 나와의 관계가 확인되나요?</b><span class="ref">제출 서류 안내 · 2026. 12.</span><div class="opts">${REL.map(([k,l])=>`<button class="opt ${tieCase.rel===k?'on':''}" data-rel="${k}" aria-pressed="${tieCase.rel===k}">${l}</button>`).join('')}</div><div class="small" style="margin-top:7px">${tieCase.rel==='ok'?'<b>등본만</b> 내도 돼요. 가족관계증명서는 필요 없어요.':tieCase.rel==='sew'?'<b>등본 + 가족관계증명서</b>를 함께 내요.':'관계가 적혀 있으면 등본만, ‘세대원’으로만 적혀 있으면 등본과 가족관계증명서를 함께 내요.'}</div></div>`;
+}
 function docsHtml(q,first){
   if(!q.docs) return '';
   const c=tieCase[q.n];
-  return `<div class="docs"${first?' style="margin-top:0;padding-top:0;border-top:0"':''}><b>증빙자료</b><ol>${caseDocs(q).map((d,i)=>`<li><i>${i+1}</i><span class="dt">${d.t}</span>${d.c&&!(d.w&&c)?`<span class="dc">${d.c}</span>`:''}<ul>${((d.by&&d.by[c])||d.li).map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('')}</ol></div>`;
+  return `<div class="docs"${first?' style="margin-top:0;padding-top:0;border-top:0"':''}><b>증빙자료</b><ol>${caseDocs(q).map((d,i)=>`<li><i>${i+1}</i><span class="dt">${docT(q,d)}</span>${docC(q,d)?`<span class="dc">${docC(q,d)}</span>`:''}<ul>${((d.by&&d.by[c])||d.li).map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('')}</ol></div>`;
 }
 function preHtml(q){
   const set=tieChk[q.n]; if(!set) return '';
@@ -2549,9 +2593,9 @@ function tieCollect(){
       if(!CASES[q.n]){ q.ev.forEach(e=>ev.push([q.n+'번',e])); return; }
       const c=tieCase[q.n];
       caseDocs(q).forEach(d=>{
-        const opt=!!(d.w&&!c), same=d.id&&ev.find(x=>x[3]===d.id);
+        const opt=!!((d.w&&!c)||(d.rel&&!relOf(q))), same=d.id&&ev.find(x=>x[3]===d.id);
         if(same){ same[0]=same[0].replace('번','')+'·'+q.n+'번'; same[2]=same[2]&&opt; }
-        else ev.push([q.n+'번',(d.sby&&d.sby[c])||d.s,opt,d.id,d.c]);
+        else ev.push([q.n+'번',docS(q,d),opt,d.id,docC(q,d)]);
       }); }
   });
   return {hit,ev};
@@ -2810,6 +2854,7 @@ function renderDocOut(){
   } else {
     L.push(`전보 대상자 명부 ${FM(DOC_BASE[r][0])}, 인사 내신 자료표 ${FM(DOC_BASE[r][1])} — 내신 자료표는 ‘유·초등교원 전보시스템’에서 작성`);
     if(o.has('pref')) L.push(`전보 우대자 명부 ${FM(el?'3-1':'3-2')} + 우대 사유별 증빙(교감 원본대조필): 유공자 증명서 · 특수 목적 근무 또는 파견 경력 교사는 인사기록카드의 임용발령(주요경력) 출력 또는 센터 근무 경력 증빙 자료(업무분장표, 내부결재 공문 등) · 국민권익위는 관련 공문 출력본 · 중증장애인 확인서 (모두 본인 이름으로 신청)`);
+    if(o.has('pref')||o.has('tie')) L.push('가족 관계를 확인해야 하는데 등본에 ‘세대원’으로만 적혀 있으면 등본과 가족관계증명서를 함께 내요. 배우자·자녀 등 신청인과의 관계가 적혀 있으면 등본만 내도 돼요.');
     if(o.has('defer')) L.push(`전보 유예자 명부 ${FM(el?'4-1':'4-2')}, 유예원 ${FM('5')} + 사유별 ${FM('5-1')}${FM('5-2')}와 증빙 — 사유별 서류는 ‘전보 유예’ 탭 참고`);
     if(o.has('tie')) L.push(`동점자 증빙: 실거주 확인서 ${FM('7')}, 한국어학급 ${FM('8-1')}${FM('8-2')}, 6학년 ${FM('8-3')}, 체육 ${FM('8-4')}, 보직 ${FM('8-5')} 중 해당 서식 + 증빙자료 — 위의 동점자 체크 결과 참고`);
     if(o.has('tour')) L.push(`순회교사 근무 확인서 ${FM('9')} (학교장 발행)`);
@@ -2900,6 +2945,7 @@ function wishWarn(s){
 function step1(){
   if(!st.wish.length) return '<p class="muted small">아직 담은 학교가 없어요. 지도나 목록에서 학교를 눌러 <b>최대 10곳</b>까지 담고, 여기서 1~10희망 순서를 정하세요.</p><button class="btn" data-go-map>학교 고르러 가기</button>';
   return `<div class="row" style="margin-bottom:6px"><button class="btn sm" id="wishSort">거리순 정렬</button><button class="btn sm" id="wishPrint">인쇄</button><span class="small faint">▲▼로 희망 순서 조정</span></div>
+  <p class="small" style="margin:0 0 8px;background:#fdeee5;border-radius:10px;padding:8px 10px"><b>1희망이 가장 중요해요.</b> 인기 학교를 2희망에 쓰면 1희망으로 쓴 사람들로 먼저 찰 수 있어요. 3세 미만·3자녀에 해당해도 같아요. <button class="linkbtn" data-flow="prio">예시 보기</button></p>
   <div class="wish"><ol>${st.wish.map((id,i)=>{const s=SCHOOLS[id]; const d=distKm(st.home,s); const ww=wishWarn(s);
     return `<li style="--zc:${ZMAP[s.zone]?ZMAP[s.zone].color:'#ccc'}"><span class="no">${i+1}</span><span class="nm">${esc(s.name)}<small>${zTag(s.zone)}${s.inn?' · 혁신':''}${s.tg?' · 특구':''}${s.ru?' · 농촌':''}${s.kr?' · 한국어학급':''}${st.homeZone===s.zone?' · 거주지 구역':''}${d!=null?' · '+fmtKm(d):''}${bdOf(s)?' · '+bdTxt(s):''}</small>${ww.map(x=>`<span class="warn-l">${x}</span>`).join('')}</span>
     <span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm" data-a="up" data-i="${i}" ${i===0?'disabled':''} aria-label="위로">▲</button><button class="btn sm" data-a="dn" data-i="${i}" ${i===st.wish.length-1?'disabled':''} aria-label="아래로">▼</button><button class="btn sm" data-a="rm" data-i="${i}">빼기</button></span></li>`;}).join('')}</ol></div>
@@ -3196,6 +3242,8 @@ $('#mGo').onclick=async()=>{
 const S_TABN={score:'서열·동점자',defer:'전보 유예',age:'연령대 배치',changes:'달라진 점',roles:'다른 직위'};
 const S_POP=['만료자','유예','동점자','육아휴직','배우자 동시전보','우대 전보','농촌학교','인사특구','한국어학급','보결전담','신규·전입','혁신학교'];
 const S_SYN={
+ '등본':['주민등록등본'],'세대주':['세대원'],'가족관계':['가족관계증명서'],
+ '지망':['희망 순위','1희망','2희망'],'1지망':['1희망'],'2지망':['2희망'],'3지망':['3희망'],'지망순위':['희망 순위'],'경합':['경합','희망 순위'],
  '동시전보':['배우자','친인척','부부'],'부부':['배우자','친인척'],'배우자':['친인척','부부'],
  '휴직':['별도정원','휴직'],'육아휴직':['휴직','별도정원'],'출산':['출산휴가','출산 예정','3세 미만'],
  '4년':['만료자'],'만기':['만료자'],'만료':['만료자'],'이동':['전보'],'잔류':['유예'],'남기':['유예'],
@@ -3357,7 +3405,7 @@ function dcRun(){
 }
 ['#dcKind','#dcSp','#dcRu','#dcCh','#dcPlan'].forEach(id=>$(id).addEventListener('change',dcRun));
 /* 배정 순서 보기 링크 */
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-flow]'); if(!b) return; closeSheet(); showTab('age',true); setTimeout(()=>{ const c=$('#flowCard'); c.scrollIntoView({behavior:'smooth',block:'start'}); c.classList.remove('sflash'); void c.offsetWidth; c.classList.add('sflash'); },80); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-flow]'); if(!b) return; closeSheet(); showTab('age',true); setTimeout(()=>{ const c=$(b.dataset.flow==='prio'?'#prioCard':'#flowCard'); c.scrollIntoView({behavior:'smooth',block:'start'}); c.classList.remove('sflash'); void c.offsetWidth; c.classList.add('sflash'); },80); });
 bdRestore();
 </script>
 </body>
