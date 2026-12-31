@@ -874,6 +874,97 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
 .bd-w b{color:var(--ink)}
 @media (max-width:520px){.bd-e{gap:10px}.bd-e .go{flex:1 1 100%}.bd-e .go .btn{width:100%}}
 @media (min-width:1024px){body.kmap[data-tab=map] .bd.new .bd-w{grid-column:1/-1}}
+/* ---------- 교감용: 전보 서류 점검 ---------- */
+body[data-tab=vp]{--accent:#4338ca;--accent-soft:#eceafd}
+.vpbtn.on{background:#4338ca;border-color:#4338ca;color:#fff}
+@media (max-width:360px){.hd-r{gap:6px}.hd-r .sbtn{padding:5px 9px 5px 7px;font-size:12.5px}}
+@media (min-width:1024px){
+  body[data-tab=vp] main > .wrap,body[data-tab=vp] .ribbon .wrap,body[data-tab=vp] .topbar .wrap,body[data-tab=vp] footer .wrap{max-width:1080px}
+}
+.vp-small{display:none}
+@media (max-width:899px){.vp-small{display:block}#vpTool{display:none}}
+.vp-in{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vp-slot{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:2px dashed #cfcaf5;background:#faf9ff;border-radius:18px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.vp-slot:hover,.vp-slot:focus-visible{border-color:var(--accent);outline:0}
+.vp-slot.has{border-style:solid;background:#fff}
+.vp-slot b{font-size:15.5px}
+.vp-slot span{font-size:13px;color:var(--sub);line-height:1.5}
+.vp-slot .fn{margin:0;color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+#vpDrop.drag .vp-slot{border-color:var(--accent);background:var(--accent-soft)}
+.vp-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.vp-act .btn.pri{padding:10px 20px;font-size:15px;border-radius:14px}
+.vp-prog{margin-top:14px}
+.vp-prog .tr{height:10px;border-radius:99px;background:#eceef3;overflow:hidden}
+.vp-prog .tr i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.vp-prog p{margin:7px 0 0;font-size:13px;color:var(--sub)}
+.vp-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}
+.vp-sum button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:13px 16px;text-align:left;font:inherit;color:var(--ink)}
+.vp-sum button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.vp-sum b{display:block;font-size:25px;line-height:1.2;letter-spacing:-.5px}
+.vp-sum span{font-size:13px;font-weight:700;color:var(--sub)}
+.vp-sum .r b{color:#b91c1c}.vp-sum .y b{color:#8a5a00}.vp-sum .g b{color:#047857}
+.vp-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.vp-bar .sp{flex:1}
+.vp-card{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden;scroll-margin-top:112px}
+.vp-h{width:100%;border:0;background:none;display:flex;align-items:center;gap:10px;padding:14px 18px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.vp-h:hover{background:#fafafc}
+.vp-h .nm{font-size:16.5px;font-weight:800}
+.vp-h .rl{font-size:13px;color:var(--sub);font-weight:600}
+.vp-h .st{margin-left:auto;display:flex;gap:6px;align-items:center}
+.vp-pill{font-size:12.5px;font-weight:800;border-radius:99px;padding:3px 11px;white-space:nowrap}
+.vp-pill.r{background:#fdeaea;color:#b91c1c}.vp-pill.y{background:#fff3d6;color:#7a4d00}.vp-pill.g{background:#e6f5ee;color:#047857}
+.vp-h .ar{width:9px;height:9px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 4px;transition:transform .15s}
+.vp-card.open .vp-h .ar{transform:rotate(225deg);margin-top:4px}
+.vp-b{display:none;padding:0 18px 18px}
+.vp-card.open .vp-b{display:block}
+.vp-t{font-size:12.5px;font-weight:800;color:var(--sub);margin:14px 0 7px}
+.vp-docs{display:flex;flex-wrap:wrap;gap:6px}
+.vp-doc{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+button.vp-doc{cursor:pointer}button.vp-doc:hover{border-color:var(--accent)}
+.vp-doc small{font-weight:600;color:var(--sub);font-size:12px}
+.vp-doc.miss{background:#fdeaea;border-color:#f6caca;color:#b91c1c}.vp-doc.miss small{color:#b91c1c}
+.vp-doc.extra{background:#fff7e4;border-color:#f2dcb0;color:#7a4d00}.vp-doc.extra small{color:#7a4d00}
+.vp-doc::before{content:"✓";color:#047857;font-weight:900}.vp-doc.miss::before{content:"!";color:#b91c1c}.vp-doc.extra::before{content:"?";color:#7a4d00}.vp-doc.need::before{content:"·"}
+.vp-is{display:flex;gap:16px;align-items:flex-start;border-radius:16px;padding:13px 15px;margin-bottom:8px;background:#fff8f8;border:1px solid #f8dada}
+.vp-is.y{background:#fffbf1;border-color:#f3e3bd}
+.vp-is.ok{background:#f7f8fa;border-color:var(--line)}
+.vp-is.ok .it{color:var(--sub);text-decoration:line-through;text-decoration-color:#b9c0cb}
+.vp-is .tx{flex:1;min-width:0}
+.vp-is .it{font-weight:800;font-size:14.5px;line-height:1.45}
+.vp-is .id{font-size:13.5px;color:#444c5a;margin-top:3px;line-height:1.55}
+.vp-is .rf{font-size:12px;color:var(--sub);margin-top:4px}
+.vp-dec{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.vp-dec button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px;font:inherit;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer}
+.vp-dec button.on.f{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.vp-dec button.on.o{background:#047857;border-color:#047857;color:#fff}
+.vp-crop{flex:0 0 300px;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;background:#fff;padding:0;cursor:zoom-in}
+.vp-crop img{position:absolute;max-width:none}
+.vp-crop em{position:absolute;right:7px;bottom:7px;background:rgba(25,29,38,.85);color:#fff;font-style:normal;font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 9px}
+.vp-self{list-style:none;margin:0;padding:0}
+.vp-self label{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:13.5px;line-height:1.5;cursor:pointer}
+.vp-self input{width:17px;height:17px;margin-top:2px;flex:0 0 auto;accent-color:var(--accent)}
+.vp-self input:checked + span{color:var(--sub)}
+.vp-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
+.vp-pg{border:1px solid var(--line);background:#fff;border-radius:14px;padding:7px;font:inherit;text-align:left;color:var(--ink);cursor:pointer;min-width:0}
+.vp-pg:hover{border-color:var(--accent)}
+.vp-pg .im{height:142px;background:#f3f4f7;border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.vp-pg img{max-width:100%;max-height:100%}
+.vp-pg b{display:block;font-size:12.5px;margin-top:6px;line-height:1.35}
+.vp-pg small{font-size:12px;color:var(--sub)}
+.vp-pg.un{border-color:#e6b35c;background:#fffaf0}
+.vpv{position:fixed;inset:0;z-index:92;display:none;background:rgba(17,24,39,.6);padding:20px}
+.vpv.on{display:flex;justify-content:center;align-items:stretch}
+.vpv-box{background:#fff;border-radius:20px;width:min(1180px,100%);display:grid;grid-template-columns:minmax(0,1fr) 290px;overflow:hidden}
+.vpv-im{overflow:auto;background:#eceef2;padding:14px;text-align:center}
+.vpv-im img{width:100%;border-radius:8px;background:#fff}
+.vpv-s{padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.vpv-s label{font-size:12.5px;font-weight:700;color:var(--sub);display:flex;flex-direction:column;gap:4px}
+.vpv-s select{font-weight:600;color:var(--ink);width:100%}
+.vpv-s .nav{display:flex;gap:6px}.vpv-s .nav .btn{flex:1}
+.vp-mv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;margin:14px 0 0;font-size:13.5px}
+.vp-mv .btn{margin-left:auto}
+.vp-cs{flex:0 0 300px;display:flex;flex-direction:column;gap:6px}.vp-cs .vp-crop{flex:none;width:100%}
+@media print{#printArea .vp-pr{break-inside:avoid;border-top:1px solid #bbb;padding:8px 0}#printArea .vp-pr h3{margin:4px 0}#printArea .vp-pr ul{list-style:none;margin:0;padding:0}}
 </style>
 </head>
 <body data-tab="map" class="kmap">
@@ -884,7 +975,7 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
   <div class="wrap">
     <div class="hd">
       <button class="logo" id="logo" aria-label="홈으로"><span class="t">전보 <em>한눈에</em></span><span class="s">광주 초등</span></button>
-      <div class="hd-r"><span class="yr">2027. 3. 1.자 기준</span><button class="sbtn" id="sOpen" aria-label="전보 궁금한 것 검색" title="검색 ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>검색</span></button></div>
+      <div class="hd-r"><span class="yr">2027. 3. 1.자 기준</span><button class="sbtn vpbtn" id="vpOpen" title="교감용 전보 서류 점검"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14.500l2 2 4-4.500"/></svg><span>교감용</span></button><button class="sbtn" id="sOpen" aria-label="전보 궁금한 것 검색" title="검색 ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>검색</span></button></div>
     </div>
     <nav class="tabs" id="tabbar" aria-label="메뉴">
       <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="long">학교 지도</span><span class="short">지도</span></button>
@@ -1197,22 +1288,7 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
     <div id="docOpts"></div>
     <div class="info chk-out" id="docOut"></div>
 
-    <div class="mini-t" style="margin-top:20px">교감(학교 담당자)용 제출 안내</div>
-    <table class="sub">
-      <tr><th style="width:38%">서류</th><th>제출 방법</th></tr>
-      <tr><td>교사 인사 내신 자료표 (서식2-1~2-4)</td><td>‘유·초등교원 전보시스템’에서 작성·제출하고, <b>학교 마감 후</b> 양면 출력해 본인·교감 날인 후 인편 제출</td></tr>
-      <tr><td>명부 (서식1, 3, 4, 6, 11)</td><td>엑셀 파일로 작성해 공문 제출(한글 파일 작성 금지, PDF 불필요), 출력물은 날인해 인편 제출</td></tr>
-      <tr><td>서식5, 7, 8, 9, 10과 증빙자료</td><td>해당 서식만 작성·출력해 증빙자료와 함께 인편 제출</td></tr>
-    </table>
-    <ul class="clean small" style="margin-top:10px">
-      <li><b>편철 순서</b>: 직위별(초등·특수·비교과), 종류별(우대·만료·희망)로 ① 명부(엑셀 출력본) → ② 인사 내신 자료표 → ③ 증빙자료</li>
-      <li>전자문서는 <b>‘비공개 5호 및 6호, 직원열람제한 영구’</b>로 제출하고, 인편 제출 서류 목록은 공문 붙임에 모두 적어요.</li>
-      <li>모든 서류는 날인해 원본은 인편 제출, 사본은 학교 보관. 학교 보관 사본은 제출본을 복사해 원본대조필(출력일이 같아야 함).</li>
-      <li>작성자는 교감, 확인자는 교장. 모든 기재 내용은 NEIS 인사기록카드 원본과 같아야 해요.</li>
-      <li>해당자가 없어도 <b>“해당 없음”을 서면으로 보고</b>해요.</li>
-      <li>미리 파악할 것: 만료자 수, 퇴직 예정자, 전보 유예자, 초빙교사 수, 학급 증감(예정), 연령대별(현임교 4년 미만) 교사 수</li>
-      <li>교장·교감 전보 서류는 별도 공문으로 안내돼요.</li>
-    </ul>
+    <div class="vp-mv" style="margin-bottom:10px"><span><b>교감 선생님이세요?</b> 제출 방법, 편철 순서, 서류 점검은 교감용 화면에 모았어요.</span><button class="btn sm" data-govp>교감용 열기 ›</button></div>
     <p class="small muted" style="margin:8px 0 0"><b>일정</b>: 전보 기초자료 탑재 2026. 12. 21.(월) 14:00(인사클린센터, 예정) → 전보 서류 작성·제출 <b>2026. 12. 28.(월)~12. 30.(수) 17:00까지</b><br>
     <b>전보시스템</b>: <a href="https://kejunbo.jge.go.kr" target="_blank" rel="noopener">kejunbo.jge.go.kr</a> (크롬으로 접속, 아이디는 NEIS 아이디, 초기 비밀번호는 안내 공문 참고·로그인 후 변경) <span class="faint">(설명회 49쪽)</span></p>
     <div class="mini-t">서류 제출처·문의 <span class="faint small">(설명회 47쪽)</span></div>
@@ -1244,7 +1320,57 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
     </ul>
     <p class="acc-src">근거: 설명회 40~43쪽 · 기준 제26조 11호 · 18쪽</p>
   </div></details>
-  <details class="acc" id="sysAcc"><summary><span class="at"><span class="att">교감용: 전보시스템 처리 순서</span> <span class="atd">교원 명부 확인부터 공문 제출까지 10단계</span></span></summary><div class="body">
+  </div>
+</section>
+
+<!-- ===================== 교감용 ===================== -->
+<section class="page" id="p-vp">
+  <div class="ph"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14.500l2 2 4-4.500"/></svg></div>
+    <div style="flex:1"><h2>교감용 전보 서류 점검</h2><p>내기 전에 빠진 서류, 원본대조필, 도장을 한 번에 훑어봐요</p></div><span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>서버 없음</span></span></div>
+  <div class="note vp-small">서류 점검은 <b>PC 전용</b>이에요. 스캔한 서류를 크게 보며 확인해야 해서, 화면이 넓은 컴퓨터에서 열어 주세요. 아래 교감용 안내는 스마트폰에서도 볼 수 있어요.</div>
+  <div id="vpTool">
+    <div class="card" id="vpDrop" style="border-radius:20px">
+      <div class="vp-in">
+        <button class="vp-slot" id="vpSx"></button>
+        <button class="vp-slot" id="vpSp"></button>
+      </div>
+      <input type="file" id="vpFx" accept=".xlsx" multiple hidden>
+      <input type="file" id="vpFp" accept=".pdf,application/pdf" multiple hidden>
+      <div class="vp-act"><button class="btn pri" id="vpGo" disabled>점검 시작</button><button class="btn hide" id="vpStop">멈추기</button><button class="bd-del hide" id="vpClr">모두 지우기</button><span class="small muted" id="vpMsg"></span></div>
+      <div class="vp-prog hide" id="vpProg"><div class="tr"><i></i></div><p role="status"></p></div>
+      <p class="small muted" style="margin:12px 0 0">파일은 이 컴퓨터 안에서만 읽고 어디에도 저장하지 않아요. 창을 닫거나 새로고침하면 사라져요. 초등(특수·비교과·늘봄 포함) 서류를 점검하고, 유치원 서류는 아직 점검하지 않아요.</p>
+    </div>
+    <div id="vpRes"></div>
+  </div>
+  <div class="grp-t">교감용 안내</div>
+  <div class="accs">
+  <details class="acc" id="vpGuide"><summary><span class="at"><span class="att">제출 방법과 편철 순서</span> <span class="atd">무엇을 공문으로, 무엇을 인편으로 내는지</span></span></summary><div class="body">
+    <table class="sub">
+      <tr><th style="width:38%">서류</th><th>제출 방법</th></tr>
+      <tr><td>교사 인사 내신 자료표 (서식2-1~2-4)</td><td>‘유·초등교원 전보시스템’에서 작성·제출하고, <b>학교 마감 후</b> 양면 출력해 본인·교감 날인 후 인편 제출</td></tr>
+      <tr><td>명부 (서식1, 3, 4, 6, 11)</td><td>엑셀 파일로 작성해 공문 제출(한글 파일 작성 금지, PDF 불필요), 출력물은 날인해 인편 제출</td></tr>
+      <tr><td>서식5, 7, 8, 9, 10과 증빙자료</td><td>해당 서식만 작성·출력해 증빙자료와 함께 인편 제출</td></tr>
+    </table>
+    <ul class="clean small" style="margin-top:10px">
+      <li><b>편철 순서</b>: 직위별(초등·특수·비교과), 종류별(우대·만료·희망)로 ① 명부(엑셀 출력본) → ② 인사 내신 자료표 → ③ 증빙자료</li>
+      <li>전자문서는 <b>‘비공개 5호 및 6호, 직원열람제한 영구’</b>로 제출하고, 인편 제출 서류 목록은 공문 붙임에 모두 적어요.</li>
+      <li>모든 서류는 날인해 원본은 인편 제출, 사본은 학교 보관. 학교 보관 사본은 제출본을 복사해 원본대조필(출력일이 같아야 함).</li>
+      <li>작성자는 교감, 확인자는 교장. 모든 기재 내용은 NEIS 인사기록카드 원본과 같아야 해요.</li>
+      <li>해당자가 없어도 <b>“해당 없음”을 서면으로 보고</b>해요.</li>
+      <li>미리 파악할 것: 만료자 수, 퇴직 예정자, 전보 유예자, 초빙교사 수, 학급 증감(예정), 연령대별(현임교 4년 미만) 교사 수</li>
+      <li>교장·교감 전보 서류는 별도 공문으로 안내돼요.</li>
+    </ul>
+    <div class="mini-t">서류 제출처·문의 <span class="faint small">(설명회 47쪽)</span></div>
+    <table class="sub">
+      <tr><th style="width:28%">대상</th><th>제출처 · 문의 전화</th></tr>
+      <tr><td>초등교사</td><td>광주동·서부교육지원청 유초등교육지원과 — 동부 ☎605-5522, 서부 ☎600-9617</td></tr>
+      <tr><td>초등 교장·교감</td><td>동부 ☎605-5521, 서부 ☎600-9616</td></tr>
+      <tr><td>유치원</td><td>동부 ☎605-5545, 서부 ☎600-9831</td></tr>
+      <tr><td>특수학교</td><td>전남광주통합특별시교육청 중등특수교육과 — ☎380-4324</td></tr>
+    </table>
+    <p class="acc-src">근거: 설명회 42~47쪽</p>
+  </div></details>
+  <details class="acc" id="sysAcc"><summary><span class="at"><span class="att">전보시스템 처리 순서</span> <span class="atd">교원 명부 확인부터 공문 제출까지 10단계</span></span></summary><div class="body">
     <p class="small muted" style="margin-top:0">유·초등교원 전보시스템 <a href="https://kejunbo.jge.go.kr" target="_blank" rel="noopener">kejunbo.jge.go.kr</a> · 크롬으로 접속, NEIS 아이디로 로그인(초기 비밀번호는 안내 공문 참고, 로그인 후 변경)</p>
     <ol class="sysst">
       <li><b>교원 명부 확인·정정 요청</b>[교원명부] → [교원명부관리]에서 명단과 세부 내용을 확인해요. 정정은 시스템에서 직접 하기보다 인사담당 장학사에게 전화나 내부메일로 요청하는 게 좋아요.</li>
@@ -1260,7 +1386,7 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
     </ol>
     <p class="acc-src">근거: 설명회 49~62쪽</p>
   </div></details>
-  <details class="acc" id="mergeAcc"><summary><span class="at"><span class="att">교감용: 여러 명 합쳐 학교 명부 만들기</span> <span class="atd">선생님들의 엑셀 파일을 학교 명부 한 파일로</span></span></summary><div class="body">
+  <details class="acc" id="mergeAcc"><summary><span class="at"><span class="att">여러 명 합쳐 학교 명부 만들기</span> <span class="atd">선생님들의 엑셀 파일을 학교 명부 한 파일로</span></span></summary><div class="body">
     <p style="margin-top:0"><span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>서버 없음 · 파일은 이 기기 안에서만 읽어요</span></p>
     <p class="small muted">선생님들이 ‘희망 내신 정리’에서 내려받은 엑셀 파일을 모두 고르면, 서식1(직위별)·3·4·6·11에 우대 → 만료 → 희망 순으로 채운 <b>학교 명부 한 파일</b>을 만들어요. 공식 ‘유·초등교원 전보시스템’ 입력 전 학교 안에서 미리 취합·점검하는 용도예요.</p>
     <label class="btn" style="display:inline-block;cursor:pointer">파일 고르기 (여러 개)<input type="file" id="mFiles" accept=".xlsx" multiple style="display:none"></label>
@@ -1425,7 +1551,7 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
         <p class="ft-hint">본문의 ‘기준 제19조 6항’은 2027 인사관리기준(광주) 조항, ‘지침 16.마’는 2027 업무처리지침(시교육청) 항목, ‘동·서부 지침 5.바’는 동·서부교육지원청 업무처리지침 항목, ‘서식7’은 2027 작성 요령의 서식 번호예요. ‘11쪽’ 같은 쪽수는 『2027학년도 초등 교육공무원 인사 업무 처리 지침 및 인사 서류 작성 요령』(시교육청) 책자 쪽수, ‘설명회 22쪽’은 2027. 3. 1.자 전보 인사 설명회 자료(동·서부교육지원청) 쪽수예요. 동·서부 설명회 자료의 조항 번호(예: 제8조 ⑪)는 동·서부교육지원청 인사관리기준 번호라 이 사이트 표기와 다를 수 있어요.</p>
       </details>
       <details class="ft"><summary><span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>서버 없는 사이트</span> 개인정보</summary>
-        <p>이 사이트는 서버 없이 브라우저 안에서만 작동해요. 입력한 정보(집 위치, 체크 항목, 희망학교, 성명·생년월일 등)는 어디로도 전송되지 않고, 저장되지도 않아 새로고침하면 사라집니다. 아래의 기초자료만 예외예요.</p><p>전보인사 기초자료(초등·특수·비교과)는 이 사이트에 싣지 않았어요. 초등교사 자료에는 무단 복제·재배포 금지가 적혀 있어요. 내가 고른 PDF를 브라우저 안에서만 읽고(PDF 읽기 도구: PDF.js, Apache-2.0 라이선스), 읽은 내용과 고른 직위·연령대를 이 기기의 브라우저에만 저장해요. ‘모두 지우기’를 누르면 삭제돼요. 여럿이 쓰는 PC에서는 다 본 뒤 꼭 지워 주세요.</p><p>엑셀 파일도 내 기기 안에서 만들어져 바로 내려받아져요(엑셀 생성 도구: ExcelJS, MIT 라이선스). 지도 표시와 주소 검색에는 카카오맵을 사용하며, 이때 주소 검색어만 카카오맵으로 전달돼요.</p>
+        <p>이 사이트는 서버 없이 브라우저 안에서만 작동해요. 입력한 정보(집 위치, 체크 항목, 희망학교, 성명·생년월일 등)는 어디로도 전송되지 않고, 저장되지도 않아 새로고침하면 사라집니다. 아래의 기초자료만 예외예요.</p><p>전보인사 기초자료(초등·특수·비교과)는 이 사이트에 싣지 않았어요. 초등교사 자료에는 무단 복제·재배포 금지가 적혀 있어요. 내가 고른 PDF를 브라우저 안에서만 읽고(PDF 읽기 도구: PDF.js, Apache-2.0 라이선스), 읽은 내용과 고른 직위·연령대를 이 기기의 브라우저에만 저장해요. ‘모두 지우기’를 누르면 삭제돼요. 여럿이 쓰는 PC에서는 다 본 뒤 꼭 지워 주세요.</p><p>교감용 서류 점검에 넣은 엑셀과 스캔 PDF는 브라우저 메모리에서만 읽고 저장하지 않아요. 창을 닫거나 새로고침하면 사라져요(글자 읽기 도구: Tesseract.js와 한국어 데이터, Apache-2.0 라이선스). 글자 읽기 도구는 처음 한 번 내려받고, 서류는 전송되지 않아요.</p><p>엑셀 파일도 내 기기 안에서 만들어져 바로 내려받아져요(엑셀 생성 도구: ExcelJS, MIT 라이선스). 지도 표시와 주소 검색에는 카카오맵을 사용하며, 이때 주소 검색어만 카카오맵으로 전달돼요.</p>
       </details>
     </div>
     <div class="credit">만든이 2026 최창훈 · <a href="https://edu-hub-alpha-ten.vercel.app/" target="_blank" rel="noopener">학교 연장통의 도구</a></div>
@@ -1437,6 +1563,7 @@ details.acc[open] > summary::after{transform:rotate(225deg);margin-top:4px;borde
   <div class="srch-meta"><span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>서버 없음 · 검색어는 전송되지 않아요</span></div>
   <div class="srch-res" id="srchRes"></div>
 </div></div>
+<div class="vpv" id="vpv" role="dialog" aria-modal="true" aria-label="서류 크게 보기"><div class="vpv-box"><div class="vpv-im"><img id="vpvI" alt="스캔한 서류"></div><div class="vpv-s" id="vpvS"></div></div></div>
 <div class="tray" id="tray"><span class="cnt" id="trayCnt">0/10</span><div class="chips" id="trayChips"></div><button class="go" id="trayGo">정리 ›</button></div>
 <div class="toast" id="toast"></div>
 <div class="tip" id="tip"></div>
@@ -1548,13 +1675,14 @@ $('#sheetBg').onclick=closeSheet;
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('.mapbox').classList.contains('fs')&&!$('#sheet').classList.contains('on')) toggleFs(false); else closeSheet(); } });
 
 /* ---------- 탭 이동 (주소에 # 없이, 뒤로가기 유지) ---------- */
-const TABS=['map','score','defer','age','changes','roles'];
+const TABS=['map','score','defer','age','changes','roles','vp'];
 let curTab='map';
 function showTab(t, push){
   if(!TABS.includes(t)) t='map';
   curTab=t; document.body.dataset.tab=t;
   document.querySelectorAll('section.page').forEach(p=>p.classList.toggle('on', p.id==='p-'+t));
   document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
+  $('#vpOpen').classList.toggle('on',t==='vp');
   if(push){
     const u=new URL(location.href);
     if(t==='map') u.searchParams.delete('tab'); else u.searchParams.set('tab',t);
@@ -1574,6 +1702,7 @@ $('#logo').onclick=()=>showTab('map',true);
 window.addEventListener('popstate',e=>{
   if($('#srch').classList.contains('on')){ sPushed=false; sHide(); return; }
   if($('#sheet').classList.contains('on')){ closeSheet(); }
+  vHide();
   const t=(e.state&&e.state.tab)||new URL(location.href).searchParams.get('tab')||'map';
   showTab(t,false);
 });
@@ -1972,9 +2101,9 @@ function bdBlock(s){
 $('#bdFile').onchange=e=>{ const f=[...e.target.files]; e.target.value=''; bdLoad(f); };
 /* PDF를 화면 아무 곳에나 끌어다 놓기 */
 const hasFile=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
-document.addEventListener('dragover',e=>{ if(hasFile(e)){ e.preventDefault(); $('#bd').classList.add('drag'); } });
-document.addEventListener('dragleave',e=>{ if(!e.relatedTarget) $('#bd').classList.remove('drag'); });
-document.addEventListener('drop',e=>{ if(!hasFile(e)) return; e.preventDefault(); $('#bd').classList.remove('drag'); if(curTab!=='map') showTab('map',true); bdLoad(e.dataTransfer.files); });
+document.addEventListener('dragover',e=>{ if(hasFile(e)){ e.preventDefault(); (curTab==='vp'?$('#vpDrop'):$('#bd')).classList.add('drag'); } });
+document.addEventListener('dragleave',e=>{ if(!e.relatedTarget){ $('#bd').classList.remove('drag'); $('#vpDrop').classList.remove('drag'); } });
+document.addEventListener('drop',e=>{ if(!hasFile(e)) return; e.preventDefault(); $('#bd').classList.remove('drag'); $('#vpDrop').classList.remove('drag'); if(curTab==='vp'){ vAdd(e.dataTransfer.files); return; } if(curTab!=='map') showTab('map',true); bdLoad(e.dataTransfer.files); });
 document.addEventListener('click',e=>{ if(e.target.closest('[data-bdgo]')){ showTab('map',true); setTimeout(bdFlash,80); } });
 
 /* ---------- 도식 지도 (키 없을 때) ---------- */
@@ -3128,7 +3257,7 @@ function step4(){
     ['성명', P.name||'<span class="faint">비움</span>']
   ];
   return `<table class="sumtbl">${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
-  <div class="info small" style="margin-top:12px">엑셀 파일은 <b>이 기기 안에서 만들어져</b> 바로 내려받아져요. 서버로 보내지 않아요. 교감 선생님께 파일을 보내면 ‘서열’ 탭 맨 아래 ‘여러 명 합치기’로 학교 명부를 만들 수 있어요.</div>
+  <div class="info small" style="margin-top:12px">엑셀 파일은 <b>이 기기 안에서 만들어져</b> 바로 내려받아져요. 서버로 보내지 않아요. 교감 선생님께 파일을 보내면 위쪽 ‘교감용’의 ‘여러 명 합쳐 학교 명부 만들기’로 학교 명부를 만들 수 있어요.</div>
   <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" data-prev>‹ 내 정보</button><button class="btn pri" id="dlOne">엑셀 내려받기</button></div>
   <p class="small faint" style="margin:10px 0 0">공식 제출은 ‘유·초등교원 전보시스템’에서 해요. 이 파일은 시스템 입력 전 정리·점검용이에요. 서식 칸 배치는 2026 시스템 양식 기준이에요.</p>`;
 }
@@ -3239,7 +3368,7 @@ $('#mGo').onclick=async()=>{
 /* =========================================================
    사이트 검색 (서버 없이 화면 안의 글에서 찾기)
    ========================================================= */
-const S_TABN={score:'서열·동점자',defer:'전보 유예',age:'연령대 배치',changes:'달라진 점',roles:'다른 직위'};
+const S_TABN={score:'서열·동점자',defer:'전보 유예',age:'연령대 배치',changes:'달라진 점',roles:'다른 직위',vp:'교감용'};
 const S_POP=['만료자','유예','동점자','육아휴직','배우자 동시전보','우대 전보','농촌학교','인사특구','한국어학급','보결전담','신규·전입','혁신학교'];
 const S_SYN={
  '등본':['주민등록등본'],'세대주':['세대원'],'가족관계':['가족관계증명서'],
@@ -3274,7 +3403,7 @@ function sBuild(){
   Object.keys(S_TABN).forEach(tab=>{
     const sec=document.getElementById('p-'+tab); if(!sec) return;
     sCands(sec).forEach(el=>{
-      if(el.closest('#rbar, .rbar, #tieResult, #deferResult, .verdict, script, style')) return;
+      if(el.closest('#rbar, .rbar, #tieResult, #deferResult, .verdict, #vpTool, .vp-small, script, style')) return;
       if(!el.matches(S_BIG) && el.parentElement && el.parentElement.closest(S_BIG)) return;
       if(el.matches('li, p') && el.querySelector('li, p')) return;
       const tx=sText(el);
@@ -3404,6 +3533,482 @@ function dcRun(){
   $('#dcOut').innerHTML=`<div class="verdict ${cls}">${v}</div><p class="small" style="margin:6px 0 0">${why}</p><p class="small faint" style="margin:4px 0 0">설명회 22~24쪽 기준 참고용이에요. 최종 판단은 교감 선생님·교육지원청 안내를 따르세요.</p>`;
 }
 ['#dcKind','#dcSp','#dcRu','#dcCh','#dcPlan'].forEach(id=>$(id).addEventListener('change',dcRun));
+/* =========================================================
+   교감용: 전보 서류 점검 (엑셀 + 스캔 PDF)
+   파일은 브라우저 메모리에서만 다루고, 저장하거나 보내지 않습니다.
+   글자 읽기: Tesseract.js(Apache-2.0). 학교망에서 CDN이 막히면 ./ocr/ 폴더의 같은 파일을 씁니다.
+   ========================================================= */
+const V_OCR=[
+  {js:'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js',worker:'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js',core:'https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0',lang:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/kor@1.0.0/4.0.0_best_int'},
+  {js:'ocr/tesseract.min.js',worker:'ocr/worker.min.js',core:'ocr',lang:'ocr'}];
+/* 서류 종류: [이름, 서식 번호] */
+const V_T={
+  L11:['전보 대상자 명부(초등)','1-1'],L12:['전보 대상자 명부(비교과)','1-2'],L13:['전보 대상자 명부(특수)','1-3'],L14:['전보 대상자 명부(임기제)','1-4'],
+  L3:['우대자 명부','3'],L4:['유예자 명부','4'],L6:['특수교사 내신 총괄표','6'],L15:['전문상담교사 총괄표','11'],
+  NS:['인사 내신 자료표','2'],SB:['내신 자료표 뒷면(세부내역)','2'],
+  DB:['주민등록등본'],FM:['가족관계증명서'],LV:['실제 거주 확인서','7'],BILL:['공과금 납부 영수증 등'],PR:['임신확인서·출산예정증명서'],DS:['중증장애인 확인서'],
+  K81:['한국어학급 담임 경력 확인서','8-1'],K82:['한국어학급 담임 경력 확인 대장','8-2'],G63:['6학년 담임 경력 확인서','8-3'],PE84:['체육전담 경력 확인서','8-4'],HD85:['보직교사 경력 확인서','8-5'],BR:['발령대장'],
+  T9:['순회교사 근무 확인서','9'],B10:['36학급 이상 근무 경력 확인서','10'],
+  Y5:['전보 유예원','5'],Y51:['유예 사유 확인서','5-1'],Y52:['유예 사유 확인서','5-2'],
+  YG:['유공자 확인서'],REC:['인사기록카드'],KG:['교권보호위원회 통지서'],IN:['내부결재 문서'],MT:['회의록'],RG:['회의 등록부'],
+  ETC:['그 밖의 서류'],BLANK:['빈 쪽'],UN:['종류를 알 수 없음']};
+const vName=t=>V_T[t][0]+(V_T[t][1]?` <small>서식${V_T[t][1]}</small>`:'');
+const vNm=t=>V_T[t][0]+(V_T[t][1]?`(서식${V_T[t][1]})`:'');
+/* 위에서부터 먼저 맞는 것 */
+const V_RULE=[
+  ['NS',['인사내신자료표','사내신자료표']],['SB',['처리사항세부내역','동점자처리사항세부']],
+  ['L3',['전보우대자명부','우대자명부']],['L4',['전보유예자명부','유예자명부']],['L1',['교사전보대상자명부','전보대상자명부']],
+  ['L6',['특수학교급교사내신총괄','교사내신총괄표']],['L15',['전문상담교사내신총괄']],
+  ['LV',['실제거주확인서','현주소지에서실제로거주','현주소에실제거주기간']],
+  ['K82',['담임교사경력확인대장','경력확인대장']],['K81',['한국어학급운영학교일반학급']],
+  ['G63',['6학년담임경력확인서','6학년담임경력을확인','6학년담임근무경력']],['PE84',['체육교과전담교사경력','체육교과전담교사근무']],
+  ['HD85',['보직교사경력확인서','보직교사경력을확인','보직교사근무경력']],['BR',['교사발령대장','발령대장']],
+  ['T9',['순회교사근무확인서','순회교사담당근무경력']],['B10',['이상학교근무경력확인서','이상학교근무경력을확인']],
+  ['Y52',['유예신청기간','현임교지도현황']],['Y51',['전보유예사유확인서','유예사유확인서']],['Y5',['전보유예원을제출','전보유예원','사유에의하여전보를유예']],
+  ['DB',['세대별주민등록표의','주민등록표','세대주성명','세대주관계']],['FM',['가족관계증명서일반','가족관계등록부의','가족관계증명서']],
+  ['YG',['민주유공자','국가유공자','독립유공자']],['DS',['중증장애인확인서','중증장애인']],
+  ['KG',['교권보호위원회']],['REC',['인사기록카드','임용발령']],
+  ['IN',['수신내부결재','내부결재']],['RG',['위원회등록부','위원회등록']],['MT',['위원회회의록','회의주관자','상정안건','결정사항안내','회의록']],
+  ['PR',['임신확인서','출산예정증명','출산예정일']],['BILL',['납부영수증','관리비','도시가스요금','전기요금','납부확인']]];
+const V_FORM={'51':'Y51','52':'Y52','81':'K81','82':'K82','83':'G63','84':'PE84','85':'HD85','7':'LV','9':'T9','10':'B10'};
+const V_LIST=['L11','L12','L13','L14','L3','L4','L6','L15'];
+const V_COPY=['BR','IN','MT','RG','REC','K82','KG'];           // 교감 원본대조필이 필요한 사본
+const vClean=s=>String(s||'').replace(/[^0-9A-Za-z가-힣]/g,'');
+/* 낱말 찾기: 여섯 글자 이상이면 한두 글자 잘못 읽은 것까지 허용 */
+function vHas(t,k){
+  if(t.includes(k)) return true;
+  const n=k.length, max=n>=9?2:n>=6?1:0; if(!max) return false;
+  for(let i=0;i+n<=t.length;i++){ let e=0; for(let j=0;j<n&&e<=max;j++) if(t[i+j]!==k[j]) e++; if(e<=max) return true; }
+  return false;
+}
+function vClass(raw){
+  const t=vClean(raw); if(t.length<12) return 'UN';
+  const f=vClean(raw.slice(0,60)).match(/서식(5[12]|8[1-5])/);
+  for(const [k,w] of V_RULE) if(w.some(x=>vHas(t,x))){
+    if(k==='L1') return /임기제|^서식14/.test(t)?'L14':/보건영양|영양상담/.test(t)?'L12':t.includes('특수교사')?'L13':'L11';
+    return k; }
+  return f?V_FORM[f[1]]:'UN';
+}
+const V0=()=>({xf:[],pf:[],x:null,pages:[],people:[],issues:[],dec:{},self:{},open:new Set(),flt:'',run:0,busy:false,done:false,ocr:true,showPg:false,note:[]});
+let V=V0(), vScan=null, vAt=-1, vLast=null;
+const vKind=n=>/\.xlsx$/i.test(n)?'x':/\.pdf$/i.test(n)?'p':'';
+function vAdd(files){
+  if(V.busy){ toast('지금 점검 중이에요. 끝난 뒤에 넣어 주세요'); return; }
+  let bad=0; [...files].forEach(f=>{ const k=vKind(f.name); if(!k){ bad++; return; } const a=k==='x'?V.xf:V.pf; if(!a.some(g=>g.name===f.name&&g.size===f.size)) a.push(f); });
+  if(bad) toast('엑셀(.xlsx)과 PDF만 넣을 수 있어요');
+  vSlots();
+}
+function vSlots(){
+  const one=(id,fs,t,d)=>{ const b=$(id); b.classList.toggle('has',!!fs.length); b.innerHTML=`<b>${fs.length?'✓ ':''}${t}</b>${fs.length?fs.map(f=>`<span class="fn">${esc(f.name)}</span>`).join('')+'<span>누르면 더 넣을 수 있어요</span>':`<span>${d}</span>`}`; };
+  one('#vpSx',V.xf,'① 내신명부 엑셀','전보시스템에서 내려받아 작성한 파일이에요. 누가 어떤 서류를 내야 하는지 여기서 읽어요.');
+  one('#vpSp',V.pf,'② 도장까지 찍은 서류 스캔 PDF','<b style="font-size:13px">컬러로 스캔</b>해 주세요. 흑백으로 스캔하면 도장과 원본대조필을 찾을 수 없어요.');
+  $('#vpGo').disabled=V.busy||!(V.xf.length+V.pf.length); $('#vpGo').textContent=V.done?'다시 점검':'점검 시작';
+  $('#vpStop').classList.toggle('hide',!V.busy); $('#vpClr').classList.toggle('hide',V.busy||!(V.xf.length+V.pf.length));
+  $('#vpMsg').textContent= V.busy||V.done?'': V.xf.length&&!V.pf.length?'엑셀만 넣으면 명부 내용만 점검해요': !V.xf.length&&V.pf.length?'엑셀도 넣어야 빠진 서류를 찾을 수 있어요':'';
+}
+function vProg(r,t){ const p=$('#vpProg'); p.classList.toggle('hide',r==null); if(r!=null){ p.querySelector('i').style.width=Math.round(r*100)+'%'; p.querySelector('p').textContent=t; } }
+
+/* ---------- 엑셀 읽기 ---------- */
+const vVal=c=>{ let v=c.value; if(v&&typeof v==='object'&&!(v instanceof Date)) v=v.richText?v.richText.map(x=>x.text).join(''):v.result!==undefined?v.result:v.text||''; if(v instanceof Date) v=v.toISOString().slice(0,10); return v==null?'':String(v).replace(/\u00a0/g,' ').trim(); };
+const vNo=s=>String(s).replace(/[^\d]/g,'');
+const vO=s=>/^[OoＯ○ㅇ◯]$/.test(s);
+async function vExcel(files){
+  await loadExcelJS();
+  const X={sheets:{},rows:[],pref:[],defer:[],sp:[],co:[],meta:[],kg:false,names:[]};
+  for(const f of files){
+    const wb=new ExcelJS.Workbook(); await wb.xlsx.load(await f.arrayBuffer());
+    if(wb.worksheets.some(ws=>/유치원 교사|유치원교사/.test(vVal(ws.getCell('A1'))))){ X.kg=true; continue; }
+    wb.worksheets.forEach(ws=>{
+      const A1=vVal(ws.getCell('A1')), m=(A1.replace(/\s/g,'').match(/서식(\d{1,2}(?:-\d)?)/)||ws.name.replace(/\s/g,'').match(/서식(\d{1,2}(?:-\d)?)/)); if(!m) return;
+      if(ws.state&&ws.state!=='visible') return;
+      const k=m[1], S={k,name:`서식${k}`,none:/해당\s*없음/.test(A1),n:0}; X.sheets[k]=S;
+      const cells={}; let foot=0;
+      for(let r=1;r<=Math.min(ws.rowCount,70);r++){ if(/작성\s*(방법|요령)/.test([1,4,5].map(c=>vVal(ws.getRow(r).getCell(c))).join(''))){ foot=r; break; } }
+      const last=foot?foot-1:Math.min(ws.rowCount,70);
+      /* 머리말: 교번·확인자·작성자 */
+      const head=[]; for(let r=2;r<=5;r++) ws.getRow(r).eachCell(c=>head.push(vVal(c)));
+      const H=[...new Set(head)].join(' ');
+      const who=(H.match(/교\s*장\s*\(([^)]*)\)/)||[])[1], vice=(H.match(/교\s*감\s*\(([^)]*)\)/)||[])[1];
+      Object.assign(S,{who:(who||'').trim(),vice:(vice||'').trim(),no:(H.match(/[동서]초\s*\d+/)||[])[0]||''});
+      if(k[0]==='1'&&k!=='11'){
+        const col={}; const hd=(c)=>[6,7,8].map(r=>vVal(ws.getRow(r).getCell(c)).replace(/\s/g,''));
+        for(let c=1;c<=45;c++) hd(c).forEach(t=>{ const put=(n,re)=>{ if(col[n]==null&&re.test(t)) col[n]=c; };
+          put('kind',/^전보구분/);put('school',/^소속/);put('name',/^성명/);put('job',/^직위/);put('sex',/^성별/);put('age',/^연령/);put('pt',/^경력환산/);put('train',/^직무연수/);put('sev',/^중증/);put('u3',/^3세/);put('k3',/^3명/);put('kr',/^한국어/);put('g6',/^6학년/);put('edu',/^교육경력/);put('tour',/^순회/);put('birth',/^생년월일/);put('many',/많은학교/);put('few',/적은학교/);put('kin',/^부부및/);put('pc',/^우대조항/);put('pr',/^우대사유/); });
+        if(!col.name||!col.birth) return;
+        for(let r=9;r<=last;r++){ const g=n=>col[n]?vVal(ws.getRow(r).getCell(col[n])):''; if(!g('name')) continue; S.n++;
+          const seq=o=>Array.from({length:10},(_,i)=>vVal(ws.getRow(r).getCell(col.birth+1+o+i)));
+          const P={r,sh:k,wishes:seq(0),zones:seq(10)}; ['kind','school','name','job','sex','age','pt','train','sev','u3','k3','kr','g6','edu','tour','birth','many','few','kin','pc','pr'].forEach(n=>P[n]=g(n));
+          ['sev','u3','k3','g6'].forEach(n=>{ if(P[n]==='0') P[n]='O'; });
+          P.kd=/우대/.test(P.kind)?0:/만료/.test(P.kind)?1:/희망/.test(P.kind)?2:3;
+          P.role=k==='1-4'||/늘봄|연구사/.test(P.job)?'nb':/특수/.test(P.job)?'sp':/보건/.test(P.job)?'he':/영양/.test(P.job)?'nu':/사서/.test(P.job)?'li':/상담/.test(P.job)?'co':/수석/.test(P.job)?'hd':'el';
+          X.rows.push(P); }
+      } else if(k[0]==='3'||k[0]==='4'){
+        for(let r=7;r<=last;r++){ const g=c=>vVal(ws.getRow(r).getCell(c)); if(!g(4)) continue; S.n++;
+          (k[0]==='3'?X.pref:X.defer).push({sh:k,r,name:g(4),yrs:g(6),c:g(7),re:g(8)}); }
+      } else if(k==='6'||k==='11'){
+        for(let r=8;r<=last;r++){ const n=vVal(ws.getRow(r).getCell(3)); if(n){ S.n++; (k==='6'?X.sp:X.co).push({name:n}); } }
+      }
+    });
+  }
+  if(!Object.keys(X.sheets).length) throw new Error(X.kg?'kg':'form');
+  return X;
+}
+
+/* ---------- 쪽 그림에서 붉은 도장·파란 원본대조필 찾기 (너비 827 기준) ---------- */
+function vBlobs(d,W,H,test,gap){
+  const C=5,w=Math.ceil(W/C),h=Math.ceil(H/C),g=new Uint16Array(w*h);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const p=(y*W+x)*4; if(test(d[p],d[p+1],d[p+2])) g[((y/C)|0)*w+((x/C)|0)]++; }
+  const seen=new Uint8Array(w*h), out=[];
+  for(let i=0;i<w*h;i++){ if(g[i]<2||seen[i]) continue;
+    let q=[i],x0=w,x1=0,y0=h,y1=0,n=0; seen[i]=1;
+    while(q.length){ const c=q.pop(),cx=c%w,cy=(c/w)|0; n+=g[c]; if(cx<x0)x0=cx; if(cx>x1)x1=cx; if(cy<y0)y0=cy; if(cy>y1)y1=cy;
+      for(let a=-gap;a<=gap;a++) for(let b=-gap;b<=gap;b++){ const X=cx+a,Y=cy+b; if(X<0||Y<0||X>=w||Y>=h) continue; const k=Y*w+X; if(!seen[k]&&g[k]>=2){ seen[k]=1; q.push(k); } } }
+    out.push({x:x0*C,y:y0*C,w:(x1-x0+1)*C,h:(y1-y0+1)*C,n}); }
+  return out;
+}
+function vFeat(cv){
+  const land=cv.width>cv.height, W=land?1170:827, H=Math.round(cv.height*W/cv.width), c=document.createElement('canvas'); c.width=W; c.height=H;
+  const x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality='high'; x.drawImage(cv,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data; let col=0,cy=0,ink=0;
+  for(let p=0;p<d.length;p+=4){ const r=d[p],g=d[p+1],b=d[p+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b); if(mx-mn>40) col++; if(b-r>45&&g-r>20) cy++; if(mx<140) ink++; }
+  const N=W*H, red=(r,g,b)=>r-Math.max(g,b)>35, blue=(r,g,b)=>b-r>35&&b-g>8;
+  let R=vBlobs(d,W,H,red,1).filter(b=>b.n>90&&b.w>=18&&b.h>=18);
+  /* 가로로 끊겨 찍힌 직인은 하나로 */
+  for(let i=0;i<R.length;i++) for(let j=i+1;j<R.length;j++){ const a=R[i],b=R[j],ov=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),gp=Math.max(a.y,b.y)-Math.min(a.y+a.h,b.y+b.h);
+    const y0=Math.min(a.y,b.y),y1=Math.max(a.y+a.h,b.y+b.h),w=Math.max(a.w,b.w); if(ov>w*.8&&gp<=10&&(y1-y0)<w*1.25){ R[i]={x:Math.min(a.x,b.x),y:y0,w,h:y1-y0,n:a.n+b.n}; R.splice(j,1); j=i; } }
+  const near=t=>b=>Math.max(b.w,b.h)>=(t||120)&&Math.max(b.w,b.h)<=330&&Math.min(b.w,b.h)>=50;
+  const B=vBlobs(d,W,H,blue,2).filter(b=>b.n>900&&near()(b));
+  const zone=(a,b,c2,e)=>{ let n=0; for(let y=Math.round(c2*H);y<e*H;y++) for(let q=Math.round(a*W);q<b*W;q++){ const p=(y*W+q)*4; if(red(d[p],d[p+1],d[p+2])) n++; } return n; };
+  return {W,H,col:col/N,cy:cy/N,ink:ink/N,red:R,stamp:B[0]||R.find(b=>near(135)(b)&&Math.max(b.w,b.h)/Math.min(b.w,b.h)>1.3)||null,
+    me:land?0:zone(.71,.805,.5,.86),vice:land?0:zone(.845,.945,.5,.86)};
+}
+function vTurn(cv,deg){ if(!deg) return cv; const c=document.createElement('canvas'), s=deg%180!==0; c.width=s?cv.height:cv.width; c.height=s?cv.width:cv.height; const x=c.getContext('2d'); x.translate(c.width/2,c.height/2); x.rotate(deg*Math.PI/180); x.drawImage(cv,-cv.width/2,-cv.height/2); return c; }
+const vBlob=(cv,w,q)=>new Promise(ok=>{ const k=Math.min(1,w/cv.width),c=document.createElement('canvas'); c.width=Math.round(cv.width*k); c.height=Math.round(cv.height*k); c.getContext('2d').drawImage(cv,0,0,c.width,c.height); c.toBlob(b=>ok(URL.createObjectURL(b)),'image/jpeg',q); });
+/* ---------- 원본대조필 손글씨 날짜 읽기 ----------
+   작은 숫자 인식 모델(256→56→10, 정수 가중치)을 파일에 넣어 두어 내려받거나 보내는 것이 없습니다. (손글씨 숫자 자료 MNIST로 학습) */
+const V_DIG={"s": [0.01268, 0.00559, 0.018106, 0.002592], "b": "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"};
+let vW=null;
+function vNet(x){ if(!vW){ const s=atob(V_DIG.b), q=Int8Array.from(s,c=>c.charCodeAt(0)<<24>>24); let o=0; vW=[56*256,56,560,10].map((n,i)=>{ const a=Float32Array.from(q.subarray(o,o+n),v=>v*V_DIG.s[i]); o+=n; return a; }); }
+  const [A,a,B,b]=vW, h=new Float32Array(56); for(let i=0;i<56;i++){ let t=a[i]; for(let j=0;j<256;j++) if(x[j]) t+=A[i*256+j]*x[j]; h[i]=t>0?t:0; }
+  const o=[]; for(let i=0;i<10;i++){ let t=b[i]; for(let j=0;j<56;j++) t+=B[i*56+j]*h[j]; o.push(t); } const m=Math.max(...o), e=o.map(v=>Math.exp(v-m)), s=e.reduce((p,v)=>p+v,0); return e.map(v=>v/s); }
+/* 점 목록 → 16×16 → 0~9 확률 */
+function vDigit(P){ if(P.length<8) return null; /* 기울기를 조금씩 바꿔 읽고 평균 */ const y=P[0][1], a=[-.2,0,.2,.4].map(k=>vDigit1(k?P.map(p=>[Math.round(p[0]+(p[1]-y)*k),p[1]]):P)).filter(Boolean); return a.length?{p:a[0].p.map((_,i)=>a.reduce((t,b)=>t+b.p[i],0)/a.length)}:null; }
+function vDigit1(P){ let x0=1e9,x1=-1,y0=1e9,y1=-1; P.forEach(([x,y])=>{ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; });
+  const w=x1-x0+1,h=y1-y0+1,g=new Uint8Array(w*h); P.forEach(([x,y])=>g[(y-y0)*w+x-x0]=1); const k=Math.max(w,h)/14,H=Math.max(1,Math.round(h/k)),W=Math.max(1,Math.round(w/k)),oy=(16-H)>>1,ox=(16-W)>>1,X=new Float32Array(256);
+  for(let r=0;r<H;r++) for(let c=0;c<W;c++){ const a=Math.floor(r*h/H),b=Math.max(a+1,Math.ceil((r+1)*h/H)),d=Math.floor(c*w/W),e=Math.max(d+1,Math.ceil((c+1)*w/W)); let t=0,n=0; for(let y=a;y<b&&y<h;y++) for(let x=d;x<e&&x<w;x++){ t+=g[y*w+x]; n++; } X[(oy+r)*16+ox+c]=n?t/n:0; }
+  return {p:vNet(X),ar:w/h}; }
+/* 한두 자리 수로 읽기: 붙여 쓴 숫자는 여러 곳을 잘라 보고 가장 그럴듯한 값 */
+function vNum(C,max){
+  const all=C.flat(), xs=all.map(p=>p[0]), x0=Math.min(...xs), x1=Math.max(...xs), ys=all.map(p=>p[1]), H=Math.max(...ys)-Math.min(...ys)+1, W=x1-x0+1, L={}, put=(v,s)=>{ if(v>=1&&v<=max) (L[v]=L[v]||[]).push(s); };
+  const ran=C.map(c=>{ const q=c.map(p=>p[0]); return [Math.min(...q),Math.max(...q)]; }).sort((a,b)=>a[0]-b[0]); let far=false,rt=-1; ran.forEach(([a,b],i)=>{ if(i&&a-rt>H*.12) far=true; rt=Math.max(rt,b); });
+  if(W<H*1.15&&!far){ const d=vDigit(all); if(d) d.p.forEach((p,i)=>{ for(let k=0;k<4;k++) put(i,p); }); }
+  if(W>H*.55){ const cuts=[]; const cs=C.map(c=>{ const q=c.map(p=>p[0]); return [(Math.min(...q)+Math.max(...q))/2,c]; }).sort((a,b)=>a[0]-b[0]); if(far) for(let i=1;i<cs.length;i++) cuts.push([cs.slice(0,i).flatMap(c=>c[1]),cs.slice(i).flatMap(c=>c[1]),1]);
+    if(!far) for(let f=.26;f<=.7;f+=.02){ const x=x0+W*f; cuts.push([all.filter(p=>p[0]<x),all.filter(p=>p[0]>=x),1]); }
+    cuts.forEach(([l,r,w])=>{ const a=vDigit(l),b=vDigit(r); if(!a||!b) return; for(let i=0;i<=3;i++) b.p.forEach((p,j)=>put(i*10+j,w*Math.sqrt(a.p[i]*p))); }); }
+  /* 한 번 우연히 높은 값보다 여러 자리에서 고르게 높은 값을 고름 */
+  const n=far?1:4, S={}; Object.entries(L).forEach(([v,a])=>{ a.sort((p,q)=>q-p); S[v]=a.slice(0,n).reduce((p,q)=>p+q,0)/n; });
+  const e=Object.entries(S).sort((a,b)=>b[1]-a[1]); return e.length?{v:+e[0][0],S}:null;
+}
+function vStampDate(cv,f){
+  const b=f.stamp; if(!b||b.h>b.w) return null; const k=cv.width/f.W, X=Math.round((b.x+b.w*.24)*k), Y=Math.round((b.y+b.h*.13)*k), W=Math.round(b.w*.76*k), H=Math.round(b.h*.36*k), d=cv.getContext('2d',{willReadFrequently:true}).getImageData(X,Y,W,H).data, g=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++){ const r=d[i*4],q=d[i*4+1],u=d[i*4+2]; if(Math.max(r,q,u)<165&&u-r<40) g[i]=1; }
+  const C=[]; for(let i=0;i<W*H;i++){ if(g[i]!==1) continue; const q=[i],P=[]; g[i]=2; while(q.length){ const c=q.pop(),x=c%W,y=(c/W)|0; P.push([x,y]); for(let a=-1;a<=1;a++) for(let e=-1;e<=1;e++){ const m=x+a,n=y+e; if(m>=0&&n>=0&&m<W&&n<H&&g[n*W+m]===1){ g[n*W+m]=2; q.push(n*W+m); } } }
+    const ys=P.map(p=>p[1]),xs=P.map(p=>p[0]),hh=Math.max(...ys)-Math.min(...ys)+1,ww=Math.max(...xs)-Math.min(...xs)+1; if(P.length>=14&&hh>=H*.12&&ww<W*.6) C.push({P,a:Math.min(...xs),b:Math.max(...xs),h:hh}); }
+  C.sort((p,q)=>p.a-q.a); const G=[]; C.forEach(c=>{ const l=G[G.length-1]; if(l&&c.a-l.b<W*.075){ l.c.push(c); l.b=Math.max(l.b,c.b); } else G.push({c:[c],b:c.b}); });
+  const N=G.filter(q=>Math.max(...q.c.map(c=>c.h))>H*.2); if(N.length!==3) return {n:N.length};
+  const m=vNum(N[1].c.map(c=>c.P),12), e=vNum(N[2].c.map(c=>c.P),31); return m&&e?{m:m.v,d:e.v,M:m.S,D:e.S}:{n:3};
+}
+/* 출력일(월, 일)과 견주기: early 앞섬 · ok 같거나 늦음 · '' 확실하지 않음 */
+function vCmpDate(r,pm,pd){
+  if(!r||!r.M) return ''; let E=0,L=0,b=0; [-1,0,1].forEach(o=>{ const m=(pm-1+o+12)%12+1, ms=r.M[m]||0; Object.entries(r.D).forEach(([d,s])=>{ const v=Math.min(ms,s), x=o<0||(o===0&&+d<pd); if(x) E=Math.max(E,v); else L=Math.max(L,v); if(v>b){ b=v; r.best=[m,+d]; } }); });
+  return b<.45?'':E-L>.2?'early':L-E>.1?'ok':'';
+}
+/* 업무관리시스템 출력물 맨 아래의 출력 일시 (예: 2026.12.29 15:52) */
+const vPrinted=t=>{ const a=[...t.matchAll(/20(2[67])(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])([01]\d|2[0-3])([0-5]\d)(?!\d)/g)].map(m=>m.slice(1,6).join('-')), u=[...new Set(a)]; return u.length===1?u[0].split('-').map(Number):null; };
+async function vOcrStart(n){
+  let err; for(const b of V_OCR){ const ws=[]; try{
+      if(!window.Tesseract) await loadScript(b.js);
+      const mk=()=>Tesseract.createWorker('kor',1,{workerPath:new URL(b.worker,location.href).href,corePath:new URL(b.core,location.href).href,langPath:new URL(b.lang,location.href).href,gzip:true,errorHandler:()=>{}});
+      const first=await Promise.race([mk(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),60000))]); ws.push(first);
+      for(let i=1;i<n;i++) ws.push(await mk());
+      for(const w of ws) await w.setParameters({tessedit_pageseg_mode:'11'});
+      return ws;
+    }catch(e){ err=e; ws.forEach(w=>w.terminate()); window.Tesseract=undefined; } }
+  throw err;
+}
+async function vReadPage(w,cv){
+  let best=null;
+  for(const deg of [0,270,90,180]){ const c=vTurn(cv,deg), r=(await w.recognize(c)).data, k=vClass(r.text), han=(r.text.match(/[가-힣]/g)||[]).length, b={deg,c,k,conf:r.confidence,text:r.text,han};
+    if(!best||(b.k!=='UN'&&best.k==='UN')||(b.k===best.k&&b.han*b.conf>best.han*best.conf)) best=b;
+    if(k!=='UN'||(han>90&&r.confidence>55)) break; }
+  return best;
+}
+async function vStart(){
+  const run=++V.run; V.pages.forEach(p=>URL.revokeObjectURL(p.url));
+  Object.assign(V,{busy:true,done:false,pages:[],people:[],issues:[],dec:{},self:{},x:null,note:[],flt:'',showPg:false}); V.open.clear(); $('#vpRes').innerHTML=''; vSlots();
+  const live=()=>run===V.run; let ws=[], task=null;
+  try{
+    if(V.xf.length){ vProg(.02,'엑셀을 읽는 중이에요'); try{ V.x=await vExcel(V.xf); if(V.x.kg) V.note.push('유치원 엑셀은 이번 점검에서 뺐어요.'); }catch(e){ V.note.push(e.message==='kg'?'유치원 엑셀이라 점검하지 않았어요. 유치원 작성 요령에 맞춘 점검은 아직 없어요.':e.message==='form'?'엑셀에서 전보 서식을 찾지 못했어요. 전보시스템에서 받은 [내신명부 EXCEL] 파일인지 확인해 주세요.':e.message==='load'?'엑셀 읽기 도구를 내려받지 못했어요. 인터넷 연결이나 학교망 차단을 확인해 주세요.':'엑셀을 읽지 못했어요. 암호가 걸렸거나 .xls 형식이면 .xlsx로 다시 저장해 주세요.'); } }
+    if(!live()) return;
+    if(V.pf.length){
+      vProg(.04,'읽기 도구를 준비하는 중이에요 (처음 한 번은 조금 걸려요)');
+      await loadPdfJS(); const N=Math.max(2,Math.min(4,(navigator.hardwareConcurrency||2)-1));
+      V.ocr=true; try{ ws=await vOcrStart(N); }catch(e){ V.ocr=false; V.note.push('글자 읽기 도구를 내려받지 못해 서류 종류를 알아내지 못했어요. 아래 ‘쪽별로 보기’에서 종류를 직접 고르면 나머지는 점검돼요. 학교망에서 막혔다면 다른 인터넷에서 열어 보세요.'); }
+      if(!live()) return;
+      const docs=[]; let tot=0; for(const f of V.pf){ try{ task=pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}); const d=await task.promise; docs.push([f,d]); tot+=d.numPages; }catch(e){ V.note.push(`‘${f.name}’을 열지 못했어요. 암호가 걸렸거나 손상된 파일일 수 있어요.`); } }
+      const jobs=[]; docs.forEach(([f,d],fi)=>{ for(let i=1;i<=d.numPages;i++) jobs.push({f,d,fi,i}); });
+      let next=0, done=0; const t0=Date.now();
+      const work=async w=>{ while(live()&&next<jobs.length){ const at=next++, j=jobs[at], pg=await j.d.getPage(j.i), v0=pg.getViewport({scale:1}), vp=pg.getViewport({scale:Math.min(1654,2339)/Math.min(v0.width,v0.height)});
+          let cv=document.createElement('canvas'); cv.width=Math.round(vp.width); cv.height=Math.round(vp.height); await pg.render({canvasContext:cv.getContext('2d',{willReadFrequently:true}),viewport:vp}).promise; pg.cleanup();
+          let k='UN',text=''; const blank=vFeat(cv).ink<.0006;
+          if(blank) k='BLANK'; else if(w){ const r=await vReadPage(w,cv); cv=r.c; k=r.k; text=r.text;
+            /* 이름을 못 읽은 발령대장과 종류를 모르는 쪽은 다른 방식으로 한 번 더 */
+            if(k==='UN'||(k==='BR'&&V.x&&V.x.rows.length)){ await w.setParameters({tessedit_pageseg_mode:'6'}); const r2=(await w.recognize(cv)).data; await w.setParameters({tessedit_pageseg_mode:'11'}); text+='\n'+r2.text; if(k==='UN') k=vClass(r2.text); }
+            if(k==='IN'){ const c=document.createElement('canvas'), y=Math.round(cv.height*.9); c.width=cv.width; c.height=cv.height-y; c.getContext('2d').drawImage(cv,0,-y); await w.setParameters({tessedit_pageseg_mode:'6'}); text+='\n'+(await w.recognize(c)).data.text; await w.setParameters({tessedit_pageseg_mode:'11'}); } }
+          if(!live()) return;
+          const ft=vFeat(cv);
+          V.pages[at]={at,sd:V_COPY.includes(k)?vStampDate(cv,ft):null,file:j.f.name,n:j.i,k,auto:k,t:vClean(text),f:ft,own:-1,url:await vBlob(cv,1300,.82)};
+          done++; const left=(Date.now()-t0)/done*(jobs.length-done)/1000; vProg(.06+.92*done/jobs.length,`서류를 읽는 중이에요 ${done}/${jobs.length}쪽${done>4&&left>8?` · 약 ${left>70?Math.round(left/60)+'분':Math.ceil(left/10)*10+'초'} 남음`:''}`); } };
+      await Promise.all((ws.length?ws:[null]).map(work)); docs.forEach(([,d])=>d.destroy());
+    }
+    if(!live()) return;
+    V.pages=V.pages.filter(Boolean); V.pages.forEach((p,i)=>p.at=i);
+    vAssign(); V.done=true; vCheck();
+    const f=vPeople().find(p=>vCnt(p.i).r); if(f) V.open.add(f.i);
+  }catch(e){ console.error(e); if(live()) V.note.push('점검하다가 문제가 생겼어요. 파일을 확인하고 다시 시도해 주세요.'); }
+  finally{ ws.forEach(w=>w.terminate()); if(live()){ V.busy=false; vProg(null); vSlots(); vRender(); } }
+}
+function vReset(){ V.pages.forEach(p=>URL.revokeObjectURL(p.url)); const r=V.run+1; V=V0(); V.run=r; vProg(null); vSlots(); $('#vpRes').innerHTML=''; $('#printArea').innerHTML=''; }
+
+/* ---------- 누구의 서류인지 정하기 ---------- */
+const vBase=w=>String(w).replace(/\s/g,'').replace(/(초등학교|초)$/,'').replace(/^광주(?=..)/,'');
+/* 받침에 맞춰 이/가 붙이기 (괄호 안은 건너뜀) */
+const vGa=t=>{ const c=t.replace(/\([^)]*\)/g,'').trim().slice(-1).charCodeAt(0)-44032; return t+(c>=0&&c%28?'이':'가'); };
+const V_OWN1=['DB','FM','LV','G63','PE84','HD85','Y5','Y51','Y52','T9','B10','K81','YG','DS','PR'];
+const V_CONT=['MT','IN','BILL','REC','KG','RG','DB','FM','BR','DS'];
+function vAssign(){
+  V.people=(V.x?V.x.rows:[]).map((p,i)=>({...p,i}));
+  const P=V.people, pg=V.pages;
+  pg.forEach((p,i)=>{ if(p.k==='UN'&&i&&p.t.length>40&&pg[i-1].file===p.file&&V_CONT.includes(pg[i-1].k)){ p.k=pg[i-1].k; p.cont=true; } });
+  /* 내신 자료표마다 엑셀의 희망학교·성명·생년월일로 사람 찾기 */
+  const heads=pg.filter(p=>p.k==='NS'), cand=[];
+  heads.forEach(h=>{ if(/유치원교사인사|유치원장/.test(h.t)){ h.own=-2; return; }
+    P.forEach(q=>{ let s=0; if(h.t.includes(q.name)) s+=6; const b=vNo(q.birth); if(b.length>=6&&h.t.includes(b.slice(-6))) s+=5; q.wishes.forEach(w=>{ const n=vBase(w); if(n.length>1&&h.t.includes(n)) s+=1; });
+      for(let a=h.at+1;a<pg.length&&pg[a].k!=='NS'&&pg[a].file===h.file;a++) if(V_OWN1.includes(pg[a].k)&&pg[a].t.includes(q.name)) s+=3;
+      cand.push([s,h,q.i]); }); });
+  cand.sort((a,b)=>b[0]-a[0]); const used=new Set(); cand.forEach(([s,h,i])=>{ if(s>=5&&h.own===-1&&!used.has(i)){ h.own=i; used.add(i); } });
+  if(!P.length) heads.filter(h=>h.own===-1).forEach(h=>{ h.own=P.length; P.push({i:P.length,pseudo:true,name:`${h.n}쪽 내신서`,kind:'',job:'',wishes:[],zones:[]}); });
+  /* 그 뒤 서류는 앞 내신서의 주인 것으로 */
+  let cur=-1,file=''; pg.forEach(p=>{ if(p.file!==file){ file=p.file; cur=-1; } if(V_LIST.includes(p.k)){ p.own=/유치원/.test(p.t)&&/유치원교사전보|원감/.test(p.t)?-2:-1; if(p.own===-2) cur=-2; return; } if(p.k==='NS'){ cur=p.own; return; }
+    p.own=cur; if(cur===-1&&P.length&&V_OWN1.includes(p.k)){ const m=P.filter(q=>p.t.includes(q.name)); if(m.length===1) p.own=m[0].i; } });
+}
+const vPeople=()=>V.people;
+
+/* ---------- 점검 ---------- */
+const V_R='2027 작성 요령';
+function vCheck(){
+  const I=[], add=(who,sev,key,t,d,o={})=>I.push({who,sev,key:who+'|'+key,t,d:d||'',...o});
+  const X=V.x, P=V.people, pg=V.pages.filter(p=>p.k!=='BLANK'), hasP=pg.some(p=>p.k!=='UN');
+  /* 1) 엑셀 */
+  if(X){
+    const nm=n=>P.find(p=>p.name===n);
+    P.forEach(p=>{ const S='서식'+p.sh, A=(sev,k,t,d,o)=>add(p.i,sev,'x-'+k,t,d,{src:S+' 엑셀',...o});
+      const blank=[['school','소속'],['job','직위'],['sex','성별'],['age','연령'],['pt','경력환산점'],['train','직무연수'],['edu','교육경력'],['birth','생년월일']].filter(([k])=>p[k]===''); if(blank.length) A('bad','blank',`${S}에 빈칸이 있어요: ${blank.map(b=>b[1]).join(', ')}`);
+      const m=p.birth.match(/(\d{2,4})\D(\d{1,2})\D(\d{1,2})/);
+      if(p.birth&&!m) A('chk','bfmt','생년월일 형식을 확인하세요',`지금 값: ${esc(p.birth)}`);
+      if(m&&p.age!==''){ const y=+m[1]<100?+m[1]+(+m[1]<27?2000:1900):+m[1], a=2027-y-((+m[2]>1||+m[3]>1)?1:0); if(a!==+p.age) A('bad','age',`연령이 생년월일과 맞지 않아요`,`엑셀에는 ${esc(p.age)}세, 2027. 1. 1. 기준으로 세면 ${a}세예요.`); }
+      const w=p.wishes.filter(Boolean), z=p.zones.map(v=>v.replace(/\s/g,'')).filter(Boolean);
+      if(w.length<10) A('bad','w10',`희망학교가 ${w.length}곳만 적혀 있어요`,'일반 희망자도 10희망까지 적어요.',{ref:V_R});
+      if(z.length<10) A('bad','z10',`희망 인사구역이 ${z.length}개만 적혀 있어요`,'',{ref:V_R});
+      const dup=a=>[...new Set(a.filter((v,i)=>a.indexOf(v)!==i))]; const dw=dup(w.map(vBase)),dz=dup(z);
+      if(dw.length) A('bad','wdup','희망학교가 겹쳐요: '+esc(dw.join(', '))); if(dz.length) A('bad','zdup','희망 인사구역이 겹쳐요: '+esc(dz.join(', ')));
+      const find=n=>SCHOOLS.find(s=>vBase(s.name.replace(/학교$/,''))===vBase(n.replace(/학교$/,'')));
+      const no=w.filter(n=>!find(n)); if(no.length) A('chk','wno','일람표에서 찾지 못한 희망학교: '+esc(no.join(', ')),'학교 이름을 확인해 주세요.');
+      const cl=w.map(find).filter(s=>s&&s.closed); if(cl.length) A('bad','wcl','휴교 중인 학교를 희망했어요: '+cl.map(s=>s.name).join(', '));
+      const bz=z.filter(v=>!ZMAP[v]); if(bz.length) A('bad','zno','없는 인사구역이에요: '+esc(bz.join(', ')));
+      const me=find(p.school), k=w.findIndex(n=>me&&find(n)===me); if(k>=0) A('chk','own',`${k+1}희망이 현임교(${esc(p.school)})예요`,'맞게 적은 것인지 확인하세요.');
+      const kn=p.kin.split(',').map(s=>s.trim()), ks=kn.map(n=>n&&/초/.test(n)&&find(n)).find(Boolean); if(ks){ const q=w.findIndex(n=>find(n)===ks); if(q>=0) A('bad','kin',`${q+1}희망 ${ks.name}에 ${esc(kn[0]||'친인척')}이 근무해요`,'부부, 직계 존·비속, 형제자매는 같은 학교에 배치하지 않아요.'); }
+      const mo=vO(p.many)+vO(p.few); if(mo!==1) A('bad','ord',mo?'희망순서가 두 칸 모두 ○예요':'희망순서(학급 수 많은·적은 학교) ○ 표시가 없어요','',{ref:V_R});
+      if(+p.pt>48) A('bad','pt','경력환산점이 48점을 넘어요',`지금 값: ${esc(p.pt)}`,{ref:V_R}); else if(p.kd<2&&p.role!=='nb'&&p.pt!==''&&+p.pt<48) A('chk','pt2',`만료자인데 경력환산점이 ${esc(p.pt)}점이에요`,'현임교 실근무 4년(48개월)인지 확인하세요.');
+      if(p.kd===3) A('chk','kind','전보 구분(우대·만료·희망)을 알 수 없어요',`지금 값: ${esc(p.kind)||'빈칸'}`);
+      if(p.train!==''&&!/^[0-4]$/.test(p.train)) A('bad','tr','직무연수 환산점은 0~4점이에요',`지금 값: ${esc(p.train)}`);
+      const pf=X.pref.find(q=>q.name===p.name);
+      if(p.kd===0){ if(!p.pc||!p.pr) A('bad','pc',`${S} 우대 사항의 ${[!p.pc&&'우대 조항',!p.pr&&'우대 사유'].filter(Boolean).join('과 ')} 칸이 비어 있어요`,'예: 제9조 제①항 제1호 / 유공자',{ref:V_R});
+        if(!pf) A('bad','no3','우대자인데 우대자 명부(서식3)에 없어요','',{ref:V_R}); }
+      else if(pf) A('bad','is3','우대자 명부(서식3)에 있는데 전보 구분이 우대가 아니에요');
+      if(X.sheets['6']&&p.role==='sp'&&!X.sp.some(q=>q.name===p.name)) A('bad','no6','특수교사인데 서식6에 없어요','',{ref:V_R});
+      if(X.sheets['11']&&p.role==='co'&&!X.co.some(q=>q.name===p.name)) A('bad','no11','전문상담교사인데 서식11에 없어요','',{ref:V_R});
+    });
+    [['pref','우대',3],['defer','유예',4]].forEach(([k,l,n])=>X[k].forEach(q=>{ const p=nm(q.name), who=p?p.i:-1, e=[!q.c&&`${l} 조항`,!q.re&&`${l} 사유`].filter(Boolean);
+      if(e.length) add(who,'bad',`x${n}c-${q.name}`,`${l}자 명부(서식${q.sh})의 ${e.join('과 ')} 칸이 비어 있어요`,`${p?'':esc(q.name)+' · '}예: ${n===3?'제9조 제①항 제1호 / 유공자':'제10조 제①항 제8호 / 혁신학교(교사) 내실화'}`,{src:`서식${q.sh} 엑셀`,ref:V_R});
+      if(q.yrs&&!/^\d{1,2}\.\d{2}$/.test(q.yrs)) add(who,'chk',`x${n}y-${q.name}`,`서식${q.sh}의 근속년수를 0.00 형식으로 적었는지 보세요`,`지금 값: ${esc(q.yrs)} (4년은 4.00, 3년 6개월은 3.06)`,{ref:V_R});
+      if(!p) add(-1,'bad',`x${n}n-${q.name}`,`${esc(q.name)} 선생님이 서식${q.sh}에는 있고 전보 대상자 명부(서식1)에는 없어요`);
+      else if(n===4){ if(p.kd===2) add(who,'bad','x4k','유예자인데 전보 구분이 희망이에요','유예는 만료자만 신청할 수 있어요.'); const s=SCHOOLS.find(s=>vBase(s.name)===vBase(p.school)); if(s&&s.ru) add(who,'bad','x4r','농촌학교는 전보 유예를 할 수 없어요'); } }));
+    ['1-1','1-2','1-3','1-4'].forEach(k=>{ const a=P.filter(p=>p.sh===k).map(p=>p.kd); if(a.some((v,i)=>i&&v<a[i-1])) add(-1,'bad','xord'+k,`서식${k} 순서가 우대자 → 만료자 → 희망자 순이 아니에요`,'',{ref:V_R}); });
+    const names=P.map(p=>p.name), dn=[...new Set(names.filter((n,i)=>names.indexOf(n)!==i))]; if(dn.length) add(-1,'chk','xdup','서식1에 같은 이름이 두 번 있어요: '+esc(dn.join(', ')));
+    Object.values(X.sheets).filter(s=>s.n).forEach(s=>{ const e=[!s.no&&'교번',!s.who&&'확인자(교장) 성명',!s.vice&&'작성자(교감) 성명'].filter(Boolean); if(e.length) add(-1,'chk','xhd'+s.k,`${s.name}에서 ${e.join(', ')}을 찾지 못했어요`,'빈칸인지 확인하세요.'); if(s.none) add(-1,'bad','xnn'+s.k,`${s.name} 제목에 ‘해당없음’이 남아 있는데 명단이 있어요`); });
+    const em=Object.values(X.sheets).filter(s=>!s.n&&!s.none); if(em.length) add(-1,'chk','xempty',`명단이 비어 있는데 ‘해당없음’ 표시가 없는 서식: ${em.map(s=>s.name).join(', ')}`,'해당 없는 경우에도 ‘해당 없음’을 서면으로 보고해요.',{ref:V_R});
+  }
+  /* 2) 서류 대조 */
+  P.forEach(p=>{
+    const my=pg.filter(q=>q.own===p.i), has=t=>my.filter(q=>q.k===t), any=(...a)=>a.some(t=>has(t).length); const need=[], from=I.length;
+    const N=(k,t,ok,d,sev='bad')=>{ need.push({k,t,ok}); if(hasP&&!ok) add(p.i,sev,'m-'+k,sev==='bad'?`${vGa(t)} 없어요`:`${t} 확인이 필요해요`,d,{ref:V_R}); };
+    const df=X&&X.defer.find(q=>q.name===p.name), fam=p.pseudo?false:vO(p.u3)||vO(p.k3)||vO(p.sev);
+    N('NS','인사 내신 자료표',any('NS'),'엑셀 명부에 있는 선생님인데 내신 자료표를 찾지 못했어요.');
+    if(any('NS')&&!any('SB')) N('SB','내신 자료표 뒷면(동점자 처리 사항 세부내역)',false,'양면으로 출력했다면 뒷면도 스캔했는지 확인하세요.');
+    if(!p.pseudo){
+      const why=[vO(p.u3)&&'3세 미만 유아',vO(p.k3)&&'3명 이상 자녀',vO(p.sev)&&'중증장애'].filter(Boolean).join('·');
+      if(vO(p.sev)) N('DS','중증장애인 확인서',any('DS'),'중증장애에 ○가 있어요.');
+      if(vO(p.u3)) N('DB','주민등록등본',any('DB'),'3세 미만 유아에 ○가 있어요.');
+      else if(vO(p.k3)) N('DB','주민등록등본 또는 가족관계증명서',any('DB','FM'),'3명 이상 자녀에 ○가 있어요.');
+      if(fam) N('LV','실제 거주를 확인할 서류(서식7 또는 공과금 영수증)',any('LV','BILL'),`${why}에 ○가 있어요. 2026. 9. 1.부터 지금까지 살고 있음을 확인할 서류가 필요해요.`);
+      if(p.kr&&vO(p.kr)||+p.kr>0){ N('K81','한국어학급 운영 학교 담임 경력 확인서(서식8-1)',any('K81'),'한국어학급 경력이 적혀 있어요.'); N('K82','경력 확인 대장(서식8-2) 또는 내부결재 문서',any('K82','IN'),'경력 확인서와 함께 내요.'); }
+      if(vO(p.g6)){
+        if(p.role==='nb'){ if(hasP&&!any('G63','PE84','HD85')) add(p.i,'chk','m-nb','6학년·체육·보직 칸이 ○인데 경력 확인서는 없어요','늘봄지원연구사 경력으로 ○가 된 것이라면 서식8은 없어도 돼요. 어떤 경력인지 확인하세요.'); }
+        else { const c=any('G63','PE84','HD85'); N('G6','6학년 담임·체육전담·보직교사 경력 확인서(서식8-3·8-4·8-5 중 해당 서식)',c,'엑셀의 ‘6학년·체육교담·보직교사’ 칸이 ○예요.');
+          N('BR','발령대장 사본 또는 내부결재 문서',any('BR')||any('IN')&&!(df&&any('MT')),c?'경력 확인서와 함께 내는 증빙이에요. 교감 원본대조필도 필요해요.':'경력 확인서와 함께 내야 해요. 교감 원본대조필도 필요해요.');
+          if(any('HD85')&&has('BR').length===1) add(p.i,'chk','br1','보직교사 발령대장이 한 장뿐이에요','보직교사는 24개월 이상이라 보통 두 학년도 발령대장이 필요해요. 한 장에 모두 들어 있는지 보세요.',{pg:has('BR')[0].at}); } }
+      if(vO(p.tour)||+p.tour>0) N('T9','순회교사 근무 확인서(서식9)',any('T9'),'순회교사 경력이 적혀 있어요.');
+      if(p.kd===0){ const re=p.pr+' '+((X&&X.pref.find(q=>q.name===p.name)||{}).re||'')+' '+p.pc, big=/36학급/.test(re);
+        if(/유공/.test(re)) N('YG','유공자 증명서',any('YG'),'우대 사유가 유공자예요. 본인 이름으로 신청한 증명서가 필요해요.');
+        else if(big) N('B10','36학급 이상 학교 근무 경력 확인서(서식10)',any('B10'),'');
+        else if(hasP&&!any('YG','DS','REC','IN','B10')) N('PF','우대 사유 증빙자료',false,'인사기록카드 임용발령 출력, 관련 공문, 중증장애인 확인서 등 우대 사유에 맞는 서류가 필요해요.'); }
+      if(df){ N('Y5','전보 유예원(서식5)',any('Y5'),'유예자 명부에 있어요.'); const r=df.c+' '+df.re; if(!/제1호|정년/.test(r)) N('Y51','유예 사유 확인서(서식5-1)',any('Y51','Y52'),'정년(1호) 사유만 빼고 모두 내요.'); if(/제[23]호|체육|과학/.test(r)) N('Y52','유예 사유 확인서(서식5-2)',any('Y52'),'체육·과학 유예에 필요해요.'); if(/제6호|출산/.test(r)) N('PR','근무상황부 사본 또는 임신확인서',any('PR','ETC'),'출산 유예에 필요해요.','chk'); if(/제12호|중증/.test(r)&&!vO(p.sev)) N('DS','중증장애인 확인서',any('DS'),'중증장애 유예에 필요해요.'); }
+      /* 혁신학교·다문화 유예: 회의록·내부결재·등록부를 증빙으로 봄 (사유가 빈칸이면 확인만) */
+      if(df&&hasP&&my.length){ const r=df.c+' '+df.re, inn=/제\s*(8|10)\s*호|혁신|다문화|한국어/.test(r); if((inn||!(df.c||df.re))&&!any('MT','IN')) add(p.i,'chk','m-mt','유예 증빙자료(회의록·내부결재 등)가 보이지 않아요',(inn?'':'혁신학교·다문화 유예라면 ')+'학교 구성원의 민주적 절차를 거쳤음을 보여 주는 회의록 등을 함께 넣었는지 확인하세요.'); }
+      /* 필요 없어 보이는 서류 */
+      const ex=(ts,key,t,d,sev='chk')=>{ const a=my.filter(q=>ts.includes(q.k)); if(a.length){ a.forEach(q=>q.extra=true); add(p.i,sev,'e-'+key,t,`${vRange(a)} · ${d}`,{pg:a[0].at,thumb:true,ref:V_R}); } }; my.forEach(q=>q.extra=false);
+      if(X){
+        if(!fam&&!(p.kd===0)&&!p.kin) ex(['DB','FM','LV','BILL'],'fam','3세 미만·3자녀·중증장애에 ○가 없는데 가족·거주 서류가 있어요','엑셀에 ○가 빠졌거나, 필요 없는 서류일 수 있어요.');
+        if(!vO(p.g6)) ex(['HD85','G63','PE84','BR'],'g6','‘6학년·체육교담·보직교사’가 ○가 아닌데 경력 서류가 있어요','엑셀에 ○가 빠졌거나, 필요 없는 서류일 수 있어요.');
+        if(!df) ex(['Y5','Y51','Y52'],'df','유예자 명부(서식4)에 없는데 유예 서류가 있어요','명부에 빠졌는지 확인하세요.','bad');
+        if(p.kd!==0) ex(['YG'],'yg','우대자가 아닌데 유공자 증명서가 있어요','전보 구분을 확인하세요.','bad');
+      }
+      if(fam&&any('DB')&&!any('FM')) add(p.i,'chk','fm','등본에 자녀가 ‘세대원’으로만 적혀 있으면 가족관계증명서도 내야 해요','등본의 ‘세대주와의 관계’ 칸을 보세요.',{pg:has('DB')[0].at,crop:[0,.3,1,.56],ref:'제출 서류 안내 2026. 12.'});
+      const other=my.filter(q=>V_OWN1.includes(q.k)&&!q.t.includes(p.name)).map(q=>[q,P.filter(o=>o.i!==p.i&&q.t.includes(o.name))]).filter(([,o])=>o.length===1);
+      other.forEach(([q,o])=>add(p.i,'chk','o-'+q.at,`${vNm(q.k)}에 ${esc(o[0].name)} 선생님 이름이 보여요`,'다른 선생님 서류가 섞이지 않았는지 보세요.',{pg:q.at,thumb:true}));
+      my.filter(q=>q.k==='BR'&&q.t.length>80&&!q.t.includes(p.name)).forEach(q=>add(p.i,'chk','bn-'+q.at,`발령대장에서 ${esc(p.name)} 선생님 이름을 읽지 못했어요`,'명단에 있는지 눈으로 확인하세요.',{pg:q.at,thumb:true}));
+      if(any('NS')&&has('NS').length>1) add(p.i,'chk','ns2','내신 자료표가 두 장 이상이에요','예전 출력본이 섞이지 않았는지 보세요.',{pg:has('NS')[1].at,thumb:true});
+    }
+    my.filter(q=>q.k==='UN').forEach(q=>add(p.i,'chk','u-'+q.at,`${q.n}쪽이 어떤 서류인지 알아보지 못했어요`,'눌러서 크게 보고 종류를 골라 주세요.',{pg:q.at,thumb:true}));
+    /* 한 쪽도 없으면 한 줄로 묶어서 알림 */
+    if(hasP&&!my.length&&!p.pseudo){ I.length=from; add(p.i,'bad','none','이 선생님 서류를 한 쪽도 찾지 못했어요','필요한 서류: '+need.map(n=>n.t).join(', ')); }
+    p.need=need; p.my=my;
+  });
+  /* 3) 도장·흑백·원본대조필 */
+  pg.forEach(q=>{ if(q.own===-2) return; const f=q.f, w=q.own, A=(sev,k,t,d,o={})=>add(w,sev,`${k}-${q.at}`,t,d,{pg:q.at,...o});
+    const cnt=f.red.reduce((s,b)=>s+(Math.max(b.w,b.h)>125&&Math.max(b.w,b.h)/Math.min(b.w,b.h)>1.4?2:1),0), where=`${q.n}쪽`, stamp=f.stamp||vHas(q.t,'원본대조필');
+    if(q.k==='NS'){ const m=[f.me<60&&'본인',f.vice<60&&'교감'].filter(Boolean); if(m.length) A('bad','s',`내신 자료표의 ${m.join('·')} 도장이 보이지 않아요`,`${where} · 도장 대신 서명했거나, 검은색으로 찍혔는지 보세요.`,{crop:[.55,.58,1,.76],ref:V_R}); }
+    else if(V_LIST.includes(q.k)){ const n=f.red.reduce((s,b)=>s+(Math.max(b.w,b.h)>=92?2:1),0); if(n<2) A(n?'chk':'bad','s',n?`${vNm(q.k)}에 도장이 하나만 보여요`:`${vNm(q.k)}에 도장이 보이지 않아요`,`${where} · 확인자(교장)와 작성자(교감) 도장이 모두 필요해요.`,{crop:[.55,0,1,.45]}); }
+    else if(q.k==='LV'){ if(cnt<2) A('bad','s',cnt?'실제 거주 확인서에 도장이 하나만 보여요':'실제 거주 확인서에 도장이 보이지 않아요',`${where} · 확인자(통장·관리소장 등) 자리에 도장 대신 서명이 있는지, 학교장 직인이 있는지 보세요.`,{crop:[.25,.58,1,.79],ref:V_R}); }
+    else if(['G63','PE84','HD85','K81','T9','B10','Y52'].includes(q.k)){ if(cnt<2) A('bad','s',`${vNm(q.k)}에 도장이 ${cnt?'하나만 보여요':'보이지 않아요'}`,`${where} · ${q.k==='Y52'?'학교장 직인과 확인자 도장':'작성자(교감) 도장과 학교장 직인'}이 모두 필요해요.`,{crop:[.3,.5,1,.86],ref:V_R}); }
+    else if(['Y5','Y51'].includes(q.k)){ if(cnt<1) A('bad','s',`${vNm(q.k)}에 학교장 직인이 보이지 않아요`,where,{crop:[.25,.55,1,.86],ref:V_R}); }
+    if(V_COPY.includes(q.k)&&!stamp&&!q.extra) A(f.col<.0003?'bad':'chk','c',`${vNm(q.k)}에 원본대조필이 보이지 않아요`,`${where} · 사본에는 교감 원본대조필이 필요해요.`,{thumb:true,ref:V_R});
+    /* 원본대조필 날짜와 출력일 */
+    const pr=V_COPY.includes(q.k)&&f.stamp?vPrinted(q.t):null;
+    if(pr){ const r=vCmpDate(q.sd,pr[1],pr[2]), b=f.stamp, box=[Math.max(0,b.x/f.W-.02),Math.max(0,b.y/f.H-.01),Math.min(1,(b.x+b.w)/f.W+.03),Math.min(1,(b.y+b.h)/f.H+.01)], when=`20${pr[0]}. ${pr[1]}. ${pr[2]}. ${pr[3]}:${String(pr[4]).padStart(2,'0')}`, att=pg.some(x=>x.own===w&&x.at>q.at&&['MT','RG'].includes(x.k))?' 붙임 회의록의 원본대조필 날짜도 함께 보세요.':'';
+      if(r==='early') A('bad','pd','원본대조필 날짜가 문서 출력일보다 빨라요',`${where} · 원본대조필 ${q.sd.best[0]}. ${q.sd.best[1]}.(손글씨를 읽은 값), 문서 출력 ${when}<br>출력하기 전에 대조한 것이 되니 날짜를 바로잡아 주세요.${att}`,{crops:[box,[.45,.925,1,.97]]});
+      else if(!r) A('chk','pd','원본대조필 날짜를 문서 출력일과 견줘 보세요',`${where} · 문서 출력 ${when}. 원본대조필의 손글씨 날짜는 확실히 읽지 못했어요. 출력일보다 빠르면 안 돼요.${att}`,{crops:[box,[.45,.925,1,.97]]}); }
+    if(!stamp){ if(q.k==='DB'&&!q.cont&&f.cy<.01) A('bad','c','주민등록등본이 흑백인데 원본대조필이 보이지 않아요',`${where} · 컬러로 다시 출력하거나 교감 원본대조필을 찍어 주세요.`,{thumb:true,ref:'작성 요령에는 없지만 교육지원청이 요구하는 사항'});
+      if(['FM','YG','DS'].includes(q.k)&&!q.cont&&f.col<.0004&&!f.red.length) A('bad','c',`${vNm(q.k)}가 흑백인데 원본대조필이 보이지 않아요`,`${where} · 컬러로 다시 출력하거나 교감 원본대조필을 찍어 주세요.`,{thumb:true,ref:'작성 요령에는 없지만 교육지원청이 요구하는 사항'}); }
+  });
+  /* 4) 학교 공통 */
+  if(hasP){
+    if(X) [['1-1','L11'],['1-2','L12'],['1-3','L13'],['1-4','L14'],['3','L3'],['4','L4'],['6','L6'],['11','L15']].forEach(([k,t])=>{ const s=Object.values(X.sheets).filter(s=>s.n&&(k==='3'||k==='4'?s.k[0]===k:s.k===k)), h=pg.filter(q=>q.k===t&&q.own!==-2).length; if(s.length>h) add(-1,'bad','l'+k,`${s.map(x=>x.name).join(', ')} 출력물${h?`이 ${h}장만 있어요`:'이 없어요'}`,'해당자가 있는 명부는 출력해 교장·교감 날인 후 함께 내요.',{ref:V_R}); });
+    if(!pg.some(q=>q.f.col>.0006)) add(-1,'bad','gray','스캔본 전체가 흑백으로 보여요','컬러로 다시 스캔해 주세요. 흑백 스캔본에서는 도장과 원본대조필을 확인할 수 없어요.');
+    pg.filter(q=>q.own===-1&&!V_LIST.includes(q.k)).forEach(q=>add(-1,'chk','un-'+q.at,q.k==='NS'?`${q.n}쪽 내신 자료표가 누구 것인지 알아보지 못했어요`:`${q.n}쪽(${vNm(q.k)})의 주인을 알 수 없어요`,'눌러서 크게 보고 선생님을 골라 주세요.',{pg:q.at,thumb:true}));
+    if(X){ const heads=pg.filter(q=>q.k==='NS'&&q.own>=0).map(q=>P[q.own]), g=p=>p.role==='nb'?3:p.role==='sp'?1:['he','nu','li','co'].includes(p.role)?2:0;
+      const seq=heads.map(p=>g(p)), blocks=seq.filter((v,i)=>!i||v!==seq[i-1]), mixed=new Set(blocks).size!==blocks.length, bad=[0,1,2,3].some(r=>{ const a=heads.filter(p=>g(p)===r).map(p=>p.kd); return a.some((v,i)=>i&&v<a[i-1]); });
+      if(mixed||bad) add(-1,'chk','ord','편철 순서를 확인하세요',`직위별로 묶고, 그 안에서 우대 → 만료 → 희망 순으로 넣어요.<br>지금: ${heads.map(p=>esc(p.name)).join(' → ')}<br>권장: ${heads.slice().sort((a,b)=>g(a)-g(b)||a.kd-b.kd||a.r-b.r).map(p=>esc(p.name)).join(' → ')}`,{ref:V_R}); }
+  }
+  V.issues=I;
+}
+const vRange=a=>{ const n=a.map(q=>q.n).sort((x,y)=>x-y), o=[]; n.forEach(v=>{ const l=o[o.length-1]; if(l&&v===l[1]+1) l[1]=v; else o.push([v,v]); }); return o.map(([x,y])=>x===y?x:`${x}~${y}`).join(', ')+'쪽'; };
+const vDec=i=>V.dec[i.key]||(i.sev==='bad'?'fix':'');
+const vCnt=w=>{ const a=V.issues.filter(i=>i.who===w); return {r:a.filter(i=>vDec(i)==='fix').length,y:a.filter(i=>!vDec(i)).length,all:a.length}; };
+/* 자동으로 판단하지 않는 항목: 교감이 직접 견줘 보고 체크 */
+function vSelf(p){ const a=[], fam=vO(p.u3)||vO(p.k3), my=p.my||[], has=t=>my.some(q=>q.k===t);
+  if(fam){ a.push('등본 주소와 내신서 주소, 실제 거주 확인서 주소가 모두 같아요'); a.push('거주지가 내신서에 적은 인사구역 안에 있어요'); a.push('본인과 자녀 모두 2026. 9. 1. 이전에 전입해 지금까지 살고 있어요(6개월 미만 자녀는 출생일부터)'); a.push('배우자가 교사라면 부부 중 1명만 사용했어요'); }
+  if(vO(p.u3)) a.push('해당 자녀가 2024. 3. 2. 이후에 태어났어요'); if(vO(p.k3)) a.push('자녀가 3명 이상이고, 그중 1명 이상이 2014. 3. 2. 이후에 태어났어요');
+  if(vO(p.g6)&&p.role!=='nb'&&has('BR')) a.push('발령대장에 선생님 이름이 있어요','경력 기간이 발령대장과 같아요(6학년·체육 12개월, 보직 24개월 이상)','보직 이름이 발령대장과 똑같아요','현임교 근무 기간이 내신서와 경력 확인서에서 같아요');
+  if(my.some(q=>V_COPY.includes(q.k))) a.push('원본대조필 날짜가 그 문서를 출력한 날보다 빠르지 않아요');
+  if(has('NS')) a.push('내신서 앞면과 뒷면의 출력 일시가 같아요(학교 마감 뒤 출력)','희망학교·구역이 엑셀 명부와 내신서에서 같아요');
+  return a; }
+/* ---------- 화면 ---------- */
+function vCropH(i){ if(i.crops) return `<div class="vp-cs">${i.crops.map((c,j)=>vCropH({pg:i.pg,crop:c,plain:j>0})).join('')}</div>`; const q=V.pages[i.pg]; if(!q) return ''; const c=i.crop||[0,0,1,i.thumb?(q.f.W>q.f.H?1:.62):1], w=c[2]-c[0], h=c[3]-c[1], ar=(w*q.f.W)/(h*q.f.H);
+  return `<button class="vp-crop" data-pg="${i.pg}" style="aspect-ratio:${ar.toFixed(3)};${ar<1.05?'flex-basis:210px':''}" aria-label="${q.n}쪽 크게 보기"><img alt="" src="${q.url}" style="width:${100/w}%;left:0;top:0;transform:translate(${-c[0]*100}%,${-c[1]*100}%)">${i.plain?'':`<em>${q.n}쪽 크게 보기</em>`}</button>`; }
+function vIssueH(i){ const d=vDec(i);
+  return `<div class="vp-is ${d==='ok'?'ok':d==='fix'?'':'y'}"><div class="tx"><div class="it">${i.t}</div>${i.d?`<div class="id">${i.d}</div>`:''}${i.ref||i.src?`<div class="rf">${[i.src,i.ref&&'근거: '+i.ref].filter(Boolean).join(' · ')}</div>`:''}
+    <div class="vp-dec"><button class="f ${d==='fix'?'on':''}" data-dec="fix" data-k="${esc(i.key)}" aria-pressed="${d==='fix'}">보완 필요</button><button class="o ${d==='ok'?'on':''}" data-dec="ok" data-k="${esc(i.key)}" aria-pressed="${d==='ok'}">이상 없음</button></div></div>${i.pg!=null?vCropH(i):''}</div>`; }
+function vCard(w,name,sub,docs,self){
+  const a=V.issues.filter(i=>i.who===w), c=vCnt(w), op=V.open.has(w), s=a.slice().sort((x,y)=>(x.sev==='bad'?0:1)-(y.sev==='bad'?0:1));
+  return `<div class="vp-card ${op?'open':''}" id="vpc${w}"><button class="vp-h" data-w="${w}" aria-expanded="${op}"><span class="nm">${esc(name)}</span><span class="rl">${sub}</span><span class="st">${c.r?`<span class="vp-pill r">보완 ${c.r}</span>`:''}${c.y?`<span class="vp-pill y">확인 ${c.y}</span>`:''}${!c.r&&!c.y?'<span class="vp-pill g">걸린 것 없음</span>':''}<i class="ar"></i></span></button>
+  <div class="vp-b">${docs||''}${s.length?`<div class="vp-t">살펴볼 것</div>${s.map(vIssueH).join('')}`:'<p class="small muted" style="margin:4px 0 0">자동 점검에서 걸린 것이 없어요.</p>'}
+  ${self&&self.length?`<div class="vp-t">직접 견줘 볼 것 <span style="font-weight:600">자동으로 판단하지 않아요</span></div><ul class="vp-self">${self.map((t,i)=>`<li><label><input type="checkbox" data-self="${w}-${i}" ${V.self[w+'-'+i]?'checked':''}><span>${t}</span></label></li>`).join('')}</ul>`:''}</div></div>`; }
+function vRender(){
+  const R=$('#vpRes'); if(!V.done){ R.innerHTML=V.note.length?`<div class="note">${V.note.map(esc).join('<br>')}</div>`:''; return; }
+  const all=[-1,...V.people.map(p=>p.i)], C=all.map(w=>[w,vCnt(w)]), r=C.reduce((s,[,c])=>s+c.r,0), y=C.reduce((s,[,c])=>s+c.y,0), good=V.people.filter(p=>{ const c=vCnt(p.i); return !c.r&&!c.y; }).length;
+  const show=w=>{ const c=vCnt(w); return !V.flt||(V.flt==='r'?c.r:V.flt==='y'?c.y:!c.r&&!c.y); };
+  const pills=p=>{ const my=p.my||[], done=new Set(); let h='';
+    p.need.forEach(n=>{ const T={LV:['LV','BILL'],G6:['G63','PE84','HD85'],BR:['BR','IN'],K82:['K82','IN'],DB:['DB']}[n.k]||[n.k]; if(!V.pages.length) h+=`<span class="vp-doc need">${n.t}</span>`; else if(!n.ok) h+=`<span class="vp-doc miss">${n.t} <small>없음</small></span>`; });
+    my.forEach(q=>{ if(done.has(q.k)||q.k==='BLANK') return; done.add(q.k); const a=my.filter(x=>x.k===q.k); h+=`<button class="vp-doc ${q.extra||q.k==='UN'?'extra':''}" data-pg="${a[0].at}">${vName(q.k)} <small>${vRange(a)}</small></button>`; });
+    return h?`<div class="vp-t">${V.pages.length?'서류 대조':'내야 할 서류'}</div><div class="vp-docs">${h}</div>`:''; };
+  const lists=V.pages.filter(q=>V_LIST.includes(q.k)&&q.own!==-2), kg=V.pages.filter(q=>q.own===-2).length;
+  const comm=vCard(-1,'학교 공통','명부와 편철',lists.length?`<div class="vp-t">들어 있는 명부</div><div class="vp-docs">${lists.map(q=>`<button class="vp-doc" data-pg="${q.at}">${vName(q.k)} <small>${q.n}쪽</small></button>`).join('')}</div>`:'',V.pages.length?['엑셀 파일과 출력물의 내용이 같아요','사본을 따로 만들어 원본대조필 후 학교에 보관했어요']:[]);
+  const kd=p=>p.pseudo?'':[esc(p.job),['우대','만료','희망',esc(p.kind)][p.kd],V.x&&V.x.defer.some(q=>q.name===p.name)?'유예':''].filter(Boolean).join(' · ');
+  const un=V.pages.filter(q=>q.k==='UN').length;
+  R.innerHTML=`${V.note.length||kg?`<div class="note">${[...V.note.map(esc),kg?`유치원 서류 ${kg}쪽은 점검하지 않았어요.`:''].filter(Boolean).join('<br>')}</div>`:''}
+  <div class="vp-sum" role="group" aria-label="결과 거르기"><button class="r ${V.flt==='r'?'on':''}" data-flt="r"><b>${r}</b><span>보완 필요</span></button><button class="y ${V.flt==='y'?'on':''}" data-flt="y"><b>${y}</b><span>눈으로 확인</span></button><button class="g ${V.flt==='g'?'on':''}" data-flt="g"><b>${good}명</b><span>걸린 것 없음</span></button><button class="${V.flt===''?'on':''}" data-flt=""><b>${V.people.length}명</b><span>${V.pages.length?`전체 · ${V.pages.length}쪽`:'전체 · 엑셀만'}</span></button></div>
+  <div class="vp-bar"><span class="small muted">찾아낸 의심 항목이에요. 원본을 보고 <b>보완 필요</b>와 <b>이상 없음</b>을 정해 주세요.</span><span class="sp"></span><button class="btn" id="vpAll">${V.open.size>=all.length?'모두 접기':'모두 펼치기'}</button><button class="btn pri" id="vpPrt" ${r?'':'disabled'}>보완 요청서 인쇄</button></div>
+  ${show(-1)?comm:''}${V.people.filter(p=>show(p.i)).map(p=>vCard(p.i,p.name,kd(p),pills(p),V.pages.length&&!p.pseudo?vSelf(p):[])).join('')}
+  ${V.pages.length?`<div class="vp-card ${V.showPg?'open':''}"><button class="vp-h" id="vpPgT" aria-expanded="${V.showPg}"><span class="nm">쪽별로 보기</span><span class="rl">서류 종류나 선생님을 잘못 알아봤다면 여기서 고쳐요</span><span class="st">${un?`<span class="vp-pill y">종류 모름 ${un}</span>`:''}<i class="ar"></i></span></button><div class="vp-b"><div class="vp-pages">${V.showPg?V.pages.map(q=>`<button class="vp-pg ${q.k==='UN'?'un':''}" data-pg="${q.at}"><span class="im"><img loading="lazy" alt="" src="${q.url}"></span><b>${V_T[q.k][0]}</b><small>${q.n}쪽${q.own>=0?' · '+esc(V.people[q.own].name):q.own===-2?' · 유치원':''}</small></button>`).join(''):''}</div></div></div>`:''}
+  <p class="small faint" style="margin:10px 2px 0">자동 점검은 놓치거나 잘못 짚을 수 있어요. 스캔한 글자와 색으로 추정한 결과이니 제출 전 최종 확인은 원본으로 해 주세요. 근거는 2027학년도 초등 교원 전보 서류 작성 요령이에요.</p>`;
+}
+const vKeep=f=>{ const y=window.scrollY; f(); window.scrollTo({top:y,behavior:'instant'}); };
+$('#vpRes').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const D=b.dataset;
+  if(D.pg!=null){ vView(+D.pg); return; }
+  if(D.dec){ V.dec[D.k]=vDec(V.issues.find(i=>i.key===D.k))===D.dec?(V.issues.find(i=>i.key===D.k).sev==='bad'?D.dec:''):D.dec; vKeep(vRender); const n=[...document.querySelectorAll('#vpRes [data-dec="'+D.dec+'"]')].find(x=>x.dataset.k===D.k); if(n) n.focus({preventScroll:true}); return; }
+  if(D.flt!=null){ V.flt=V.flt===D.flt?'':D.flt; vKeep(vRender); return; }
+  if(D.w!=null){ const w=+D.w; V.open.has(w)?V.open.delete(w):V.open.add(w); vKeep(vRender); const n=$(`#vpRes [data-w="${w}"]`); if(n) n.focus({preventScroll:true}); return; }
+  if(b.id==='vpPgT'){ V.showPg=!V.showPg; vKeep(vRender); return; }
+  if(b.id==='vpAll'){ const all=[-1,...V.people.map(p=>p.i)]; if(V.open.size>=all.length) V.open.clear(); else all.forEach(w=>V.open.add(w)); vKeep(vRender); return; }
+  if(b.id==='vpPrt') vPrint();
+});
+$('#vpRes').addEventListener('change',e=>{ const k=e.target.dataset.self; if(k) V.self[k]=e.target.checked; });
+function vPrint(){
+  const T=new Date(), blk=w=>{ const a=V.issues.filter(i=>i.who===w&&vDec(i)==='fix'); return a.length?`<ul>${a.map(i=>`<li>□ <b>${i.t}</b>${i.d?`<br><span style="font-size:12px;color:#444">${i.d}</span>`:''}</li>`).join('')}</ul>`:''; };
+  $('#printArea').innerHTML=`<h2>전보 서류 보완 요청서</h2><p style="font-size:12px;color:#555;margin:0 0 10px">${T.getFullYear()}. ${T.getMonth()+1}. ${T.getDate()}. 학교 자체 점검용 · 인사 서류 정보가 있으니 확인 뒤 파기하세요</p>`+
+    V.people.filter(p=>blk(p.i)).map(p=>`<div class="vp-pr"><h3>${esc(p.name)}${p.pseudo?'':' 선생님'}</h3>${blk(p.i)}</div>`).join('')+(blk(-1)?`<div class="vp-pr"><h3>학교 공통</h3>${blk(-1)}</div>`:'');
+  window.print();
+}
+window.addEventListener('afterprint',()=>{ if($('#printArea .vp-pr')) $('#printArea').innerHTML=''; });
+/* 크게 보기: 종류·선생님 고치기 */
+function vView(at){
+  if(at<0||at>=V.pages.length) return; if(vAt<0) vLast=document.activeElement; vAt=at; const q=V.pages[at], v=$('#vpv'); v.classList.add('on'); document.body.classList.add('srch-on');
+  $('#vpvI').src=q.url; $('.vpv-im').scrollTop=0;
+  const G=[['명부',V_LIST],['내신서',['NS','SB']],['가족·거주',['DB','FM','LV','BILL','PR','DS']],['경력',['G63','PE84','HD85','BR','K81','K82','T9','B10']],['유예',['Y5','Y51','Y52']],['그 밖',['YG','REC','KG','IN','MT','RG','ETC','BLANK','UN']]];
+  $('#vpvS').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">${q.n}쪽</b><button class="btn sm" data-x>닫기</button></div>${V.pf.length>1?`<span class="small muted" style="overflow-wrap:anywhere">${esc(q.file)}</span>`:''}
+    <label>서류 종류<select data-k>${G.map(([l,a])=>`<optgroup label="${l}">${a.map(k=>`<option value="${k}" ${q.k===k?'selected':''}>${vNm(k)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    <label>선생님<select data-o><option value="-1" ${q.own===-1?'selected':''}>학교 공통·모름</option>${V.people.map(p=>`<option value="${p.i}" ${q.own===p.i?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="-2" ${q.own===-2?'selected':''}>유치원(점검 안 함)</option></select></label>
+    <button class="btn sm" data-r>오른쪽으로 돌리기</button><span class="small muted">바꾸면 점검 결과가 바로 다시 계산돼요.</span><div style="flex:1"></div><div class="nav"><button class="btn" data-m="-1" ${at?'':'disabled'}>‹ 이전</button><button class="btn" data-m="1" ${at<V.pages.length-1?'':'disabled'}>다음 ›</button></div>`;
+  const S=$('#vpvS'), again=()=>{ vCheck(); vKeep(vRender); };
+  S.querySelector('[data-x]').onclick=vHide; S.querySelector('[data-k]').onchange=e=>{ q.k=e.target.value; if(V_LIST.includes(q.k)) q.own=-1; again(); vView(at); };
+  S.querySelector('[data-o]').onchange=e=>{ const o=+e.target.value, old=q.own; q.own=o; if(q.k==='NS') for(let a=at+1;a<V.pages.length&&V.pages[a].own===old&&V.pages[a].k!=='NS'&&!V_LIST.includes(V.pages[a].k)&&V.pages[a].file===q.file;a++) V.pages[a].own=o; again(); };
+  S.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>vView(vAt+ +b.dataset.m));
+  S.querySelector('[data-r]').onclick=async()=>{ const im=new Image(); im.src=q.url; await im.decode(); const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); const t=vTurn(c,90), old=q.url; q.f=vFeat(t); q.url=await vBlob(t,1700,.85); URL.revokeObjectURL(old); again(); vView(at); };
+  S.querySelector('[data-x]').focus();
+}
+function vHide(){ if(vAt<0) return; vAt=-1; $('#vpv').classList.remove('on'); document.body.classList.remove('srch-on'); if(vLast&&vLast.isConnected) vLast.focus({preventScroll:true}); }
+$('#vpv').addEventListener('click',e=>{ if(e.target.id==='vpv') vHide(); });
+document.addEventListener('keydown',e=>{ if(vAt<0) return; if(e.key==='Escape'){ e.stopImmediatePropagation(); vHide(); } else if(e.target.tagName!=='SELECT'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')) vView(vAt+(e.key==='ArrowLeft'?-1:1)); },true);
+$('#vpSx').onclick=()=>$('#vpFx').click(); $('#vpSp').onclick=()=>$('#vpFp').click();
+['#vpFx','#vpFp'].forEach(id=>$(id).onchange=e=>{ const f=[...e.target.files]; e.target.value=''; vAdd(f); });
+$('#vpGo').onclick=vStart; $('#vpClr').onclick=()=>{ vReset(); toast('넣은 파일과 점검 결과를 모두 지웠어요'); };
+$('#vpStop').onclick=()=>{ V.run++; V.busy=false; V.pages.forEach(p=>p&&URL.revokeObjectURL(p.url)); V.pages=[]; vProg(null); vSlots(); toast('점검을 멈췄어요'); };
+$('#vpOpen').onclick=()=>showTab('vp',true);
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-govp]'); if(b) showTab('vp',true); });
+window.addEventListener('beforeunload',e=>{ if(V.busy||V.done){ e.preventDefault(); e.returnValue=''; } });
+vSlots();
 /* 배정 순서 보기 링크 */
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-flow]'); if(!b) return; closeSheet(); showTab('age',true); setTimeout(()=>{ const c=$(b.dataset.flow==='prio'?'#prioCard':'#flowCard'); c.scrollIntoView({behavior:'smooth',block:'start'}); c.classList.remove('sflash'); void c.offsetWidth; c.classList.add('sflash'); },80); });
 bdRestore();
